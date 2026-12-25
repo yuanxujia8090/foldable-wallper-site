@@ -8,6 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
@@ -42,6 +43,35 @@ class Document(HTMLParser):
 
 
 class SiteTest(unittest.TestCase):
+    def test_detail_navigation_and_responsive_images(self):
+        public = ROOT / "public"
+        pages = site.generate(public)
+        for path, html in pages.items():
+            if path.parent.parent.name != "w":
+                continue
+            with self.subTest(page=path):
+                data = json.loads(re.search(r'id="sequence">(.*?)</script>', html)[1])
+                current = next(i for i in data if i["id"] == path.parent.name)
+                self.assertEqual(len(data), len({i["id"] for i in data}))
+                if len(data) > 1:
+                    self.assertEqual(html.count('class="frame"'), len(data))
+                    self.assertIn('aria-current="true"', html)
+                if current["srcset"]:
+                    self.assertIn(f'imagesrcset="{current["srcset"]}"', html)
+                    self.assertIn(f' srcset="{current["srcset"]}"', html)
+                self.assertIn('id="viewer"', html)
+                self.assertIn('href="' + escape(current["full"]) + '" download=', html)
+                for row in data:
+                    dest = path.parent.parent / row["id"] / "index.html"
+                    self.assertIn(
+                        "<title>" + escape(row["pageTitle"]) + "</title>", pages[dest]
+                    )
+                    for candidate in row["srcset"].split(", "):
+                        if candidate:
+                            url, width = candidate.split()
+                            self.assertTrue((public / url[1:]).exists())
+                            self.assertTrue(url.endswith("-" + width[:-1] + ".webp"))
+
     def test_first_paint_uses_one_light_preview_without_changing_downloads(self):
         public = ROOT / "public"
         files = site.generate(public)

@@ -56,6 +56,16 @@
   }
 
   all(".download").forEach(link => link.addEventListener("click", download));
+  // Let supporting browsers warm only the detail links the visitor lingers on.
+  if (!$("#sequence") && HTMLScriptElement.supports?.("speculationrules") &&
+      !navigator.connection?.saveData && $(".tile")) {
+    const rules = document.createElement("script");
+    rules.type = "speculationrules";
+    rules.textContent = JSON.stringify({
+      prefetch: [{ source: "document", where: { selector_matches: "a.tile, a.more" }, eagerness: "moderate" }]
+    });
+    document.head.append(rules);
+  }
   if (!$("#app-data")) return;
 
   const { home, items } = window.T9_readAppData();

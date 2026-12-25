@@ -74,7 +74,9 @@ python3 scripts/build_pages.py
 ./scripts/smoke_local.sh
 ```
 
-第一步需要 curl 和 cwebp（macOS 可通过 `brew install webp` 安装）。脚本从 img.unfoldpaper.com 读取已发布的大图，在 `public/previews/` 生成 480 像素缩略图和 1280 像素预览图，已存在的文件会跳过。请随页面一起提交。文件名包含原图 URL 的摘要，替换图片时使用新 URL。下架时一并移除对应的预览文件。缺少本地预览时，页面会沿用清单中的图片地址。点击放大、下载和图片站点地图始终指向原图。
+第一步需要 curl 和 cwebp（macOS 可通过 `brew install webp` 安装）。脚本从 img.unfoldpaper.com 读取已发布的大图，在 `public/previews/` 生成 240、480、800、1280 像素宽的 WebP 图片，已存在的文件会跳过。请随页面一起提交。文件名包含原图 URL 的摘要，替换图片时使用新 URL。下架时一并移除对应的预览文件。缺少本地预览时，页面会沿用清单中的图片地址。详情页用 240 像素小图展示系列，主图和放大视图按显示尺寸选择预览图。打开原图、下载和图片站点地图始终指向原图。
+
+详情页支持方向键、左右滑动或点击缩略图切换同系列壁纸，点击主图进入大图模式，再次点击可放大两倍，Esc 退出。每张图都有独立地址，关闭 JavaScript 仍可通过链接浏览和下载。
 
 ### 5. 部署 Pages
 

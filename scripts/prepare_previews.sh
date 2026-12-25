@@ -18,15 +18,18 @@ PY
 
 while IFS=$'\t' read -r stem url; do
     base="public/previews/$stem"
-    if [[ -s "$base-480.webp" && -s "$base-1280.webp" ]]; then continue; fi
+    if [[ -s "$base-240.webp" && -s "$base-480.webp" && -s "$base-800.webp" && -s "$base-1280.webp" ]]; then continue; fi
     if [[ -n "${1:-}" ]]; then
         src="$1/$stem.webp"
     else
         src="$work/original"
         curl --fail --silent --show-error --retry 2 --max-time 120 "$url" -o "$src"
     fi
-    for width in 480 1280; do
-        cwebp -quiet -resize "$width" 0 -blend_alpha 0xe4ecff -m 5 -q 82 \
+    for width in 240 480 800 1280; do
+        if [[ -s "$base-$width.webp" ]]; then continue; fi
+        quality=82
+        if [[ "$width" == 240 ]]; then quality=74; fi
+        cwebp -quiet -resize "$width" 0 -blend_alpha 0xe4ecff -m 5 -q "$quality" \
             "$src" -o "$work/$width.webp"
         mv "$work/$width.webp" "$base-$width.webp"
     done

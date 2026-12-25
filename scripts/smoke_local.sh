@@ -6,6 +6,7 @@ cd "$ROOT"
 python3 -B scripts/build_pages.py --check
 python3 -B -m unittest discover -s tests
 node --check public/app.js
+node --check public/detail.js
 node --check public/wallpapers.js
 
 # real wallpapers.js: img block wins, download name keeps the real extension

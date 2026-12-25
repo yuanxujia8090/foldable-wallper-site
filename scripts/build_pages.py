@@ -60,6 +60,11 @@ def build_items(rows, translations, config, zh, public=PUBLIC):
         stem = preview_stem(key, full)
         thumb = display_image(public, stem, 480, thumb)
         preview = display_image(public, stem, 1280, preview)
+        candidates = []
+        for width in (480, 800, 1280):
+            src = display_image(public, stem, width, None)
+            if src:
+                candidates.append(f"{src} {width}w")
         local = translations.get(key, {})
         title_en = re.sub(
             r"\s*—\s*iPhone Duo wallpaper$",
@@ -110,6 +115,8 @@ def build_items(rows, translations, config, zh, public=PUBLIC):
                 "h": h,
                 "ratio": row.get("ratio"),
                 "img": {"thumb": thumb, "preview": preview, "full": full},
+                "strip": display_image(public, stem, 240, thumb),
+                "srcset": ", ".join(candidates) if preview.startswith("/") else "",
                 "download_filename": row.get("download_filename", ""),
                 "darkClock": row.get("dark_clock", key in config.get("dark_clock", [])),
                 "search": " ".join(dict.fromkeys(keywords)),

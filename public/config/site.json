@@ -1,4 +1,6 @@
 {
   "origin": "https://unfoldpaper.com",
-  "notes": "Canonical site origin used for robots.txt + sitemap.xml by scripts/build_pages.py. Change here, rerun the build."
+  "featured": ["paper-03", "mist-04", "paper-05", "mist-06", "mineral-09", "paper-01", "mist-10", "paper-02", "mineral-03", "mist-05", "paper-06", "mist-02"],
+  "gallery_order": ["paper-05", "mist-03", "mineral-08", "paper-01", "mist-10", "mineral-03", "paper-03", "mist-06", "paper-09", "mist-04", "paper-04", "mineral-09", "paper-06", "mist-05", "paper-07", "mist-02"],
+  "dark_clock": ["paper-01", "paper-02", "paper-03", "paper-04", "paper-05", "paper-06", "paper-07", "paper-08", "paper-09", "paper-10", "mist-02", "mist-03", "mist-04", "mist-06", "mist-07", "mist-08", "mist-09"]
 }

@@ -1,26 +1,6 @@
 {
-  "hot_devices": [
-    {
-      "id": "iphone",
-      "label": "iPhone",
-      "device_tags": [
-        "iphone"
-      ]
-    },
-    {
-      "id": "pixel",
-      "label": "Pixel",
-      "device_tags": [
-        "pixel"
-      ]
-    },
-    {
-      "id": "foldable",
-      "label": "Fold",
-      "device_tags": [
-        "foldable"
-      ]
-    }
-  ],
-  "notes": "V1 hot chips; filter by device_tags overlap. No true-device bezel preview in V1."
+  "name": "iPhone Duo",
+  "reference_width": 2670,
+  "reference_height": 1878,
+  "notes": "Editorial reference for the inner-screen preview. Not a verified hardware specification."
 }

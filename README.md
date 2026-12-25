@@ -1,28 +1,38 @@
-# Foldable Wallpaper Site（图片站 V1）
+# Unfold Paper
 
-**用户目标：** 尽快可上线的折叠壁纸静态站：无用户注册；管理员能发布；打通 生图→R2→JSON→Pages；全免费额度栈。
+面向折叠屏的静态壁纸站。英文首页在 `/`，简体中文首页在 `/zh/`。Cloudflare Pages 直接托管 `public/`，原图和缩略图由 Cloudflare R2 提供。独立仓 `yuanxujia8090/foldable-wallper-site`，Aaron 自管 Cloudflare，不合入 ZKK666/website。
 
-独立仓：`yuanxujia8090/foldable-wallper-site`。Aaron 自管 Cloudflare（R2 + Pages）。**不要**合入 ZKK666/website。
+## 本地开发
 
-## 架构（最小）
-
-```
-本地出图目录 → scripts/publish.py → Cloudflare R2（公开读）
-                              ↘ public/data/wallpapers.json
-                                  ↘ scripts/build_pages.py → 页面 #app-data（items）
-访客浏览器 ← Cloudflare Pages（部署 public/）← 页面自带 data，不在运行时取 JSON
+```sh
+python3 scripts/build_pages.py
+./scripts/smoke_local.sh
+python3 scripts/preview.py
 ```
 
-- 无账号、无后端。管理员本机持有 `.env` 跑 CLI。
-- 访客只看见 `status === "published"`（或缺省）；`unlisted` 不下架删对象，只不进列表。
-- **改完数据必须重建页面**：`python3 scripts/build_pages.py`（`--check` 只看是否漂移）。重建会写入六处生成物：页面里的 `items`、hero 亮条（14 张）、接触印样 `#sheetGrid` 的无脚本兜底（全部已发布）、`#showRun`（最新 7 张，第 3 张放大）、`#countLine` / `#showNote` 文案，以及 `robots.txt` / `sitemap.xml`。
-- 这四处图片都从已发布条目自动挑，按 `created_at` 新的优先；手动改会被下次 build 覆盖。构建时会拒绝写出仍含 `picsum.photos` 的页面。
+打开 http://127.0.0.1:8765/zh/ 。生成与预览只需 Python 3.10+ 标准库，冒烟检查还需要 Node.js。图片来自图床。若当前域名没有图床 CORS 授权，下载失败后可从提示中打开原图另存。无需配置密钥即可预览。
+
+## 页面来源
+
+- `scripts/build_pages.py` 读取数据、校验并写出完整页面。`--check` 只检查同步状态。修改数据、文案或模板后要重新构建，部署时包含所有新增和删除的页面。
+- `scripts/pages.py` 生成首页、单张页 `/w/{id}/`、系列页 `/series/{series}/`、参考机型页 `/devices/iphone-duo/`、关于、隐私和版权页。每一页都有对应的 `/zh/` 版本。空系列不生成页面。顶层 `404.html` 用于未知路径。
+- `scripts/content.py` 保存双语系列定义和说明文案。`public/site.css`、`public/icons.svg`、`public/app.js`、`public/wallpapers.js` 为共享资源。
+- 首页从内嵌的 `#app-data` 读取已发布条目，不在运行时请求清单。无脚本时仍可浏览详情页与原图。预览地址可带 `?wallpaper=paper-03`，搜索和系列可用 `?q=mist&series=mist`，兼容旧的 `?style=dark`。
+- `public/config/site.json` 的 `origin` 控制 canonical、语言链接、分享链接、robots 和站点地图。`featured` 控制预览条开头的顺序，首个可用条目兼作首页分享图。`gallery_order` 控制同日图片顺序，新批次优先。`dark_clock` 指定使用深色时钟的亮图。
+- `public/config/devices.json` 是内屏参考画布，设备页只列出宽高均为参考值两倍的折叠屏文件。模拟器不代表真机验证结果。
+
+## 搜索与引用
+
+- `scripts/discovery.py` 按实际页面路径生成站点、页面、列表、面包屑和单图的 JSON-LD。单图的尺寸、格式、原图 URL 和授权说明均来自对应页面的数据。
+- 首页的系列入口、内屏适配问答、详情页描述和使用条款直接写入 HTML。修改图库和授权政策后同步检查中英文内容。
+- `sitemap.xml` 收录两种语言的规范页面，并为每个单张页列出原图。`llms.txt` 是可选的双语阅读目录，随系列和机型页增减自动更新。查询参数只用于恢复浏览状态。
+- 发布后核对 `/robots.txt`、`/sitemap.xml`、`/llms.txt` 和代表性单张页，确保主域与图片域均可被访问。
 
 ## Aaron 上线步骤
 
 ### 1. Cloudflare R2
 
-1. 建 bucket（如 `foldable-wallpapers`）。
+1. 确认使用已有 bucket `foldable`。
 2. 开启 **Public access**（R2.dev subdomain 或自定义域）。
 3. 建 API Token：Object Read & Write，记下 Account ID / Access Key / Secret。
 
@@ -56,6 +66,8 @@ python3 -m venv .venv
 
 幂等：同 id 覆盖 R2 对象与 JSON 行，失败可重跑。
 
+上传并写入清单后，补充双语文案，运行 `python3 scripts/build_pages.py` 和 `./scripts/smoke_local.sh`。
+
 ### 5. 部署 Pages
 
 任选其一：
@@ -82,16 +94,14 @@ npx wrangler pages deploy public --project-name=foldable-wallper-site
 
 ```bash
 ./scripts/smoke_local.sh
-cd public && python3 -m http.server 8765
+python3 scripts/preview.py
 ```
 
-`public/config/site.json` 只有一个 `origin` 字段，`robots.txt` 与 `sitemap.xml` 由 `scripts/build_pages.py` 按它生成。换域名改这里，再跑一次 build。
+## 壁纸数据
 
-## 数据形状（wallpapers.json item）
+`public/data/wallpapers.json` 中发布项需要唯一的安全文件名式 ID、标题、正整数宽高和 HTTPS 图片地址。优先使用 `img.full`、`img.preview` 和 `img.thumb`，兼容单个 `cdn_url`。每个条目都可以设置英文 `alt`、风格 `style`、`tags` 和 `series`（`mist`、`paper`、`mineral`）。未归类条目仍有单张页。预览条只收录 `ratio: foldable`。中文标题、描述和搜索词按 ID 在 `public/data/wallpapers.zh-Hans.json` 中配置。
 
-`id, title, cdn_url, status (published|unlisted), w, h, ratio, style, device_tags[], tags[], created_at, batch_id, object_key`
-
-`cdn_url` 为完整公开读 URL 时，壳 `wallpapers.js` 的 `src()` **不再**拼 picsum 风格 `/w/h`。旧 picsum 前缀仍兼容。
+只有 `published` 或省略状态的条目会出现在生成页。下架后重新构建会删除带生成标记的旧详情页，并更新关联推荐与站点地图。公开清单和 R2 对象仍可能可访问，下架不提供访问控制。
 
 ## PR / 分支说明
 

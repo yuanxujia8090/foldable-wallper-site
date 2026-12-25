@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0a8.5 8.5 0 1 1 17 0"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M8.5 5l7 7-7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="fold" viewBox="0 0 24 24"><path d="M12 5 4 3Q2 2.5 2 5v12q0 2 2 2l8 2 8-2q2 0 2-2V5q0-2.5-2-2l-8 2v16"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><path d="M4 3h16q1 0 1 1v16q0 1-1 1H4q-1 0-1-1V4q0-1 1-1M3 17l6-6 6 6 3-3 3 3M16 7a1.5 1.5 0 1 0 0 .1"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="dense" viewBox="0 0 24 24"><path d="M3 3h4v4h-4zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4h-4zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4h-4zM10 17h4v4h-4zM17 17h4v4h-4z"/></symbol>
+</svg>

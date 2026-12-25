@@ -1,6 +1,4 @@
-/* V1 visitor data layer: reads the page-embedded payload and exposes image URLs.
-   Image sizes are computed once at build time (site/scripts/build.py) and shipped
-   per item, so the browser never invents its own sizes. */
+/* Read static page data and preserve the original file extension on download. */
 (function (global) {
   function readAppData(id) {
     var node = document.getElementById(id || "app-data");

@@ -1,5 +1,7 @@
 # Unfold Paper（Batch Light）上线操作手册
 
+> 这份手册记录 V1 上线时的环境。新版页面的构建、预览、验收和日常操作请查阅 [README](README.md)、[SMOKE](SMOKE.md) 和 [OPS](OPS.md)。
+
 日期：2026-11-17（内容清理与品牌统一已执行，见 §1）  
 目标域名：`https://unfoldpaper.com`（图床：`https://img.unfoldpaper.com`）  
 栈：Cloudflare R2（公开读）+ Cloudflare Pages（静态 `public/`）  

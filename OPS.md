@@ -1,10 +1,10 @@
-# 运维一页（图片站 V1）
+# 运维一页（Unfold Paper）
 
 首次上线步骤、域名核对与未完成清单见 [LAUNCH.md](./LAUNCH.md)。
 
 ## 下架一张图
 
-不下删 R2（默认），只把 JSON 里 `status` 改为 `unlisted`，访客列表立即不再展示（Pages 需已包含最新 JSON）。
+默认保留 R2 对象。将清单状态改为 `unlisted`，重建并重新部署后，列表、详情、推荐及站点地图都会移除该条目。
 
 ```bash
 .venv/bin/python scripts/publish.py --unpublish <id>
@@ -15,13 +15,12 @@
 改完 JSON 后**两步**：先重建页面，再重新部署 Pages（或 Git push 触发）。
 
 ```bash
-python3 scripts/build_pages.py          # 重写 #app-data items + hero 亮条 + 印样兜底 + 秀栏 + 计数文案 + robots/sitemap
-python3 scripts/build_pages.py --check  # 只看是否漂移，退出码 1 = 页面或爬虫文件落后于数据
+python3 scripts/build_pages.py
+python3 scripts/build_pages.py --check
+./scripts/smoke_local.sh
 ```
 
-目前已入库的条目不会重生成（`search` 索引是手写的），只追加新条目；中文字段从 `public/data/wallpapers.zh-Hans.json`（`{id: {title, alt, searchTerms}}`）取，缺则退回英文。
-
-自动重算的部分每次 build 都会覆盖，**不要手改**：hero 亮条（真图优先、新的在前、14 张）、接触印样 `#sheetGrid` 静态兜底、`#showRun` 秀栏（最新 7 张）、`#countLine` 与 `#showNote` 文案。构建若发现页面里还有 `picsum.photos` 会直接报错退出，不再写出占位图页面。`robots.txt` / `sitemap.xml` 由 `public/config/site.json` 的 `origin` 生成。
+静态 HTML、robots 和 sitemap 由脚本管理。不要直接修改这些生成物。修改单张标题、描述、系列或图片地址时，更新 `public/data/` 中相应的英文清单和中文条目，然后重新构建。相同 ID 也会刷新。新增或删除的页面须一同部署。
 
 ## 重跑失败上传
 
@@ -41,13 +40,13 @@ npx wrangler pages deploy public --project-name=foldable-wallper-site
 # 方式 B：Git 接入 CF Pages
 # Dashboard → Pages → Connect to Git → yuanxujia8090/foldable-wallper-site
 # Production branch: main；Output directory: public；Build command: （留空）
-git add -A && git commit -m "…" && git push origin main
+# 核对变更清单后提交并推送 main，避免夹带密钥或未发布素材。
 ```
 
 ## 本地预览
 
 ```bash
-cd public && python3 -m http.server 8765
+python3 scripts/preview.py
 # http://127.0.0.1:8765/
 ```
 

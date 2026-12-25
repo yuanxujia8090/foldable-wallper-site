@@ -1,6 +1,6 @@
 # Unfold Paper
 
-面向折叠屏的静态壁纸站。英文首页在 `/`，简体中文首页在 `/zh/`。Cloudflare Pages 直接托管 `public/`，原图和缩略图由 Cloudflare R2 提供。独立仓 `yuanxujia8090/foldable-wallper-site`，Aaron 自管 Cloudflare，不合入 ZKK666/website。
+面向折叠屏的静态壁纸站。英文首页在 `/`，简体中文首页在 `/zh/`。Cloudflare Pages 直接托管 `public/` 和预览图，原图由 Cloudflare R2 提供。独立仓 `yuanxujia8090/foldable-wallper-site`，Aaron 自管 Cloudflare，不合入 ZKK666/website。
 
 ## 本地开发
 
@@ -66,7 +66,15 @@ python3 -m venv .venv
 
 幂等：同 id 覆盖 R2 对象与 JSON 行，失败可重跑。
 
-上传并写入清单后，补充双语文案，运行 `python3 scripts/build_pages.py` 和 `./scripts/smoke_local.sh`。
+上传并写入清单后，补充双语文案，再运行以下命令。
+
+```sh
+./scripts/prepare_previews.sh
+python3 scripts/build_pages.py
+./scripts/smoke_local.sh
+```
+
+第一步需要 curl 和 cwebp（macOS 可通过 `brew install webp` 安装）。脚本从 img.unfoldpaper.com 读取已发布的大图，在 `public/previews/` 生成 480 像素缩略图和 1280 像素预览图，已存在的文件会跳过。请随页面一起提交。文件名包含原图 URL 的摘要，替换图片时使用新 URL。下架时一并移除对应的预览文件。缺少本地预览时，页面会沿用清单中的图片地址。点击放大、下载和图片站点地图始终指向原图。
 
 ### 5. 部署 Pages
 

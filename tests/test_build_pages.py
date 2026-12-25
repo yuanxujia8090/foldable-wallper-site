@@ -42,6 +42,47 @@ class Document(HTMLParser):
 
 
 class SiteTest(unittest.TestCase):
+    def test_first_paint_uses_one_light_preview_without_changing_downloads(self):
+        public = ROOT / "public"
+        files = site.generate(public)
+        for lang in ("", "zh"):
+            home = files[public / lang / "index.html"]
+            data = json.loads(re.search(r'id="app-data">(.*?)</script>', home)[1])
+            first = re.search(r'class="download" data-id="([^"]+)"', home)[1]
+            item = next(i for i in data["items"] if i["id"] == first)
+            preview = item["img"]["preview"]
+            self.assertNotEqual(preview, item["img"]["full"])
+            self.assertLess((public / preview.lstrip("/")).stat().st_size, 150_000)
+            preload = f'rel="preload" as="image" href="{preview}"'
+            self.assertEqual(home.count(preload), 1)
+            self.assertLess(home.index(preload), home.index("application/ld+json"))
+            self.assertEqual(home.count(f'<img src="{preview}"'), 2)
+            self.assertEqual(home.count("<noscript><img"), len(data["items"]))
+            self.assertIn(f'data-src="{item["img"]["thumb"]}"', home)
+            for row in data["items"]:
+                images = row["img"]
+                self.assertNotIn(f'<img src="{images["full"]}"', home)
+                detail = files[public / lang / "w" / row["id"] / "index.html"]
+                self.assertIn(f'<img src="{images["preview"]}"', detail)
+                self.assertIn(f'href="{images["full"]}" download=', detail)
+                for kind in ("preview", "thumb"):
+                    if images[kind].startswith("/"):
+                        self.assertTrue((public / images[kind][1:]).is_file())
+
+    def test_local_preview_is_not_reused_when_source_changes(self):
+        self.save()
+        stem = site.preview_stem(self.item["id"], self.item["cdn_url"])
+        path = self.public / "previews" / f"{stem}-1280.webp"
+        path.parent.mkdir()
+        path.write_bytes(b"test")
+        home = self.public / "index.html"
+        self.assertIn(f"/previews/{path.name}", site.generate(self.public)[home])
+        self.item["cdn_url"] = "https://example.org/replaced.png"
+        self.save()
+        source = site.generate(self.public)[home]
+        self.assertNotIn(f"/previews/{path.name}", source)
+        self.assertIn('src="https://example.org/replaced.png"', source)
+
     def test_site_links_and_metadata(self):
         public = ROOT / "public"
         files = site.generate(public)

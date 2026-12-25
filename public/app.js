@@ -59,6 +59,25 @@
   if (!$("#app-data")) return;
 
   const { home, items } = window.T9_readAppData();
+  // Native lazy loading reaches far beyond the viewport in both directions.
+  // Share one observer between the horizontal filmstrip and the vertical grid.
+  function loadThumb(img) {
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  }
+  const pending = all("img[data-src]");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        loadThumb(entry.target);
+      }
+    }, { rootMargin: "180px" });
+    pending.forEach(img => observer.observe(img));
+  } else {
+    pending.forEach(loadThumb);
+  }
   const byId = new Map(items.map(item => [item.id, item]));
   const search = $("input[type=search]");
   const filters = all(".filters button");
@@ -154,7 +173,9 @@
     }
     // Use the filmstrip image immediately while the user scrubs through large files.
     clearTimeout(upgrade);
-    if (images[0].src !== url) {
+    // Local previews have root-relative URLs. The src property resolves them
+    // to absolute URLs, which would restart the initial image on every load.
+    if (images[0].getAttribute("src") !== url) {
       images.forEach(image => { image.src = item.img.thumb; });
       if (item.img.thumb !== url) {
         upgrade = setTimeout(() => {
@@ -199,7 +220,7 @@
     all(".screen img").forEach(image => {
       function fallback() {
         const item = byId.get(thumbs[selected].dataset.id);
-        if (image.src !== item.img.thumb) image.src = item.img.thumb;
+        if (image.getAttribute("src") !== item.img.thumb) image.src = item.img.thumb;
         else message(zh ? "图片加载失败，请稍后重试。" : "Image unavailable. Please try again later.");
       }
       image.addEventListener("error", fallback);

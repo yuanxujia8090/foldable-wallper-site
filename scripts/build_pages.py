@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -26,7 +27,18 @@ def https(value):
     return value
 
 
-def build_items(rows, translations, config, zh):
+def preview_stem(key, full):
+    # Replacing an original under the same ID must not reuse its old preview.
+    version = hashlib.sha256(full.encode()).hexdigest()[:12]
+    return f"{key}-{version}"
+
+
+def display_image(public, stem, width, fallback):
+    path = f"previews/{stem}-{width}.webp"
+    return "/" + path if (public / path).is_file() else fallback
+
+
+def build_items(rows, translations, config, zh, public=PUBLIC):
     seen = set()
     items = []
     for row in rows:
@@ -45,6 +57,9 @@ def build_items(rows, translations, config, zh):
         )
         thumb = https(images.get("thumb") or full)
         preview = https(images.get("preview") or row.get("cdn_url_preview") or full)
+        stem = preview_stem(key, full)
+        thumb = display_image(public, stem, 480, thumb)
+        preview = display_image(public, stem, 1280, preview)
         local = translations.get(key, {})
         title_en = re.sub(
             r"\s*—\s*iPhone Duo wallpaper$",
@@ -112,7 +127,7 @@ def generate(public):
     translations = read(public / "data/wallpapers.zh-Hans.json")
     routes = {}
     for zh in (False, True):
-        items = build_items(rows, translations, config, zh)
+        items = build_items(rows, translations, config, zh, public)
         if not zh:
             catalog = items
         site = Pages(origin, zh, items, config, device)

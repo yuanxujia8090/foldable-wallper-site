@@ -2,7 +2,7 @@
 
 from html import escape
 from pathlib import PurePosixPath
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 from content import SERIES
@@ -45,7 +45,7 @@ def page_graph(
             "name": item["title"],
             "description": item["alt"],
             "contentUrl": item["img"]["full"],
-            "thumbnailUrl": item["img"]["thumb"],
+            "thumbnailUrl": urljoin(origin, item["img"]["thumb"]),
             "width": item["w"],
             "height": item["h"],
             "license": base + "copyright/",
@@ -66,7 +66,7 @@ def page_graph(
                     "position": position,
                     "name": row["title"],
                     "url": base + "w/" + row["id"] + "/",
-                    "image": row["img"]["thumb"],
+                    "image": urljoin(origin, row["img"]["thumb"]),
                 }
                 for position, row in enumerate(gallery, 1)
             ],

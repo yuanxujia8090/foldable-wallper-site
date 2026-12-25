@@ -26,10 +26,11 @@ def size(item):
     return f"{item['w']} × {item['h']}"
 
 
-def image(item, kind="thumb", lazy=True):
-    loading = 'loading="lazy"' if lazy else 'fetchpriority="high"'
+def image(item, kind="thumb", lazy=True, *, deferred=False):
+    loading = 'loading="lazy" fetchpriority="low"' if lazy else 'fetchpriority="high"'
+    source = "data-src" if deferred else "src"
     return (
-        f'<img src="{esc(item["img"][kind])}" alt="{esc(item["alt"])}" '
+        f'<img {source}="{esc(item["img"][kind])}" alt="{esc(item["alt"])}" '
         f'width="{item["w"]}" height="{item["h"]}" {loading} draggable="false">'
     )
 
@@ -116,6 +117,16 @@ class Pages:
         desc = esc(desc)
         if not cover and self.items:
             cover = (self.film or self.items)[0]
+        preload = ""
+        if item or (not slug and self.film):
+            src = esc(cover["img"]["preview"])
+            preload = (
+                f'<link rel="preload" as="image" href="{src}" fetchpriority="high">'
+            )
+        if not slug and self.film:
+            preload += (
+                "\n<noscript><style>img[data-src]{display:none}</style></noscript>"
+            )
         data = (
             f'<script type="application/json" id="app-data">{embedded(app)}</script>'
             if app
@@ -135,6 +146,8 @@ class Pages:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/site.css">
+{preload}
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="max-image-preview:large">
@@ -153,7 +166,6 @@ class Pages:
 <meta property="og:url" content="{canonical}">
 {social_image(cover)}
 <script type="application/ld+json">{embedded(graph)}</script>
-<link rel="stylesheet" href="/site.css">
 <script defer src="/wallpapers.js"></script>
 <script defer src="/app.js"></script>
 </head>
@@ -181,11 +193,14 @@ class Pages:
         label = self.t("Download", "下载原图")
         return f'<a class="download" data-id="{item["id"]}" href="{esc(item["img"]["full"])}" download="{esc(item["download_filename"])}">{icon("down", 19)}{label}</a>'
 
-    def grid(self, items):
+    def grid(self, items, *, deferred=False):
         cards = []
         for i in items:
+            tile = image(i, deferred=deferred)
+            if deferred:
+                tile += f"<noscript>{image(i)}</noscript>"
             cards.append(f"""<article data-id="{i["id"]}">
-  <a class="tile" href="{self.home}w/{i["id"]}/">{image(i)}<span>{esc(i["title"])}</span></a>
+  <a class="tile" href="{self.home}w/{i["id"]}/">{tile}<span>{esc(i["title"])}</span></a>
 </article>""")
         return '<div class="results">\n' + "\n".join(cards) + "\n</div>"
 
@@ -199,7 +214,7 @@ class Pages:
           <div class="clock"><small></small><span></span></div><i></i>
         </div>"""
         thumbs = "\n".join(
-            f'<button aria-pressed="{str(n == 0).lower()}" data-id="{i["id"]}" aria-label="{esc(i["title"])}">{image(i)}</button>'
+            f'<button aria-pressed="{str(n == 0).lower()}" data-id="{i["id"]}" aria-label="{esc(i["title"])}">{image(i, deferred=True)}</button>'
             for n, i in enumerate(self.film)
         )
         series = first["series"]
@@ -327,7 +342,7 @@ class Pages:
     </div>
   </div>
   <div class="empty" hidden>{t("No matching wallpapers", "没有匹配的壁纸")} <button>{t("Reset filters", "清除筛选")}</button></div>
-  {self.grid(self.items)}
+  {self.grid(self.items, deferred=bool(self.film))}
 </section>
 {self.guide()}"""
         )
@@ -374,7 +389,7 @@ class Pages:
         )
         title = esc(item["title"])
         body = f"""<div class="detail">
-  <a class="big" href="{esc(item["img"]["full"])}" target="_blank" rel="noopener">{image(item, "full", False)}{icon("expand")}</a>
+  <a class="big" href="{esc(item["img"]["full"])}" target="_blank" rel="noopener">{image(item, "preview", False)}{icon("expand")}</a>
   <div class="meta">
     {collection}<h1>{title}</h1>
     <p>{esc(item["alt"])}</p>

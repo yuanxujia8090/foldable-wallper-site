@@ -282,8 +282,13 @@ input[type=range] {
 .film [aria-pressed=true] { border-color: var(--accent); }
 
 /* The static links and full-size download remain usable without scripts. */
-[hidden],html:not(.ready) .enhanced,html:not(.ready) .clock,
+[hidden],html:not(.ready) .clock,
 .clean .clock,.clean .screen i { display: none!important; }
+/* Reserve the controls' space while the deferred scripts initialize. */
+html:not(.ready) .enhanced { visibility: hidden; }
+@media (scripting: none) {
+  .enhanced { display: none!important; }
+}
 .skip { position: fixed; top: -100px; background: white; z-index: 5; padding: 12px; }
 .skip:focus { top: 0; }
 .copy,.simulator,.meta { min-width: 0; }
@@ -300,6 +305,7 @@ h1,h2,p { overflow-wrap: anywhere; }
 .film button:focus-visible { outline-offset: -3px; }
 .film img { border-radius: 6px; }
 .tile,.film img,.screen img { background: var(--wash); }
+img[data-src] { visibility: hidden; }
 .tile span {
   position: absolute;
   bottom: 0;

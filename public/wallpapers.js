@@ -55,6 +55,10 @@
     return value.trim().toLowerCase();
   }
 
+  global.T9_originalLink = function (url) {
+    return url.startsWith("https://unfoldpaper.com/originals/") ? new URL(url).pathname : url;
+  };
+
   global.T9_readAppData = readAppData;
   global.T9_src = src;
   global.T9_downloadName = downloadName;

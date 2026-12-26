@@ -58,6 +58,19 @@ def build_items(rows, translations, config, zh, public=PUBLIC):
         thumb = https(images.get("thumb") or full)
         preview = https(images.get("preview") or row.get("cdn_url_preview") or full)
         stem = preview_stem(key, full)
+        if full.startswith("https://unfoldpaper.com/originals/") and public is not None:
+            name = full.split("/originals/", 1)[1]
+            if not re.fullmatch(r"[a-z0-9-]+[.]webp", name):
+                raise ValueError(f"{key}: unsafe original path")
+            original = public / "originals" / name
+            if original.is_symlink() or hashlib.sha256(
+                original.read_bytes()
+            ).hexdigest() != row.get("sha256"):
+                raise ValueError(f"{key}: original content mismatch")
+            for width in (240, 480, 800, 1280):
+                asset = public / "previews" / f"{stem}-{width}.webp"
+                if not asset.is_file() or asset.stat().st_size == 0:
+                    raise ValueError(f"{key}: missing {width}px preview")
         thumb = display_image(public, stem, 480, thumb)
         preview = display_image(public, stem, 1280, preview)
         candidates = []
@@ -151,7 +164,7 @@ def generate(public):
         f"User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n"
     )
     files[public / "sitemap.xml"] = sitemap(origin, routes, catalog)
-    files[public / "llms.txt"] = reading_index(origin, routes)
+    files[public / "llms.txt"] = reading_index(origin, routes, device)
     return files
 
 

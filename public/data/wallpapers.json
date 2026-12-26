@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-09T17:15:34.695128+08:00",
-  "batch_id": "remote25-plus-local30-20261109",
+  "generated_at": "2026-12-26T08:15:50+08:00",
+  "batch_id": "studio-2026-12-26",
   "items": [
     {
       "id": "wp-1029",
@@ -1394,6 +1394,59 @@
       },
       "alt": "Layers of ocean blue and turquoise paper carve out a branching valley.",
       "series": "paper"
+    },
+    {
+      "id": "wp-261202-strata",
+      "title": "Ember Cuts",
+      "style": "abstract",
+      "series": "paper",
+      "tags": [
+        "coral",
+        "ivory",
+        "layers"
+      ],
+      "alt": "Ivory paper descends in coral folds into an indigo valley.",
+      "dark_clock": true,
+      "sha256": "17645d2ee1b260fd1be9d41021a43bcd92a4463f775ec6be87bdd898ff91967c",
+      "w": 2584,
+      "h": 1828,
+      "ratio": "foldable",
+      "device_tags": [
+        "foldable",
+        "HUAWEI Pura X Max"
+      ],
+      "created_at": "2026-12-26",
+      "status": "published",
+      "batch_id": "studio-2026-12-26",
+      "cdn_url": "https://unfoldpaper.com/originals/wp-261202-strata-17645d2ee1b260fd.webp",
+      "download_filename": "wp-261202-strata.webp"
+    },
+    {
+      "id": "wp-261204-solstice",
+      "title": "Quiet Meridian",
+      "style": "minimal",
+      "series": null,
+      "tags": [
+        "print",
+        "sunset",
+        "orange",
+        "sea"
+      ],
+      "alt": "An orange sun meets the horizon and glints across the sea.",
+      "dark_clock": true,
+      "sha256": "e7f35f39742f0e574c1dd89bab375b605e0a2743af6716094b8dc57bf1c27ec8",
+      "w": 2448,
+      "h": 1848,
+      "ratio": "foldable",
+      "device_tags": [
+        "foldable",
+        "Galaxy Z Fold8"
+      ],
+      "created_at": "2026-12-26",
+      "status": "published",
+      "batch_id": "studio-2026-12-26",
+      "cdn_url": "https://unfoldpaper.com/originals/wp-261204-solstice-e7f35f39742f0e57.webp",
+      "download_filename": "wp-261204-solstice.webp"
     }
   ]
 }

@@ -699,3 +699,26 @@ body:has(#viewer[open]) { overflow: hidden; }
   .view-bar strong { font-size: 14px; }
   .original { font-size: 13px; gap: 3px; }
 }
+
+/* Device guides: use the actual landscape viewport for each crop. */
+.devices,.device-hero { display:grid; gap:clamp(20px,3vw,56px); }
+.devices { grid-template-columns:repeat(3,minmax(0,1fr)); margin:1rem 0 6rem; }
+.device-card,.device-screen { display:block; }
+.device-card div,.device-screen { position:relative; overflow:hidden; border-radius:var(--radius); background:var(--wash); }
+.device-card img,.device-screen img { height:100%; width:100%; }
+.device-card h2 { display:flex; align-items:center; justify-content:space-between; font-size:clamp(18px,1.65vw,32px); margin:18px 0 4px; }
+.device-card p,.device-hero p { color:var(--soft); }
+.device-card:hover h2,.backlink,.spec { color:var(--accent); }
+.device-hero { grid-template-columns:1fr 1.12fr; align-items:center; margin:clamp(36px,5vw,90px) 0; }
+.device-hero h1 { font-size:clamp(36px,4.6vw,92px); margin:16px 0; }
+.device-hero p { font-size:clamp(16px,1.3vw,22px); max-width:35em; line-height:1.65; }
+.device-hero .spec { margin-top:18px; text-decoration:underline; text-underline-offset:4px; }
+.device-screen { border:6px solid var(--ink); border-radius:clamp(16px,2vw,34px); }
+.device-screen:after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 48%,#0002 50%,#fff2 51%,transparent 52%); }
+.device-tiles h2 { margin:36px 0 20px; font-size:clamp(18px,2vw,28px); }
+.device-tiles .tile img { aspect-ratio:var(--ratio); }
+@media(max-width:760px){
+  .devices,.device-hero { grid-template-columns:1fr; gap:28px; }
+  .device-card h2 { margin-top:10px; }
+  .device-hero h1 { margin:10px 0; }
+}

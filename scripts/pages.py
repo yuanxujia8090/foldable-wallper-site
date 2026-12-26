@@ -56,6 +56,7 @@ class Pages:
         self.groups = {k: [i for i in items if i["series"] == k] for k in SERIES}
         self.groups = {k: v for k, v in self.groups.items() if v}
         self.collections = {}
+        self.guides = {item["id"]: [] for item in items}
         for slug, model in device.items():
             w, h = model["width"], model["height"]
             eligible = []
@@ -70,12 +71,23 @@ class Pages:
                 picks = model["picks"]
                 eligible.sort(
                     key=lambda pair: (
-                        pair[0] > 1e-6,
+                        pair[0] >= 1e-6,
                         pair[1]["id"] not in picks,
                         picks.index(pair[1]["id"]) if pair[1]["id"] in picks else 0,
                     )
                 )
                 self.collections[slug] = eligible
+                for loss, item in eligible:
+                    if loss < 1e-6:
+                        self.guides[item["id"]].append(
+                            {
+                                "href": f"{self.home}{DEVICE}{slug}/",
+                                "label": self.t(
+                                    f"More {model['name']} inner screen wallpapers",
+                                    f"更多 {model['name']} 内屏壁纸",
+                                ),
+                            }
+                        )
         by_id = {i["id"]: i for i in items}
         self.film = [
             by_id[k]
@@ -307,8 +319,21 @@ class Pages:
 </section>"""
         if not self.items:
             return collections
+        guides = ""
         reference = ""
         if self.collections:
+            cards = []
+            for slug in self.collections:
+                model = self.device[slug]
+                cards.append(
+                    f'<a href="{self.home}{DEVICE}{slug}/">'
+                    f"<span>{esc(model['name'])}<small>{model['width']} × {model['height']}</small></span>"
+                    f"{icon('right', 18)}</a>"
+                )
+            guides = f"""<section class="guide">
+<h2>{t("Wallpapers by device", "按机型浏览壁纸")}</h2>
+<div class="collections model-links">{"".join(cards)}</div>
+</section>"""
             reference = t(
                 "The device guide estimates how much of each wallpaper stays visible when you fill the unfolded screen.",
                 "在机型专题中可以查看内屏横向尺寸，以及壁纸铺满屏幕后保留的画面范围。",
@@ -350,7 +375,8 @@ class Pages:
             )
         answers = "".join(f"<div><dt>{q}</dt><dd>{a}</dd></div>" for q, a in questions)
         return (
-            collections
+            guides
+            + collections
             + f'<section class="guide faq" id="faq"><h2>{t("Using foldable wallpapers", "折叠屏壁纸使用问答")}</h2><dl>{answers}</dl></section>'
         )
 
@@ -435,8 +461,8 @@ class Pages:
             "",
             t("Free Foldable Phone Wallpapers", "免费折叠屏手机壁纸"),
             t(
-                "Browse wallpapers for foldable phone inner screens. Preview the fold and lock screen clock, then download original images for personal use without signing in.",
-                "为折叠屏手机内屏挑选壁纸。切换锁屏时钟，调整折叠角度，查看画面中央的构图。无需注册即可下载原图，供个人非商业使用。",
+                "Find foldable phone wallpapers by device, colour or style. Preview the fold and lock screen clock, then download the original for personal use. No sign-in required.",
+                "按机型、颜色或风格挑选折叠屏手机内屏壁纸。预览折痕和锁屏时钟的位置，无需注册即可免费下载原图，供个人非商业使用。",
             ),
             body,
             gallery=self.items,
@@ -479,6 +505,7 @@ class Pages:
             "summary": summary,
             "format": fmt,
             "foldable": item["ratio"] == "foldable",
+            "guides": self.guides[item["id"]],
         }
 
     def wallpaper(self, item):
@@ -522,6 +549,10 @@ class Pages:
             if steps
             else ""
         )
+        guides = "".join(
+            f'<a href="{link["href"]}">{esc(link["label"])}</a>'
+            for link in data["guides"]
+        )
         hide = "" if data["foldable"] else " hidden"
         body = f"""<div class="detail">
   <a class="big" href="{full}" target="_blank" rel="noopener" aria-label="{t("Enlarge wallpaper", "放大查看壁纸")}">{image(item, "preview", False, extra=responsive(item))}{icon("expand")}</a>
@@ -538,6 +569,7 @@ class Pages:
       <a class="try" href="{self.home}?wallpaper={key}"{hide}>{icon("fold", 18)}{t("Fold preview", "折叠预览")}</a>
     </div>
     <p class="usage">{t("For personal, non-commercial use.", "限个人非商业使用。")} <a href="{self.home}copyright/">{t("Usage terms", "查看版权说明")}</a></p>
+    <div class="matching-guides">{guides}</div>
   </div>
 </div>{related}
 <dialog id="viewer" aria-labelledby="caption">
@@ -584,14 +616,25 @@ class Pages:
   <h2>{name}{icon("right", 18)}</h2><p>{w} × {h} · {count}</p></a>""")
             exact = [i for loss, i in pairs if loss < 1e-6]
             crop = [i for loss, i in pairs if loss >= 1e-6]
-            group_title = name + t(" inner screen", " 内屏")
+            group_title = model["name"] + t(" inner screen", " 内屏")
+            heading = group_title + t(" wallpapers", "壁纸")
+            fit = t(
+                f"{len(exact)} of {len(pairs)} images match the screen ratio.",
+                f"共 {len(pairs)} 张，其中 {len(exact)} 张可等比铺满。",
+            )
+            summary = t(
+                f"{model['name']} wallpapers for a {w} × {h} inner screen. "
+                f"{fit} Preview the fold and download the original for personal use.",
+                f"{model['name']} 内屏壁纸，按 {w} × {h} 横向画布预览折痕位置和裁切范围。"
+                f"{fit}可免费下载原图，供个人非商业使用。",
+            )
             subtitle = t(
                 f"Preview {w} × {h} in landscape. The centre fold is illustrative. Rounded corners and system zoom may change the crop.",
                 f"横向内屏 {w} × {h} 像素。中线模拟折痕，圆角与系统缩放会影响实际裁切。",
             )
             intro = f"""<div class="device-hero">
   <div><a class="backlink" href="{self.home}{DEVICE}">{title}</a>
-    <h1>{name}</h1><p>{subtitle}</p>
+    <h1>{esc(heading)}</h1><p>{subtitle}</p>
     <a class="spec" href="{esc(model["source"])}">{t("Display specifications", "官方屏幕规格")} ↗</a></div>
   <a class="device-screen" style="aspect-ratio:{w}/{h}" href="{self.home}w/{first["id"]}/">{image(first, "preview", False)}</a>
 </div>"""
@@ -616,8 +659,8 @@ class Pages:
             )
             self.document(
                 DEVICE + key + "/",
-                group_title + t(" wallpapers", "壁纸"),
-                subtitle,
+                heading,
+                summary,
                 body,
                 first,
                 gallery=exact + crop,
@@ -628,7 +671,13 @@ class Pages:
             + "".join(cards)
             + "</section>"
         )
-        self.document(DEVICE, title, desc, body)
+        self.document(
+            DEVICE,
+            t("Foldable phone wallpapers by device", "按机型挑选折叠屏内屏壁纸"),
+            desc,
+            body,
+            label=title,
+        )
 
     def render(self):
         self.gallery()

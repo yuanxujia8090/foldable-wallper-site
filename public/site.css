@@ -594,6 +594,11 @@ footer a:first-child { margin-right: auto; font-weight: 600; }
   gap: 4vw;
   margin-top: 24px;
 }
+.model-links a { justify-content: space-between; min-height: 48px; font-weight: 550; font-size: 17px; }
+.model-links small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--soft); }
+.matching-guides { grid-column: 1/-1; }
+.matching-guides a { min-height: 44px; color: var(--accent); font-weight: 500; }
+.matching-guides a:hover { text-decoration: underline; }
 .collections h3,.faq dt { font-size: 17px; font-weight: 550; }
 .collections p,.faq dd { color: var(--soft); line-height: 1.75; margin: 8px 0 0; max-width: 75ch; }
 .faq { display: grid; grid-template-columns: 1fr 2fr; gap: 4vw; }
@@ -781,7 +786,7 @@ body:has(#viewer[open]) { overflow: hidden; }
 .device-card p,.device-hero p { color:var(--soft); }
 .device-card:hover h2,.backlink,.spec { color:var(--accent); }
 .device-hero { grid-template-columns:1fr 1.12fr; align-items:center; margin:clamp(36px,5vw,90px) 0; }
-.device-hero h1 { font-size:clamp(36px,4.6vw,92px); margin:16px 0; }
+.device-hero h1 { font-size:clamp(30px,3.5vw,68px); margin:16px 0; text-wrap:balance; }
 .device-hero p { font-size:clamp(16px,1.3vw,22px); max-width:35em; line-height:1.65; }
 .device-hero .spec { margin-top:18px; text-decoration:underline; text-underline-offset:4px; }
 .device-screen { border:6px solid var(--ink); border-radius:clamp(16px,2vw,34px); }

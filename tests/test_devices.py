@@ -1,3 +1,5 @@
+import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -19,6 +21,42 @@ class DeviceCollections(unittest.TestCase):
                 self.assertIn(f"devices/{slug}/", files[site.PUBLIC / "llms.txt"])
                 self.assertIn(f"devices/{slug}/", files[site.PUBLIC / "sitemap.xml"])
                 self.assertIn(f"--ratio:{model['width']}/{model['height']}", body)
+
+    def test_home_and_wallpapers_link_to_local_device_guides(self):
+        files = site.generate(site.PUBLIC)
+        devices = site.read(site.PUBLIC / "config/devices.json")
+        for home in ("/", "/zh/"):
+            root = site.PUBLIC / home.lstrip("/")
+            for key, model in devices.items():
+                href = f"{home}devices/{key}/"
+                self.assertIn(f'href="{href}"', files[root / "index.html"])
+                guide = files[root / "devices" / key / "index.html"]
+                suffix = "内屏壁纸" if home == "/zh/" else "inner screen wallpapers"
+                self.assertIn(f"<h1>{model['name']} {suffix}</h1>", guide)
+                self.assertIn(
+                    f'<meta name="description" content="{model["name"]}', guide
+                )
+            for path, body in files.items():
+                if path.parent.parent != root / "w":
+                    continue
+                sequence = json.loads(
+                    re.search(r'id="sequence">(.*?)</script>', body)[1]
+                )
+                for row in sequence:
+                    page = files[root / "w" / row["id"] / "index.html"]
+                    for link in row["guides"]:
+                        self.assertIn(f'href="{link["href"]}"', page)
+                        self.assertIn(link["label"], page)
+                for slug, device in devices.items():
+                    current = next(r for r in sequence if r["id"] == path.parent.name)
+                    w, h = device["width"], device["height"]
+                    exact = (
+                        current["foldable"]
+                        and current["w"] >= w
+                        and current["h"] >= h
+                        and current["w"] * h == current["h"] * w
+                    )
+                    self.assertEqual(f'href="{home}devices/{slug}/"' in body, exact)
 
     def test_filters_small_and_excessive_crop(self):
         d = site.read(site.PUBLIC / "config/devices.json")

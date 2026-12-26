@@ -17,7 +17,8 @@ python3 scripts/preview.py
 - `scripts/build_pages.py` 读取数据、校验并写出完整页面。`--check` 只检查同步状态。修改数据、文案或模板后要重新构建，部署时包含所有新增和删除的页面。
 - `scripts/pages.py` 生成首页、单张页 `/w/{id}/`、系列页 `/series/{series}/`、参考机型页 `/devices/iphone-duo/`、关于、隐私和版权页。每一页都有对应的 `/zh/` 版本。空系列不生成页面。顶层 `404.html` 用于未知路径。
 - `scripts/content.py` 保存双语系列定义和说明文案。`public/site.css`、`public/icons.svg`、`public/app.js`、`public/wallpapers.js` 为共享资源。
-- 首页从内嵌的 `#app-data` 读取已发布条目，不在运行时请求清单。无脚本时仍可浏览详情页与原图。预览地址可带 `?wallpaper=paper-03`，搜索和系列可用 `?q=mist&series=mist`，兼容旧的 `?style=dark`。
+- 首页从内嵌的 `#app-data` 读取已发布条目，不在运行时请求清单。无脚本时仍可浏览详情页与原图。预览地址可带 `?wallpaper=paper-03`。
+- 图库支持中英混搜，用空格分隔的词必须全部命中同一张壁纸。试用 `/zh/?q=mist+松&series=mist&device=galaxy-z-fold8#library`。机型筛选与专题共用入选规则。切换语言保留查询，旧的 `?style=dark` 仍可用。
 - `public/config/site.json` 的 `origin` 控制 canonical、语言链接、分享链接、robots 和站点地图。`featured` 控制预览条开头的顺序，首个可用条目兼作首页分享图。`gallery_order` 控制同日图片顺序，新批次优先。`dark_clock` 指定使用深色时钟的亮图。
 - `public/config/devices.json` 是内屏参考画布，机型专题只列出双边分辨率充足、居中裁切损失不超过 8% 的折叠屏图片。模拟器不代表真机验证结果。
 

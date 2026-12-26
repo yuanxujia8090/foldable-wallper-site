@@ -95,7 +95,11 @@
   const film = $(".film");
   const thumbs = all(".film button");
   const language = $(".lang");
-  const normalize = window.T9_normalize;
+  const match = window.T9_galleryIndex(items);
+  const device = $(".refine select");
+  const tips = $(".suggestions");
+  const clearQuery = $(".clear-query");
+  const reset = $(".reset");
   const alternate = language.pathname;
   let selected = 0;
   let series = "";
@@ -115,19 +119,29 @@
   }
 
   function filterGallery() {
-    const term = normalize(search.value);
-    let count = 0;
-    for (const card of cards) {
-      const item = byId.get(card.dataset.id);
-      card.hidden = Boolean((series && series !== item.series) ||
-        (styles.length && !styles.includes(item.style)) ||
-        (term && !normalize(item.search).includes(term)));
-      if (!card.hidden) count++;
-    }
+    const q = search.value.trim();
+    const matches = match({ q, series, device: device.value, styles });
+    const visible = new Set(matches.map(item => item.id));
+    for (const card of cards) card.hidden = !visible.has(card.dataset.id);
+    const ratio = device.selectedOptions[0]?.dataset.ratio;
+    $(".results").style.setProperty("--crop", ratio || "");
     filters.forEach(button => button.setAttribute("aria-pressed",
       String(button.dataset.filter === series && !styles.length)));
-    $(".count").textContent = count;
+    const count = matches.length;
+    const active = Boolean(q || device.value || series || styles.length);
+    const summary = zh ? count + (active ? " 张匹配的壁纸" : " 张壁纸")
+      : count + (active ? " matching" : "") + (count === 1 ? " wallpaper" : " wallpapers");
+    const labels = styles.map(style => items.find(item => item.style === style).label);
+    $(".count").textContent = [summary, ...labels].join(" · ");
     $(".empty").hidden = count !== 0;
+    clearQuery.hidden = !search.value;
+    tips.hidden = Boolean(search.value) || document.activeElement !== search;
+    reset.hidden = !active;
+  }
+
+  function applyQuery() {
+    updateURL("q", search.value.trim());
+    filterGallery();
   }
 
   function chooseSeries(value) {
@@ -138,16 +152,45 @@
     filterGallery();
   }
 
-  filters.forEach(button => button.addEventListener("click", () => chooseSeries(button.dataset.filter)));
-  $(".empty button").addEventListener("click", () => {
+  function resetGallery() {
     search.value = "";
+    device.value = "";
     updateURL("q", "");
+    updateURL("device", "");
     chooseSeries("");
     search.focus();
-  });
-  search.addEventListener("input", () => {
+  }
+
+  function setQuery(value) {
+    search.value = value;
+    applyQuery();
+    search.focus();
+  }
+
+  filters.forEach(button => button.addEventListener("click", () => chooseSeries(button.dataset.filter)));
+  all(".suggestions button").forEach(button => button.addEventListener("click", () => setQuery(button.textContent)));
+  clearQuery.addEventListener("click", () => setQuery(""));
+  reset.addEventListener("click", resetGallery);
+  $(".empty button").addEventListener("click", resetGallery);
+  device.addEventListener("change", () => {
+    updateURL("device", device.value);
     filterGallery();
-    updateURL("q", search.value.trim());
+  });
+  search.addEventListener("focus", () => { tips.hidden = Boolean(search.value); });
+  // Keep the row stable through pointerdown → blur → click, including touch.
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".query") && document.activeElement !== search) tips.hidden = true;
+  });
+  document.addEventListener("focusin", e => {
+    if (!e.target.closest(".query") && e.target.matches(":focus-visible")) tips.hidden = true;
+  });
+  search.addEventListener("input", e => { if (!e.isComposing) applyQuery(); });
+  search.addEventListener("compositionend", applyQuery);
+  search.addEventListener("keydown", e => {
+    if (e.isComposing || e.key !== "Escape") return;
+    e.preventDefault();
+    if (search.value) setQuery("");
+    else { tips.hidden = true; search.blur(); }
   });
   const density = all(".density button");
   density.forEach((button, index) => button.addEventListener("click", () => {
@@ -239,7 +282,7 @@
   }
 
   document.addEventListener("keydown", e => {
-    if (e.target.tagName === "INPUT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.isComposing || e.target.matches("input, select, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "/") {
       e.preventDefault();
       search.focus();
@@ -255,6 +298,7 @@
   function restore() {
     const params = new URLSearchParams(location.search);
     search.value = (params.get("q") || "").slice(0, 200);
+    device.value = Array.from(device.options).find(option => option.value === params.get("device"))?.value || "";
     series = filters.find(b => b.dataset.filter === params.get("series"))?.dataset.filter || "";
     styles = params.getAll("style").flatMap(s => s.split(",")).filter(s => items.some(i => i.style === s));
     filterGallery();
@@ -271,5 +315,5 @@
   window.addEventListener("popstate", restore);
   window.addEventListener("hashchange", syncLanguage);
   if (!location.hash && !new URLSearchParams(location.search).has("wallpaper") &&
-      (search.value || styles.length || series)) $("#library").scrollIntoView();
+      (search.value || device.value || styles.length || series)) $("#library").scrollIntoView();
 })();

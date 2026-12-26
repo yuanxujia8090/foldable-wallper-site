@@ -8,6 +8,7 @@ python3 -B -m unittest discover -s tests
 node --check public/app.js
 node --check public/detail.js
 node --check public/wallpapers.js
+node tests/test_search.js
 
 # real wallpapers.js: img block wins, download name keeps the real extension
 node -e '

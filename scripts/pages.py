@@ -226,14 +226,15 @@ class Pages:
         label = self.t("Download", "下载原图")
         return f'<a class="download" data-id="{item["id"]}" href="{self.original_link(item["img"]["full"])}" download="{esc(item["download_filename"])}">{icon("down", 19)}{label}</a>'
 
-    def grid(self, items, *, deferred=False):
+    def grid(self, items, *, deferred=False, captions=False):
         cards = []
         for i in items:
             tile = image(i, deferred=deferred)
             if deferred:
                 tile += f"<noscript>{image(i)}</noscript>"
+            pixels = f"<small>{size(i)}</small>" if captions else ""
             cards.append(f"""<article data-id="{i["id"]}">
-  <a class="tile" href="{self.home}w/{i["id"]}/">{tile}<span>{esc(i["title"])}</span></a>
+  <a class="tile" href="{self.home}w/{i["id"]}/">{tile}<span>{esc(i["title"])}</span>{pixels}</a>
 </article>""")
         return '<div class="results">\n' + "\n".join(cards) + "\n</div>"
 
@@ -358,22 +359,64 @@ class Pages:
             f'<button data-filter="{k}" aria-pressed="false">{SERIES[k][0][self.zh]}</button>'
             for k in self.groups
         )
-        label = t("Search wallpapers or series", "搜索壁纸或系列")
+        # Use the exact membership of the generated device guides.
+        devices = {item["id"]: [] for item in self.items}
+        options = []
+        for slug, pairs in self.collections.items():
+            model = self.device[slug]
+            for _, item in pairs:
+                devices[item["id"]].append(slug)
+            options.append(
+                f'<option value="{slug}" data-ratio="{model["width"]}/{model["height"]}">{esc(model["name"])}</option>'
+            )
+        entries = []
+        for item in self.items:
+            row = {k: v for k, v in item.items() if k not in ("strip", "srcset")}
+            row["devices"] = devices[item["id"]]
+            row["search"] = " ".join(
+                [row["search"], *(self.device[k]["name"] for k in row["devices"])]
+            )
+            entries.append(row)
+        suggestions = t(
+            ("Teal", "Sunset", "Misty", "Dark stone"),
+            ("青绿", "日落", "mist 松", "暗色 矿"),
+        )
+        tips = "".join(f"<button>{word}</button>" for word in suggestions)
+        label = t("Search by name, colour, style or device", "搜名称、颜色、风格或机型")
         body = (
             self.studio()
             + f"""
-<section id="library">
-  <div class="tools">
-    <div class="heading"><h1>{t("Foldable wallpapers", "折叠屏壁纸")}</h1><span class="count" aria-live="polite">{len(self.items)}</span></div>
-    <div class="filters enhanced"><button data-filter="" aria-pressed="true">{t("All", "全部")}</button>{filters}</div>
-    <label class="search enhanced">{icon("search", 18)}<input type="search" maxlength="200" aria-label="{label}" placeholder="{label}"><kbd>/</kbd></label>
-    <div class="density enhanced">
-      <button aria-label="{t("Large view", "大图布局")}" aria-pressed="true">{icon("grid", 18)}</button>
-      <button aria-label="{t("Compact view", "紧凑布局")}" aria-pressed="false">{icon("dense", 18)}</button>
+<section id="library" aria-labelledby="gallery-title">
+  <div class="heading"><h1 id="gallery-title">{t("Find a wallpaper", "找到合适的壁纸")}</h1>
+    <span class="enhanced">{t("Press / to search, Esc to clear", "按 / 搜索，Esc 清除关键词")}</span>
+  </div>
+  <div class="tools enhanced" role="search">
+    <div class="query">
+      <div class="search">{icon("search", 24)}
+        <input type="search" maxlength="200" autocomplete="off" aria-label="{label}" placeholder="{label}">
+        <button class="clear-query" aria-label="{t("Clear keywords", "清除关键词")}" hidden>{icon("close")}</button><kbd>/</kbd>
+      </div>
+      <div class="suggestions" hidden>{t("Try", "试试")}{tips}</div>
+    </div>
+    <div class="refine">
+      <div class="filters" role="group" aria-label="{t("Series", "系列")}"><button data-filter="" aria-pressed="true">{t("All", "全部")}</button>{filters}</div>
+      <select aria-label="{t("Filter by device", "按机型筛选")}"{"" if options else " hidden"}><option value="">{t("All devices", "所有机型")}</option>{"".join(options)}</select>
+    </div>
+    <div class="result-bar">
+      <output class="count" aria-live="polite"></output>
+      <button class="reset" hidden>{t("Clear all filters", "清除全部条件")}</button>
+      <div class="density">
+        <button aria-label="{t("Large view", "大图布局")}" aria-pressed="true">{icon("grid", 18)}</button>
+        <button aria-label="{t("Compact view", "紧凑布局")}" aria-pressed="false">{icon("dense", 18)}</button>
+      </div>
     </div>
   </div>
-  <div class="empty" hidden>{t("No matching wallpapers", "没有匹配的壁纸")} <button>{t("Reset filters", "清除筛选")}</button></div>
-  {self.grid(self.items, deferred=bool(self.film))}
+  <div class="empty" hidden>
+    <h2>{t("No matching wallpapers", "没有匹配的壁纸")}</h2>
+    <p>{t("Try fewer words or remove the series and device filters.", "试试更短的词，或去掉系列和机型限制。")}</p>
+    <button>{t("View all wallpapers", "查看全部壁纸")} {icon("right", 16)}</button>
+  </div>
+  {self.grid(self.items, deferred=bool(self.film), captions=True)}
 </section>
 {self.guide()}"""
         )
@@ -386,13 +429,7 @@ class Pages:
             ),
             body,
             gallery=self.items,
-            app={
-                "items": [
-                    {k: v for k, v in row.items() if k not in ("strip", "srcset")}
-                    for row in self.items
-                ],
-                "home": self.home,
-            },
+            app={"items": entries, "home": self.home},
         )
 
     def detail_data(self, item):

@@ -55,6 +55,20 @@
     return value.trim().toLowerCase();
   }
 
+  // Each term can match a different language or field in the same record.
+  global.T9_galleryIndex = function (items) {
+    const index = items.map(item => ({item, text: normalize(item.search)}));
+    return function ({q, series, device, styles = []}) {
+      const terms = normalize(q).split(/\s+/).filter(Boolean);
+      return index.filter(({item, text}) =>
+        (!series || series === item.series) &&
+        (!device || item.devices.includes(device)) &&
+        (!styles.length || styles.includes(item.style)) &&
+        terms.every(term => text.includes(term))
+      ).map(entry => entry.item);
+    };
+  };
+
   global.T9_originalLink = function (url) {
     return url.startsWith("https://unfoldpaper.com/originals/") ? new URL(url).pathname : url;
   };

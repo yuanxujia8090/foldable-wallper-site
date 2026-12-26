@@ -105,7 +105,8 @@ def build_items(rows, translations, config, zh, public=PUBLIC):
             *labels,
             *row.get("tags", []),
             *local.get("searchTerms", []),
-            alt,
+            row.get("alt") or title_en,
+            local.get("alt") or title_zh,
             *row.get("device_tags", []),
         ]
         if series:

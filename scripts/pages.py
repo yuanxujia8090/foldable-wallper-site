@@ -356,10 +356,16 @@ class Pages:
 
     def gallery(self):
         t = self.t
-        filters = "".join(
-            f'<button data-filter="{k}" aria-pressed="false">{SERIES[k][0][self.zh]}</button>'
-            for k in self.groups
-        )
+
+        def series_button(key):
+            title = SERIES[key][0][self.zh]
+            short = {"mist": "Mist", "paper": "Paper", "mineral": "Mineral"}.get(
+                key, title
+            )
+            label = title if self.zh else f"<span>{title}</span><span>{short}</span>"
+            return f'<button data-filter="{key}" aria-label="{title}" aria-pressed="false">{label}</button>'
+
+        filters = "".join(series_button(key) for key in self.groups)
         # Use the exact membership of the generated device guides.
         devices = {item["id"]: [] for item in self.items}
         options = []
@@ -380,35 +386,39 @@ class Pages:
             entries.append(row)
         suggestions = t(
             ("Teal", "Sunset", "Misty", "Dark stone"),
-            ("青绿", "日落", "mist 松", "暗色 矿"),
+            ("青绿", "日落", "松影", "暗色"),
         )
         tips = "".join(f"<button>{word}</button>" for word in suggestions)
-        label = t("Search by name, colour, style or device", "搜名称、颜色、风格或机型")
+        label = t("Search by name, colour or device", "搜索名称、颜色、风格或机型")
         body = (
             self.studio()
             + f"""
 <section id="library" aria-labelledby="gallery-title">
-  <div class="heading"><h1 id="gallery-title">{t("Find a wallpaper", "找到合适的壁纸")}</h1>
-    <span class="enhanced">{t("Press / to search, Esc to clear", "按 / 搜索，Esc 清除关键词")}</span>
-  </div>
-  <div class="tools enhanced" role="search">
-    <div class="query">
-      <div class="search">{icon("search", 24)}
-        <input type="search" maxlength="200" autocomplete="off" aria-label="{label}" placeholder="{label}">
-        <button class="clear-query" aria-label="{t("Clear keywords", "清除关键词")}" hidden>{icon("close")}</button><kbd>/</kbd>
+  <div class="gallery-head">
+    <h1 id="gallery-title">{t("Find a wallpaper", "找到合适的壁纸")}</h1>
+    <div class="tools enhanced" role="search" aria-labelledby="gallery-title">
+      <div class="query">
+        <div class="search">{icon("search", 20)}
+          <input type="search" maxlength="200" autocomplete="off" aria-label="{label}" aria-keyshortcuts="/" placeholder="{label}">
+          <button class="clear-query" aria-label="{t("Clear keywords", "清除关键词")}" hidden>{icon("close", 16)}</button><kbd aria-hidden="true">/</kbd>
+        </div>
+        <div class="suggestions" hidden>{t("Try", "试试")}{tips}</div>
       </div>
-      <div class="suggestions" hidden>{t("Try", "试试")}{tips}</div>
-    </div>
-    <div class="refine">
       <div class="filters" role="group" aria-label="{t("Series", "系列")}"><button data-filter="" aria-pressed="true">{t("All", "全部")}</button>{filters}</div>
-      <select aria-label="{t("Filter by device", "按机型筛选")}"{"" if options else " hidden"}><option value="">{t("All devices", "所有机型")}</option>{"".join(options)}</select>
-    </div>
-    <div class="result-bar">
-      <output class="count" aria-live="polite"></output>
-      <button class="reset" hidden>{t("Clear all filters", "清除全部条件")}</button>
-      <div class="density">
-        <button aria-label="{t("Large view", "大图布局")}" aria-pressed="true">{icon("grid", 18)}</button>
-        <button aria-label="{t("Compact view", "紧凑布局")}" aria-pressed="false">{icon("dense", 18)}</button>
+      <div class="refine">
+        <div class="device-filter"{"" if options else " hidden"}>
+          {icon("fold", 18)}
+          <select aria-label="{t("Filter by device", "按机型筛选")}"><option value="">{t("All devices", "所有机型")}</option>{"".join(options)}</select>
+          {icon("right", 14)}
+        </div>
+        <div class="density" role="group" aria-label="{t("Layout", "布局")}">
+          <button aria-label="{t("Large view", "大图布局")}" aria-pressed="true">{icon("grid", 18)}</button>
+          <button aria-label="{t("Compact view", "紧凑布局")}" aria-pressed="false">{icon("dense", 18)}</button>
+        </div>
+      </div>
+      <div class="result-bar">
+        <output class="count" aria-live="polite"></output>
+        <button class="reset" aria-label="{t("Reset all filters", "重置全部筛选")}" hidden>{t("Reset", "重置")}</button>
       </div>
     </div>
   </div>

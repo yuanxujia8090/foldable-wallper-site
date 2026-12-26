@@ -133,6 +133,12 @@
     $(".pixels").textContent = item.w + " × " + item.h;
     $(".format").textContent = item.format || "—";
     $(".style").textContent = item.label || "—";
+    $(".matching-guides").replaceChildren(...item.guides.map(({ href, label }) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = label;
+      return link;
+    }));
     $(".position").textContent = (index + 1) + " / " + rows.length;
     $(".try").hidden = !item.foldable;
     $(".try").href = home + "?wallpaper=" + item.id;

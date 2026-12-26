@@ -239,12 +239,10 @@ class Pages:
         label = self.t("Download", "下载原图")
         return f'<a class="download" data-id="{item["id"]}" href="{self.original_link(item["img"]["full"])}" download="{esc(item["download_filename"])}">{icon("down", 19)}{label}</a>'
 
-    def grid(self, items, *, deferred=False, captions=False):
+    def grid(self, items, *, captions=False):
         cards = []
         for i in items:
-            tile = image(i, deferred=deferred)
-            if deferred:
-                tile += f"<noscript>{image(i)}</noscript>"
+            tile = image(i)
             pixels = f"<small>{size(i)}</small>" if captions else ""
             cards.append(f"""<article data-id="{i["id"]}">
   <a class="tile" href="{self.home}w/{i["id"]}/">{tile}<span>{esc(i["title"])}</span>{pixels}</a>
@@ -453,7 +451,7 @@ class Pages:
     <p>{t("Try fewer words or remove the series and device filters.", "试试更短的词，或去掉系列和机型限制。")}</p>
     <button>{t("View all wallpapers", "查看全部壁纸")} {icon("right", 16)}</button>
   </div>
-  {self.grid(self.items, deferred=bool(self.film), captions=True)}
+  {self.grid(self.items, captions=True)}
 </section>
 {self.guide()}"""
         )

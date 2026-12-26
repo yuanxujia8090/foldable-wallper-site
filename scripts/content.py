@@ -69,8 +69,8 @@ INFO = {
             "请勿将图库再分发为竞争产品、批量抓取图床，或将 AI 辅助创作的作品误称为纯人工创作。",
         ),
         (
-            "For copyright or takedown requests, email us at the address below.",
-            "如有版权或下架请求，请发邮件至下方地址。",
+            "For other uses, email us with the wallpaper link and your intended use to ask about permission. You can also send copyright or takedown requests.",
+            "如需用于其他场景，请将壁纸链接和用途发至下方邮箱，咨询授权。版权或下架请求也可发送至该邮箱。",
         ),
     ),
 }

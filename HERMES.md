@@ -28,6 +28,8 @@ python3 studio/release.py
 
 本机使用 `~/.hermes/scripts/unfoldpaper-{draw,release}.sh`，以 `--no-agent --deliver local --timezone Asia/Shanghai --catch-up off` 调度。登录后由 Gateway 执行，Mac 需要保持可运行。运行副本在 `~/.local/state/unfoldpaper/runtime`，由本站 studio 代码与 public/config/devices.json 组成。更新脚本后需同步此副本。用 `hermes cron list` 查看任务，`hermes cron runs` 查看执行记录，`hermes cron pause <ID>` 暂停。
 
+新发布的原图文件名包含机型、英文标题、作品 ID 和内容哈希，下载名省略哈希。已上线原图保留原地址。合并发布脚本改动后再同步本机运行副本的 `studio/release.py`，无需修改调度或重新审核候选图。
+
 ## 艺术方向与质量红线
 
 | 配方 | 绘制方式 | 审查重点 |

@@ -136,7 +136,7 @@
     $(".position").textContent = (index + 1) + " / " + rows.length;
     $(".try").hidden = !item.foldable;
     $(".try").href = home + "?wallpaper=" + item.id;
-    $(".original").href = big.href = download.href = item.full;
+    $(".original").href = big.href = download.href = window.T9_originalLink(item.full);
     download.dataset.id = item.id;
     download.download = item.download_filename;
     $(".notice").hidden = true;

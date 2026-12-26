@@ -172,7 +172,7 @@
     $(".more").href = home + "w/" + item.id + "/";
     const link = $(".download");
     link.dataset.id = item.id;
-    link.href = window.T9_src(item, "full");
+    link.href = window.T9_originalLink(window.T9_src(item, "full"));
     link.download = item.download_filename;
     $(".perspective").setAttribute("aria-label", item.alt);
     const url = window.T9_src(item, "preview");

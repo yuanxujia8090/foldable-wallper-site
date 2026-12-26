@@ -127,7 +127,7 @@ def sitemap(origin, routes, items):
     return ET.tostring(root, encoding="unicode", xml_declaration=True) + "\n"
 
 
-def reading_index(origin, routes):
+def reading_index(origin, routes, devices):
     """Small optional Markdown directory of human-readable, canonical pages."""
     lines = [
         "# Unfold Paper",
@@ -140,7 +140,8 @@ def reading_index(origin, routes):
     entries = [
         ("", "Foldable wallpapers", "折叠屏壁纸"),
         *((f"series/{key}/", *labels) for key, (labels, _) in SERIES.items()),
-        ("devices/iphone-duo/", "Inner screen reference", "内屏参考尺寸"),
+        ("devices/", "Browse by device", "按机型挑选"),
+        *((f"devices/{key}/", model["name"], model["name"]) for key, model in devices.items()),
         ("about/", "About", "关于"),
         ("copyright/", "Usage terms", "版权说明"),
         ("privacy/", "Privacy", "隐私说明"),

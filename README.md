@@ -1,6 +1,6 @@
 # Unfold Paper
 
-面向折叠屏的静态壁纸站。英文首页在 `/`，简体中文首页在 `/zh/`。Cloudflare Pages 直接托管 `public/` 和预览图，原图由 Cloudflare R2 提供。独立仓 `yuanxujia8090/foldable-wallper-site`，Aaron 自管 Cloudflare，不合入 ZKK666/website。
+面向折叠屏的静态壁纸站。英文首页在 `/`，简体中文首页在 `/zh/`。Cloudflare Pages 直接托管 `public/` 和预览图，历史原图由 Cloudflare R2 提供，新程序绘制的原图随 Pages 部署。独立仓 `yuanxujia8090/foldable-wallper-site`，Aaron 自管 Cloudflare，不合入 ZKK666/website。
 
 ## 本地开发
 
@@ -19,7 +19,7 @@ python3 scripts/preview.py
 - `scripts/content.py` 保存双语系列定义和说明文案。`public/site.css`、`public/icons.svg`、`public/app.js`、`public/wallpapers.js` 为共享资源。
 - 首页从内嵌的 `#app-data` 读取已发布条目，不在运行时请求清单。无脚本时仍可浏览详情页与原图。预览地址可带 `?wallpaper=paper-03`，搜索和系列可用 `?q=mist&series=mist`，兼容旧的 `?style=dark`。
 - `public/config/site.json` 的 `origin` 控制 canonical、语言链接、分享链接、robots 和站点地图。`featured` 控制预览条开头的顺序，首个可用条目兼作首页分享图。`gallery_order` 控制同日图片顺序，新批次优先。`dark_clock` 指定使用深色时钟的亮图。
-- `public/config/devices.json` 是内屏参考画布，设备页只列出宽高均为参考值两倍的折叠屏文件。模拟器不代表真机验证结果。
+- `public/config/devices.json` 是内屏参考画布，机型专题只列出双边分辨率充足、居中裁切损失不超过 8% 的折叠屏图片。模拟器不代表真机验证结果。
 
 ## 搜索与引用
 
@@ -28,7 +28,11 @@ python3 scripts/preview.py
 - `sitemap.xml` 收录两种语言的规范页面，并为每个单张页列出原图。`llms.txt` 是可选的双语阅读目录，随系列和机型页增减自动更新。查询参数只用于恢复浏览状态。
 - 发布后核对 `/robots.txt`、`/sitemap.xml`、`/llms.txt` 和代表性单张页，确保主域与图片域均可被访问。
 
-## Aaron 上线步骤
+## 发布与维护
+
+日常发布按 [Hermes 操作手册](HERMES.md) 走审图、PR 和 Pages 自动部署。界面改动遵循 [设计规范](DESIGN.md)。下方 R2 流程用于维护已有资产。
+
+## 旧图床与手工发布参考
 
 ### 1. Cloudflare R2
 
@@ -119,6 +123,7 @@ python3 scripts/preview.py
 
 ## 运维 / 上线
 
+- [本地 Hermes 生图、审图与定期发布方案](./HERMES.md)（含只读巡检和故障恢复）
 - **首次上线操作手册：** [LAUNCH.md](./LAUNCH.md)（含未完成清单）
 - 日常运维：[OPS.md](./OPS.md)
 - 访客冒烟：[SMOKE.md](./SMOKE.md)

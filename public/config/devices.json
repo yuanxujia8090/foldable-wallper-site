@@ -1,6 +1,17 @@
 {
-  "name": "iPhone Duo",
-  "reference_width": 2670,
-  "reference_height": 1878,
-  "notes": "Editorial reference for the inner-screen preview. Not a verified hardware specification."
+  "iphone-duo": {
+    "name": "iPhone Duo", "width": 2670, "height": 1878,
+    "source": "https://www.apple.com/iphone-duo/specs/",
+    "picks": ["paper-03","mist-04","mineral-09"]
+  },
+  "galaxy-z-fold8": {
+    "name": "Galaxy Z Fold8", "width": 2448, "height": 1848,
+    "source": "https://www.samsung.com/uk/business/smartphones/galaxy-z/galaxy-z-fold8-lavender-256gb-sm-f971blvbeub/",
+    "picks": ["mineral-03","paper-05","mist-10"]
+  },
+  "pura-x-max": {
+    "name": "HUAWEI Pura X Max", "width": 2584, "height": 1828,
+    "source": "https://consumer.huawei.com/cn/phones/pura-x-max/specs/",
+    "picks": ["mist-06","mineral-01","paper-09"]
+  }
 }

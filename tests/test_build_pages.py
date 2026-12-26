@@ -60,7 +60,12 @@ class SiteTest(unittest.TestCase):
                     self.assertIn(f'imagesrcset="{current["srcset"]}"', html)
                     self.assertIn(f' srcset="{current["srcset"]}"', html)
                 self.assertIn('id="viewer"', html)
-                self.assertIn('href="' + escape(current["full"]) + '" download=', html)
+                self.assertIn(
+                    'href="'
+                    + escape(current["full"].removeprefix("https://unfoldpaper.com"))
+                    + '" download=',
+                    html,
+                )
                 for row in data:
                     dest = path.parent.parent / row["id"] / "index.html"
                     self.assertIn(
@@ -94,7 +99,10 @@ class SiteTest(unittest.TestCase):
                 self.assertNotIn(f'<img src="{images["full"]}"', home)
                 detail = files[public / lang / "w" / row["id"] / "index.html"]
                 self.assertIn(f'<img src="{images["preview"]}"', detail)
-                self.assertIn(f'href="{images["full"]}" download=', detail)
+                self.assertIn(
+                    f'href="{images["full"].removeprefix("https://unfoldpaper.com")}" download=',
+                    detail,
+                )
                 for kind in ("preview", "thumb"):
                     if images[kind].startswith("/"):
                         self.assertTrue((public / images[kind][1:]).is_file())
@@ -147,7 +155,9 @@ class SiteTest(unittest.TestCase):
                     self.assertTrue(doc.meta[key])
                 self.assertEqual(doc.meta["og:url"], url)
                 for link in doc.links:
-                    if link.startswith("/"):
+                    if link.startswith("/originals/"):
+                        self.assertTrue((public / link[1:]).is_file())
+                    elif link.startswith("/"):
                         self.assertIn(origin + re.split("[?#]", link)[0], urls)
                 payloads = re.findall(
                     r'<script type="application/ld\+json">(.*?)</script>', source
@@ -174,6 +184,8 @@ class SiteTest(unittest.TestCase):
                 )
 
     def test_image_sitemap_and_usage_match_detail_pages(self):
+        for folder in ("originals", "previews"):
+            shutil.copytree(ROOT / "public" / folder, self.public / folder)
         files = site.generate(self.public)
         origin = site.read(self.public / "config/site.json")["origin"].rstrip("/")
         rows = site.read(self.catalog)["items"]

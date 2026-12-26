@@ -245,6 +245,8 @@ class SiteTest(unittest.TestCase):
         self.public = Path(tmp.name)
         for folder in ("data", "config"):
             shutil.copytree(ROOT / "public" / folder, self.public / folder)
+        for name in ("site.css", "app.js", "wallpapers.js", "detail.js"):
+            shutil.copy(ROOT / "public" / name, self.public / name)
         self.catalog = self.public / "data/wallpapers.json"
         self.item = {
             "id": "new-fold",
@@ -258,6 +260,35 @@ class SiteTest(unittest.TestCase):
 
     def save(self):
         self.catalog.write_text(json.dumps({"items": [self.item]}), encoding="utf-8")
+
+    def test_asset_urls_follow_content_across_rebuilds(self):
+        self.save()
+        site.build(self.public)
+        original = site.generate(self.public)
+        for name in ("app.js", "wallpapers.js", "detail.js", "site.css"):
+            with self.subTest(asset=name):
+                asset = self.public / name
+                data = asset.read_bytes()
+                asset.write_bytes(data + b"\n/* updated */")
+                self.assertEqual(site.build(self.public, check=True), 1)
+                updated = site.generate(self.public)
+                asset.write_bytes(data)
+                self.assertEqual(site.build(self.public, check=True), 0)
+                for path, html in original.items():
+                    if path.suffix != ".html":
+                        continue
+                    if (path.name == "404.html" and name != "site.css") or (
+                        name == "detail.js" and path.parent.parent.name != "w"
+                    ):
+                        self.assertEqual(html, updated[path])
+                        continue
+                    pattern = rf'/{re.escape(name)}\?v=[0-9a-f]+(?=")'
+                    old = re.findall(pattern, html)
+                    new = re.findall(pattern, updated[path])
+                    self.assertEqual(len(old), 1, path)
+                    self.assertEqual(len(new), 1, path)
+                    self.assertNotEqual(old, new, path)
+                    self.assertEqual(html.replace(old[0], new[0]), updated[path])
 
     def test_build_replace_and_unlist(self):
         self.save()

@@ -141,6 +141,11 @@ def build_items(rows, translations, config, zh, public=PUBLIC):
 
 
 def generate(public):
+    # Pages serves these files at stable paths. Give each revision a fresh browser cache key.
+    assets = {}
+    for name in ("site.css", "app.js", "wallpapers.js", "detail.js"):
+        version = hashlib.sha256((public / name).read_bytes()).hexdigest()[:12]
+        assets[name] = f"/{name}?v={version}"
     config = read(public / "config/site.json")
     device = read(public / "config/devices.json")
     origin = https(config["origin"].rstrip("/"))
@@ -151,13 +156,13 @@ def generate(public):
         items = build_items(rows, translations, config, zh, public)
         if not zh:
             catalog = items
-        site = Pages(origin, zh, items, config, device)
+        site = Pages(origin, zh, items, config, device, assets)
         routes.update(site.render())
     files = {
         public / route.lstrip("/") / "index.html": body
         for route, body in routes.items()
     }
-    files[public / "404.html"] = Pages.not_found()
+    files[public / "404.html"] = Pages.not_found(assets["site.css"])
     for path, body in files.items():
         if "picsum.photos" in body:
             raise ValueError(f"{path}: placeholder image in output")

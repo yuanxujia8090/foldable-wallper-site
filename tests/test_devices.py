@@ -33,7 +33,7 @@ class DeviceCollections(unittest.TestCase):
             }
             for w, h in [(2670, 1878), (5340, 3756), (1344, 944), (4100, 1900)]
         ]
-        pages = site.Pages("https://example.com", False, items, {}, d)
+        pages = site.Pages("https://example.com", False, items, {}, d, assets={})
         for entries in pages.collections.values():
             self.assertEqual({item["id"] for _, item in entries}, {"2670", "5340"})
         self.assertAlmostEqual(pages.collections["iphone-duo"][0][0], 0)

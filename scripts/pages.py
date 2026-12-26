@@ -46,8 +46,9 @@ def image(item, kind="thumb", lazy=True, *, deferred=False, extra=""):
 
 
 class Pages:
-    def __init__(self, origin, zh, items, config, device):
+    def __init__(self, origin, zh, items, config, device, assets):
         self.origin = origin
+        self.assets = assets
         self.zh = zh
         self.home = "/zh/" if zh else "/"
         self.device = device
@@ -147,7 +148,7 @@ class Pages:
             hints = responsive(item, "image") if item else ""
             preload = f'<link rel="preload" as="image" href="{src}"{hints} fetchpriority="high">'
         if item:
-            preload += '\n<script defer src="/detail.js"></script>'
+            preload += f'\n<script defer src="{self.assets["detail.js"]}"></script>'
         if not slug and self.film:
             preload += (
                 "\n<noscript><style>img[data-src]{display:none}</style></noscript>"
@@ -171,7 +172,7 @@ class Pages:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="{self.assets["site.css"]}">
 {preload}
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -191,8 +192,8 @@ class Pages:
 <meta property="og:url" content="{canonical}">
 {social_image(cover)}
 <script type="application/ld+json">{embedded(graph)}</script>
-<script defer src="/wallpapers.js"></script>
-<script defer src="/app.js"></script>
+<script defer src="{self.assets["wallpapers.js"]}"></script>
+<script defer src="{self.assets["app.js"]}"></script>
 </head>
 <body class="{"home" if not slug else "inner"}">
 <a class="skip" href="#main">{t("Skip to content", "跳到正文")}</a>
@@ -638,12 +639,12 @@ class Pages:
         return self.routes
 
     @staticmethod
-    def not_found():
+    def not_found(stylesheet):
         return f"""{GENERATED}
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>404 · Unfold Paper</title><link rel="stylesheet" href="/site.css"></head>
+<title>404 · Unfold Paper</title><link rel="stylesheet" href="{stylesheet}"></head>
 <body><main class="info"><h1>404</h1><p>Page not found · <span lang="zh-Hans">找不到这个页面</span></p>
 <a href="/">All wallpapers</a>　<a lang="zh-Hans" href="/zh/">全部壁纸</a></main></body></html>
 """

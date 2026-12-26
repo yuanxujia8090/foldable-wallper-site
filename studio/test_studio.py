@@ -35,6 +35,18 @@ class Studio(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Asset changed"):
             q.valid(b)
 
+    def test_descriptive_filenames_keep_identity(self):
+        m = {
+            "id": "wp-42-silk",
+            "device": "galaxy-z-fold8",
+            "title": "Blue / Silk & Sea",
+            "sha256": "a" * 64,
+        }
+        name = release.image_name(m)
+        self.assertEqual(name, "galaxy-z-fold8-blue-silk-sea-wallpaper-wp-42-silk")
+        m["title"] = "山 / .."
+        self.assertEqual(release.image_name(m), "galaxy-z-fold8-wallpaper-wp-42-silk")
+
     def test_bad_assets(self):
         p = q.STORE / "a.webp"
         for size in [(16, 16), (2448, 1848)]:

@@ -92,10 +92,14 @@ class SiteTest(unittest.TestCase):
             self.assertEqual(home.count(preload), 1)
             self.assertLess(home.index(preload), home.index("application/ld+json"))
             self.assertEqual(home.count(f'<img src="{preview}"'), 2)
-            self.assertEqual(home.count("<noscript><img"), len(data["items"]))
-            self.assertIn(f'data-src="{item["img"]["thumb"]}"', home)
+            grid = home.split('<div class="results">', 1)[1].split("</section>", 1)[0]
+            self.assertNotIn("data-src", grid)
+            self.assertNotIn("<noscript>", grid)
+            self.assertEqual(grid.count('<img src="'), len(data["items"]))
             for row in data["items"]:
                 images = row["img"]
+                self.assertIn(f'<img src="{images["thumb"]}"', grid)
+                self.assertIn(f'alt="{escape(row["alt"])}"', grid)
                 self.assertNotIn(f'<img src="{images["full"]}"', home)
                 detail = files[public / lang / "w" / row["id"] / "index.html"]
                 self.assertIn(f'<img src="{images["preview"]}"', detail)
@@ -201,6 +205,9 @@ class SiteTest(unittest.TestCase):
             url = node.findtext("{*}loc")
             image = node.findtext("{*}image/{*}loc")
             if image:
+                node_date = node.findtext("{*}lastmod")
+                self.assertTrue(node_date)
+                self.assertGreaterEqual(node_date, expected[url]["created_at"])
                 found[url] = image
         self.assertEqual(set(found), set(expected))
         for url, src in found.items():
@@ -220,11 +227,60 @@ class SiteTest(unittest.TestCase):
             item = page["mainEntity"]
             self.assertEqual(item["@type"], "ImageObject")
             self.assertEqual(item["contentUrl"], src)
+            self.assertEqual(item["publisher"]["name"], "Unfold Paper")
+            self.assertIn("Unfold Paper", item["creditText"])
+            self.assertEqual(item["acquireLicensePage"], item["license"])
+            self.assertIn(f'alt="{escape(item["description"])}"', source)
             self.assertEqual(
                 item["license"],
                 origin + ("/zh/" if path.startswith("zh/") else "/") + "copyright/",
             )
             self.assertEqual([item["width"], item["height"]], [row["w"], row["h"]])
+
+    def test_sitemap_date_tracks_only_affected_content(self):
+        def dates():
+            files = site.generate(self.public)
+            root = ElementTree.fromstring(files[self.public / "sitemap.xml"])
+            return {
+                n.findtext("{*}loc").removeprefix(
+                    "https://unfoldpaper.com"
+                ): n.findtext("{*}lastmod")
+                for n in root
+            }
+
+        self.item.update(series="mist", w=2448, h=1848, created_at="2030-03-04")
+        other = dict(self.item, id="second", series="paper", w=2584, h=1828)
+
+        def save():
+            self.catalog.write_text(json.dumps({"items": [self.item, other]}))
+
+        save()
+        before = dates()
+        self.item["updated_at"] = "2030-03-10"
+        save()
+        after = dates()
+        self.assertEqual(after, dates())
+        for lang in ["/", "/zh/"]:
+            for route in [
+                "",
+                "w/new-fold/",
+                "series/mist/",
+                "devices/",
+                "devices/galaxy-z-fold8/",
+            ]:
+                self.assertEqual(before[lang + route], "2030-03-04")
+                self.assertEqual(after[lang + route], "2030-03-10")
+            for route in [
+                "series/paper/",
+                "devices/pura-x-max/",
+                "w/second/",
+                "about/",
+            ]:
+                self.assertEqual(after[lang + route], before[lang + route])
+        self.item["updated_at"] = "2030-02-30"
+        save()
+        with self.assertRaisesRegex(ValueError, "new-fold"):
+            dates()
 
     def test_guide_and_reading_index_only_link_to_existing_content(self):
         self.save()

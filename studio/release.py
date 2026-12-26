@@ -4,6 +4,7 @@ import argparse
 import fcntl
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -27,6 +28,13 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def image_name(manifest):
+    """Stable, URL-safe name for new releases. Retain the ID for repeated titles."""
+    title = re.sub(r"[^a-z0-9]+", "-", manifest["title"].lower())[:60].strip("-")
+    parts = (manifest["device"], title, "wallpaper", manifest["id"])
+    return "-".join(part for part in parts if part)
+
+
 def stage(root, batch, day):
     if not q.approved(batch):
         raise ValueError("Review required")
@@ -44,7 +52,8 @@ def stage(root, batch, day):
     device = read(public / "config/devices.json")[m["device"]]
     if device != q.DEVICES[m["device"]]:
         raise ValueError("Device configuration changed")
-    name = key + "-" + m["sha256"][:16] + ".webp"
+    filename = image_name(m)
+    name = filename + "-" + m["sha256"][:16] + ".webp"
     original = public / "originals" / name
     original.parent.mkdir(exist_ok=True)
     if original.exists():
@@ -97,7 +106,7 @@ def stage(root, batch, day):
         status="published",
         batch_id="studio-" + day,
         cdn_url=url,
-        download_filename=key + ".webp",
+        download_filename=filename + ".webp",
     )
     doc["items"].append(item)
     doc.update(

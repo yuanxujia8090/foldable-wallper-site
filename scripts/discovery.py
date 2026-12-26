@@ -1,5 +1,6 @@
 """Page and image metadata generated from the same records as the visible gallery."""
 
+from datetime import date
 from html import escape
 from pathlib import PurePosixPath
 from urllib.parse import urljoin, urlsplit
@@ -49,6 +50,15 @@ def page_graph(
             "width": item["w"],
             "height": item["h"],
             "license": base + "copyright/",
+            "acquireLicensePage": base + "copyright/",
+            "publisher": {
+                "@type": "Organization",
+                "name": website["name"],
+                "url": origin + "/",
+            },
+            "creditText": "Published by Unfold Paper"
+            if lang == "en"
+            else "由 Unfold Paper 发布",
         }
         fmt = image_format(item)
         if fmt:
@@ -107,7 +117,53 @@ def social_image(cover):
     )
 
 
-def sitemap(origin, routes, items):
+def content_dates(site, rows, revisions):
+    """Use editorial dates and the actual membership of each bilingual listing."""
+
+    def checked(value, key):
+        try:
+            if date.fromisoformat(value).isoformat() == value:
+                return value
+        except (TypeError, ValueError):
+            pass
+        raise ValueError(f"{key}: expected a valid YYYY-MM-DD date")
+
+    dates = {}
+    for row in rows:
+        if row.get("status", "published") != "published":
+            continue
+        key = row["id"]
+        dates[key] = max(
+            (
+                checked(row[field], key)
+                for field in ("created_at", "updated_at")
+                if field in row
+            ),
+            default="",
+        )
+
+    # Slugs are language-independent. Allow explicit updates for edits and removals.
+    result = {slug: checked(day, slug) for slug, day in revisions.items()}
+
+    def include(slug, items):
+        result[slug] = max([result.get(slug, ""), *(dates[i["id"]] for i in items)])
+
+    include("", site.items)
+    for item in site.items:
+        slug = f"w/{item['id']}/"
+        result[slug] = max(
+            dates[item["id"]], result.get(slug, ""), result.get("w/", "")
+        )
+    for key, items in site.groups.items():
+        include(f"series/{key}/", items)
+    for key, pairs in site.collections.items():
+        slug = f"devices/{key}/"
+        include(slug, [item for _, item in pairs])
+        result["devices/"] = max(result.get("devices/", ""), result[slug])
+    return result
+
+
+def sitemap(origin, routes, items, dates):
     images = {row["id"]: row["img"]["full"] for row in items}
     root = ET.Element(
         "urlset",
@@ -119,7 +175,10 @@ def sitemap(origin, routes, items):
     for route in routes:
         url = ET.SubElement(root, "url")
         ET.SubElement(url, "loc").text = origin + route
-        if route.startswith(("/w/", "/zh/w/")):
+        slug = route.removeprefix("/zh/").lstrip("/")
+        if dates.get(slug):
+            ET.SubElement(url, "lastmod").text = dates[slug]
+        if slug.startswith("w/"):
             key = route.split("/")[-2]
             picture = ET.SubElement(url, "image:image")
             ET.SubElement(picture, "image:loc").text = images[key]
@@ -141,7 +200,10 @@ def reading_index(origin, routes, devices):
         ("", "Foldable wallpapers", "折叠屏壁纸"),
         *((f"series/{key}/", *labels) for key, (labels, _) in SERIES.items()),
         ("devices/", "Browse by device", "按机型挑选"),
-        *((f"devices/{key}/", model["name"], model["name"]) for key, model in devices.items()),
+        *(
+            (f"devices/{key}/", model["name"], model["name"])
+            for key, model in devices.items()
+        ),
         ("about/", "About", "关于"),
         ("copyright/", "Usage terms", "版权说明"),
         ("privacy/", "Privacy", "隐私说明"),

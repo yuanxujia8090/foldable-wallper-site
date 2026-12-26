@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from content import SERIES, STYLES
-from discovery import reading_index, sitemap
+from discovery import content_dates, reading_index, sitemap
 from pages import GENERATED, Pages
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
@@ -154,9 +154,10 @@ def generate(public):
     routes = {}
     for zh in (False, True):
         items = build_items(rows, translations, config, zh, public)
+        site = Pages(origin, zh, items, config, device, assets)
         if not zh:
             catalog = items
-        site = Pages(origin, zh, items, config, device, assets)
+            dates = content_dates(site, rows, config.get("page_updates", {}))
         routes.update(site.render())
     files = {
         public / route.lstrip("/") / "index.html": body
@@ -169,7 +170,7 @@ def generate(public):
     files[public / "robots.txt"] = (
         f"User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n"
     )
-    files[public / "sitemap.xml"] = sitemap(origin, routes, catalog)
+    files[public / "sitemap.xml"] = sitemap(origin, routes, catalog, dates)
     files[public / "llms.txt"] = reading_index(origin, routes, device)
     return files
 

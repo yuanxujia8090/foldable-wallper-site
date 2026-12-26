@@ -129,8 +129,7 @@
       String(button.dataset.filter === series && !styles.length)));
     const count = matches.length;
     const active = Boolean(q || device.value || series || styles.length);
-    const summary = zh ? count + (active ? " 张匹配的壁纸" : " 张壁纸")
-      : count + (active ? " matching" : "") + (count === 1 ? " wallpaper" : " wallpapers");
+    const summary = zh ? `共 ${count} 张` : `${count} ${count === 1 ? "result" : "results"}`;
     const labels = styles.map(style => items.find(item => item.style === style).label);
     $(".count").textContent = [summary, ...labels].join(" · ");
     $(".empty").hidden = count !== 0;
@@ -158,7 +157,8 @@
     updateURL("q", "");
     updateURL("device", "");
     chooseSeries("");
-    search.focus();
+    // Return to All without opening the suggestions over the filters.
+    filters[0].focus();
   }
 
   function setQuery(value) {

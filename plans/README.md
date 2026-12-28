@@ -4,4 +4,7 @@
 
 | 版本 | 需求 | 状态 | 相关资料 |
 | --- | --- | --- | --- |
+| 0.0.4 | [壁纸详情页 SEO](0.0.4/requirements.md) | 已实现，待合并 | [单图 SEO 分析](0.0.4/competitor-seo.md) · [竞品样本](0.0.2/competitor-samples.csv) |
+| 0.0.3 | [按风格发现壁纸](0.0.3/requirements.md) | 已实现，待合并 | [风格参考](0.0.2/competitor-styles.md) |
+| 0.0.2 | [折叠屏壁纸每日更新与质量控制](0.0.2/requirements.md) | 首张已上线，观察日更 | [第一轮本地盲选](0.0.2/requirements.md#第一轮本地盲选) · [审美偏好](0.0.2/requirements.md#审美偏好) · [竞品风格调研](0.0.2/competitor-styles.md) · [生产与发布流程](../HERMES.md) |
 | 0.0.1 | [Live Pairs 双屏微动壁纸套装](0.0.1/requirements.md) | 暂缓开发 | [调研、原型与样片](0.0.1/README.md) |

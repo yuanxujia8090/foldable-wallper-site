@@ -96,7 +96,8 @@
   const thumbs = all(".film button");
   const language = $(".lang");
   const match = window.T9_galleryIndex(items);
-  const device = $(".refine select");
+  const device = $(".device-filter select");
+  const topic = $(".topic-filter select");
   const tips = $(".suggestions");
   const clearQuery = $(".clear-query");
   const reset = $(".reset");
@@ -120,7 +121,7 @@
 
   function filterGallery() {
     const q = search.value.trim();
-    const matches = match({ q, series, device: device.value, styles });
+    const matches = match({ q, series, device: device.value, topic: topic.value, styles });
     const visible = new Set(matches.map(item => item.id));
     for (const card of cards) card.hidden = !visible.has(card.dataset.id);
     const ratio = device.selectedOptions[0]?.dataset.ratio;
@@ -128,7 +129,7 @@
     filters.forEach(button => button.setAttribute("aria-pressed",
       String(button.dataset.filter === series && !styles.length)));
     const count = matches.length;
-    const active = Boolean(q || device.value || series || styles.length);
+    const active = Boolean(q || device.value || topic.value || series || styles.length);
     const summary = zh ? `共 ${count} 张` : `${count} ${count === 1 ? "result" : "results"}`;
     const labels = styles.map(style => items.find(item => item.style === style).label);
     $(".count").textContent = [summary, ...labels].join(" · ");
@@ -136,6 +137,8 @@
     clearQuery.hidden = !search.value;
     tips.hidden = Boolean(search.value) || document.activeElement !== search;
     reset.hidden = !active;
+    const browse = $(".result-bar .styles-link");
+    if (browse) browse.hidden = active;
   }
 
   function applyQuery() {
@@ -154,6 +157,8 @@
   function resetGallery() {
     search.value = "";
     device.value = "";
+    topic.value = "";
+    updateURL("topic", "");
     updateURL("q", "");
     updateURL("device", "");
     chooseSeries("");
@@ -172,6 +177,10 @@
   clearQuery.addEventListener("click", () => setQuery(""));
   reset.addEventListener("click", resetGallery);
   $(".empty button").addEventListener("click", resetGallery);
+  topic.addEventListener("change", () => {
+    updateURL("topic", topic.value);
+    filterGallery();
+  });
   device.addEventListener("change", () => {
     updateURL("device", device.value);
     filterGallery();
@@ -299,6 +308,7 @@
     const params = new URLSearchParams(location.search);
     search.value = (params.get("q") || "").slice(0, 200);
     device.value = Array.from(device.options).find(option => option.value === params.get("device"))?.value || "";
+    topic.value = Array.from(topic.options).find(option => option.value === params.get("topic"))?.value || "";
     series = filters.find(b => b.dataset.filter === params.get("series"))?.dataset.filter || "";
     styles = params.getAll("style").flatMap(s => s.split(",")).filter(s => items.some(i => i.style === s));
     filterGallery();
@@ -315,5 +325,5 @@
   window.addEventListener("popstate", restore);
   window.addEventListener("hashchange", syncLanguage);
   if (!location.hash && !new URLSearchParams(location.search).has("wallpaper") &&
-      (search.value || device.value || styles.length || series)) $("#library").scrollIntoView();
+      (search.value || device.value || topic.value || styles.length || series)) $("#library").scrollIntoView();
 })();

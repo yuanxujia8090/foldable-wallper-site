@@ -32,6 +32,12 @@ for (const [lang, items] of [["", en], ["zh", zh]]) {
     assert(results(word).length, `No results for suggested search: ${word}`);
   }
   assert.deepEqual(results("", {styles:["dark"]}), items.filter(i => i.style === "dark").map(i => i.id).sort());
+  for (const topic of new Set(items.flatMap(i=>i.topics))) {
+    const ids = Array.from(read(path.join(lang,"styles",topic)).matchAll(/<article data-id="([^"]+)"/g), m=>m[1]).sort();
+    assert.deepEqual(results("",{topic}),ids);
+    const normal=results("山 mist",{series:"mist",device:"iphone-duo"});
+    assert.deepEqual(results("山 mist",{topic,series:"mist",device:"iphone-duo"}),normal.filter(id=>ids.includes(id)));
+  }
   const devices = JSON.parse(fs.readFileSync(path.join(root, "config/devices.json"), "utf8"));
   for (const [slug, d] of Object.entries(devices)) {
     const expected = Array.from(read(path.join(lang, "devices", slug)).matchAll(/<article data-id="([^"]+)"/g), m => m[1]).sort();

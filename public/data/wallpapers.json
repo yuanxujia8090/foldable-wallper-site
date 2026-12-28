@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T08:15:50+08:00",
-  "batch_id": "studio-2026-12-26",
+  "generated_at": "2026-12-28T17:19:11+08:00",
+  "batch_id": "studio-2026-12-28",
   "items": [
     {
       "id": "wp-1029",
@@ -1447,6 +1447,33 @@
       "batch_id": "studio-2026-12-26",
       "cdn_url": "https://unfoldpaper.com/originals/wp-261204-solstice-e7f35f39742f0e57.webp",
       "download_filename": "wp-261204-solstice.webp"
+    },
+    {
+      "id": "wp-2026122800-headland",
+      "title": "Pine at the Inlet",
+      "style": "nature",
+      "series": "mist",
+      "tags": [
+        "mist",
+        "pine",
+        "lake",
+        "ink"
+      ],
+      "alt": "A pine-covered headland meets pale water in blue-grey mist.",
+      "dark_clock": true,
+      "sha256": "e438d951783ebdfd2b32e2cf335272da14d96495185fe442366ca2dc990cd1f9",
+      "w": 2448,
+      "h": 1848,
+      "ratio": "foldable",
+      "device_tags": [
+        "foldable",
+        "Galaxy Z Fold8"
+      ],
+      "created_at": "2026-12-28",
+      "status": "published",
+      "batch_id": "studio-2026-12-28",
+      "cdn_url": "https://unfoldpaper.com/originals/galaxy-z-fold8-pine-at-the-inlet-wallpaper-wp-2026122800-headland-e438d951783ebdfd.webp",
+      "download_filename": "galaxy-z-fold8-pine-at-the-inlet-wallpaper-wp-2026122800-headland.webp"
     }
   ]
 }

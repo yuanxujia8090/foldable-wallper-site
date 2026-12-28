@@ -1,0 +1,18 @@
+<!doctype html><html lang=zh-Hans><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>山海来信 · 静态与微动对照</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 -apple-system,"PingFang SC",sans-serif;background:#f6f8fe;color:#132347;margin:auto;width:min(1100px,92%)}header,nav,section,figcaption{display:flex;align-items:center;gap:10px}header{justify-content:space-between;border-bottom:1px solid #d7e0f2;padding:19px 0;margin-bottom:24px}header b{font-size:19px}h1{margin:0;font-size:32px}p,small{color:#526487}nav{flex-wrap:wrap;margin:14px 0 16px}button{cursor:pointer;font:inherit;padding:8px 16px;border:1px solid #d7e0f2;background:white;border-radius:9px;color:inherit}button[aria-pressed=true]{color:white;background:#174ddd}section{gap:3%;justify-content:center}figure{width:min(44%,31vh);margin:0}body.inner figure{width:48.5%}div{position:relative;overflow:hidden;border-radius:10% / 6.33%;box-shadow:0 10px 28px #142e581a;background:#e4ecff;aspect-ratio:1248/1972}body.inner div{aspect-ratio:2448/1848;border-radius:5% / 6.62%}img,video{width:100%;display:block}time{position:absolute;top:6%;left:0;width:100%;font:bold min(6vh,8vw) Helvetica,sans-serif;letter-spacing:-.05em;text-align:center;color:#352632ed;pointer-events:none}.inner time{font-size:min(6vw,64px)}.off time{display:none}figcaption{justify-content:center;margin:14px 0}a{color:#174ddd;text-decoration:none}p{font-size:14px;text-align:center;margin:10px auto 32px}span{margin-left:auto}label{cursor:pointer}input{accent-color:#174ddd}@media(max-width:660px){header b{font-size:16px}header small{font-size:11px}h1{font-size:27px}button{padding:8px 12px}body.inner section{display:block}body.inner figure{width:100%}.inner time{font-size:10vw}figcaption{font-size:13px}figure{width:48.5%}nav{gap:6px}span{display:none}label{font-size:13px;margin-left:auto}}
+</style>
+<header><b>Unfold Paper</b><small>Galaxy Z Fold8　 /　 本地概念样片</small></header><h1>山海来信</h1>
+<nav><button id="outer" aria-pressed="true">外屏</button><button id="wide" aria-pressed="false">内屏</button><span></span><button id="play">暂停</button><label><input type="checkbox" checked> 时钟</label></nav>
+<section><figure><div><img alt="静态版" src="cover.jpg"><time>09:41</time></div><figcaption>静态　<a href="cover.jpg" download>保存 JPG</a></figcaption></figure>
+<figure><div><video muted loop playsinline autoplay poster="cover.jpg" src="cover.mp4"></video><time>09:41</time></div><figcaption>微动　<a href="cover.mp4" download>保存 MP4</a></figcaption></figure></section>
+<p>6 秒无声循环 · <strong>1248 × 1972</strong>　时钟仅供预览，文件里不含时间。<br>按屏幕尺寸绘制，尚未实测真机裁切和播放。</p>
+<script>
+const q=x=>document.querySelector(x),v=q("video"),links=document.querySelectorAll("a");
+q("input").onchange=e=>document.body.classList.toggle('off',!e.target.checked);
+q("#play").onclick=()=>v.paused?v.play():v.pause();
+v.onplaying=()=>q("#play").textContent='暂停';v.onpause=()=>q("#play").textContent='播放';
+function set(w){const src=w?'inner':'cover';document.body.classList.toggle('inner',w);q('#outer').setAttribute('aria-pressed',!w);q('#wide').setAttribute('aria-pressed',w);q('strong').textContent=w?'2448 × 1848':'1248 × 1972';q('img').src=links[0].href=v.poster=src+'.jpg';v.src=links[1].href=src+'.mp4';v.play().catch(()=>q('#play').textContent='播放')}
+q('#outer').onclick=()=>set(false);q('#wide').onclick=()=>set(true);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause();q("#play").textContent='播放'}else v.play().catch(()=>q("#play").textContent='播放')
+</script></html>

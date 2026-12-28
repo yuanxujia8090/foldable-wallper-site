@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unfold Paper ｜一套山海 · 付费功能研究</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f8fe;color:#132347;font:15px/1.65 'Helvetica Neue','PingFang SC',sans-serif;margin:0 auto;width:min(1260px,90%);padding-bottom:64px}a{color:#174ddd}header,nav,.swatches,.row{display:flex;align-items:center;gap:10px}header{justify-content:space-between;border-bottom:1px solid #d7e0f2;height:80px}header b{font-size:20px;letter-spacing:-.5px}header a{font-weight:500;text-decoration:none}header b:before{content:'◒';color:#174ddd;margin-right:9px}main{margin:46px 0 58px}h1{font-size:clamp(31px,3.2vw,48px);margin:0;letter-spacing:-.03em}h2{font-size:26px;line-height:1.36;margin:38px 0 12px}h3{margin:0 0 12px;font-size:18px}p{margin:6px 0 16px;color:#526487}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #ccd6eb;border-radius:9px;padding:8px 13px;min-height:43px;cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#174ddd;color:#174ddd;background:#edf2ff}input{cursor:text;width:94px}select{flex:1;min-width:0}.deck{display:grid;grid-template-columns:1fr 292px;align-items:stretch;gap:38px;margin-top:30px}.stage{background:#e8eefb;border-radius:18px;padding:4%;align-items:center;display:grid;grid-template-columns:1.9fr .86fr .68fr;gap:4%}.stage figure{margin:0;min-width:0}canvas{width:100%;display:block;border:5px solid #142034;border-radius:6.5%;box-shadow:0 16px 24px #1323471c}#cover{border-radius:11% / 8%}#avatar{border-radius:50%;border:3px solid #fff}
+figcaption{text-align:center;font-size:13px;color:#526487;margin-top:18px;font-variant-numeric:tabular-nums}figcaption b{display:block;color:#132347;font-size:15px}aside label,aside legend{display:block;font-weight:550;color:#526487;font-size:13px;margin-bottom:7px}aside{padding:4px 0}aside>div{margin-bottom:18px}button i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}.swatches button{flex:1;padding:7px 0;font-size:14px}.swatches{gap:7px}.row button{flex:1}.download{width:100%;background:#174ddd;color:#fff;border:none}.download:hover{background:#103fc2;color:white}.small{font-size:13px;margin:10px 0;color:#526487}.study{border-top:1px solid #d7e0f2;padding:18px 0;max-width:940px;margin:auto}.study p,.study li{font-size:16px;color:#304463}.study li{margin:9px 0}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;padding:13px 8px;border-bottom:1px solid #d7e0f2}th:first-child{width:23%}small{color:#526487}button:focus-visible,a:focus-visible{outline:3px solid #174ddd;outline-offset:4px}
+@media(max-width:990px){.deck{grid-template-columns:1fr;gap:20px}aside{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.stage{padding:7% 4%}}@media(max-width:640px){header{height:62px}header b{font-size:17px}main{margin:24px 0}.deck{margin-top:18px}.stage{grid-template-columns:1fr .48fr;gap:16px 12px;padding:16px}.stage figure:first-child{grid-column:1/3}.stage figure:nth-child(2){width:60%;justify-self:end;margin-right:12%}.stage figure:last-child{width:90%;justify-self:start;margin-left:-6%}figcaption{font-size:11px;margin-top:7px}figcaption b{font-size:13px;display:inline;margin-right:4px}aside{display:block}td,th{font-size:13px;padding:9px 5px}h2{font-size:22px}}
+</style>
+<header><b>Unfold Paper</b><a href="#study">查看调研与定价 ↓</a></header>
+<main><h1>山海来信</h1><p>合上手机看近景，展开看远山。把画里的小伙伴带到头像里。</p>
+<div class="deck"><div class="stage">
+<figure><canvas id="inside" aria-label="内屏样稿"></canvas><figcaption><b>内屏</b><span></span></figcaption></figure>
+<figure><canvas id="cover" aria-label="外屏样稿"></canvas><figcaption><b>外屏</b><span></span></figcaption></figure>
+<figure><canvas id="avatar" aria-label="头像圆形预览"></canvas><figcaption><b>头像</b><span></span></figcaption></figure>
+</div>
+<aside><div><label for="model">机型</label><div class="row"><select id="model"><option>iPhone Duo</option><option>Galaxy Z Fold8</option><option>HUAWEI Pura X Max</option></select></div></div>
+<div><label>配色</label><div id="light" class="swatches"><button><i style="background:#de572c"></i>夕照</button><button><i style="background:#237a80"></i>青岚</button><button><i style="background:#504386"></i>月夜</button></div></div>
+<div><label for="name">角色与名牌</label><div class="row"><button id="cat">白猫</button><button id="fox">赤狐</button><input id="name" value="山" maxlength="2" aria-label="最多两个字" placeholder="两字内"></div></div>
+<div><label for="piece">导出本地样稿</label><div class="row"><select id="piece"><option>方形头像</option><option>内屏壁纸</option><option>外屏壁纸</option></select><button id="change">换一景</button></div></div>
+<button class="download" id="save">保存 PNG</button><p class="small">本地概念验证 · 无收费、无上传。头像按方形保存，手机边框仅供预览。</p></aside></div>
+<p class="small">按厂商公布的矩形像素绘制。未做真机验收，系统缩放、圆角和时钟可能影响最终效果。</p></main>
+<script>
+const $=x=>document.getElementById(x),elements=['inside','cover','avatar'].map($),sizes=[[2670,1878,1398,2034],[2448,1848,1248,1972],[2584,1828,1264,1848]];
+const palettes=[
+['#e5c8ac','#ffe4b9','#e04c22','#e6a16f','#b97051','#795058','#394454','#193244','#0b2132','#f4af66','#ffdc92'],
+['#8ebdb9','#ffefcf','#fff5d7','#96bfad','#579993','#36737c','#185366','#0e4050','#082937','#9db9a7','#e7f0ce'],
+['#18214c','#e6aaba','#ffeabc','#ab81aa','#775688','#464375','#282d58','#1b244d','#10162e','#9d8acc','#f5cbb6']];
+let mood=0,foxy=false,seed=2;
+function draw(canvas,index,full=false){
+ const av=index===2, tall=index===1;let size=sizes[$('model').selectedIndex],w=av?1024:size[index*2],h=av?1024:size[index*2+1];
+ if(!full){canvas.nextElementSibling.querySelector('span').textContent=w+' × '+h;let t=Math.min(1,(av?510:tall?800:1280)/Math.max(w,h));w=Math.round(w*t);h=Math.round(h*t)}
+ canvas.width=w;canvas.height=h;
+ let c=canvas.getContext('2d',{willReadFrequently:true}),k=seed+73,r=()=>((k=Math.imul(1664525,k)+1013904223>>>0)/4294967296),p=palettes[mood];
+ function path(a,color){c.fillStyle=color;c.fill(new Path2D(a))}
+ function ellipse(x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
+ function grad(y,Y,a,b){let g=c.createLinearGradient(0,y,0,Y);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+ let sx=w*(av?.24:tall?.33:.29)+w*(r()-.5)*.10,sy=h*(av?.27:tall?.403:.365),rad=Math.min(w,h)*(av?.165:tall?.195:.15);
+ c.fillStyle=grad(0,.66*h,p[0],p[1]);c.fillRect(0,0,w,h);
+ ellipse(sx,sy,rad,rad,p[2]);
+ for(let i=0;i<55;i++){let x=r()*w,y=r()*h*.52;ellipse(x,y,w*r()*.17,h*.0009*r(),'#fff8de46')}
+ for(let i=0;i<4;i++){
+ let a=r()*5,b=r()*4;c.beginPath();c.moveTo(0,h);
+ for(let j=0;j<=900;j++){let u=j/900,t=.41+i*.064+.04*Math.sin(6*u+a)+.034*Math.sin(11*u+b)+.009*Math.sin(36*u+a)+.005*Math.sin(79*u+a)+.005*r()-.1*Math.abs(u-.35);c.lineTo(w*u,h*t)}
+ c.lineTo(w,h);c.closePath();c.fillStyle=grad(.34*h+i*.066*h,.69*h,p[i+3],p[i+3]+'aa');c.fill();
+ }
+ let horizon=h*.655;c.fillStyle=grad(horizon,h,p[9],p[7]);c.fillRect(0,horizon,w,h);
+ for(let j=0;j<1550;j++){let d=r(),x=r()*w;ellipse(x,horizon+d*h*.35,w*.028*r(),h*.0009,(r()<.5?p[7]:p[1])+'32')}
+ for(let j=0;j<380;j++){let d=r();ellipse(sx+w*(r()-.5)*(.04+d*.27)*r(),horizon+d*h*.35,w*.019*r(),h*.0014*r(),p[10]+'c4')}
+ for(let i=0;i<6;i++){let x=w*(.46+r()*.21),y=h*(.21+r()*.12);c.save();c.translate(x,y);c.scale(h/1300*(.4+r()*.7),h/1300);c.rotate(r()-.5);path("M-20 -6 Q-4 -5 0 1 Q8 -8 20 -5 Q10 -5 0 5 Q-7 -3 -20 -6",p[7]);c.restore()}
+ path('M0 '+h+' L0 '+(.96*h)+' Q'+w*.34+' '+h+' '+.6*w+' '+.87*h+' T'+1.2*w+' '+.72*h+' L'+1.2*w+' '+h+'Z',p[8]);
+ if(!av){
+ for(let j=0;j<50;j++){let u=r()*.24+.85,x=u*w,y=h*(.8-.16*(u-.85)),z=(.035+.16*r())*h*(1+u-.94);c.fillStyle=p[8];c.fillRect(x-z*.015,y-z,z*.03,z+h*.12);
+ for(let m=0;m<11;m++){let f=(m+1)/11,t=y-z+z*.79*f,v=z*(.021+.14*f);path('M'+x+' '+(t-z*.2)+' L'+(x+v)+' '+t+' L'+(x-v)+' '+t+'Z',p[8])}}
+ }
+ c.save();c.translate(w*(av?.5:tall?.62:.714),h*(av?.49:tall?.693:.726));let scale=av?w*.0036:tall?w*.00182:h*.00133;c.scale(scale,scale);
+ const fur=foxy?'#d86228':'#fff5d9',ivory='#fff8e4',ink='#292839',scarf=mood===0?'#b63725':mood===1?'#e56726':'#8f68c8';
+ path('M-38 52 Q-82 104 -66 134 Q-52 166 51 158 Q82 158 105 133 Q131 105 111 92 Q103 89 92 103 Q83 111 67 109 L37 45 Z',fur);
+ path('M-54 73 Q-74 120 -45 149 Q-24 160 5 145 Q28 130 23 60Z',ivory);
+ path('M23 33 Q53 68 107 41 Q131 30 151 43 Q122 44 126 63 Q65 91 16 61Z',scarf);
+ path('M-62 30 Q-66 52 -52 63 Q-10 91 49 63 Q68 41 48 30Z',scarf);
+ path(foxy?'M-78 -6 Q-83 -75 -69 -99 Q-45 -89 -20 -58 Q4 -64 19 -60 Q59 -96 69 -98 Q79 -84 76 -12 L92 9 Q74 40 0 56 Q-65 44 -92 11Z':'M-73 -11 Q-83 -56 -73 -81 Q-60 -82 -28 -56 Q-7 -62 20 -59 Q60 -87 65 -80 Q75 -61 70 -16 Q82 27 49 42 Q-1 63 -52 43 Q-89 27 -73 -11Z',fur);
+ path('M-65 -65 Q-59 -65 -41 -47 L-66 -35 Z M56 -65 Q62 -54 61 -35 L39 -47Z',foxy?'#733329':'#eda587');
+ if(foxy){path('M-91 8 Q-57 -13 -12 16 Q38 -16 92 9 Q78 40 -2 57 Q-69 46 -91 8',ivory)}
+ else {path('M18 -57 Q56 -86 65 -80 Q75 -56 70 -13 Q41 -4 25 -27Z','#363d45');path('M55 -65 L41 -47 L61 -35Z','#e99572')}
+ ellipse(-45,-9,5,8,ink);ellipse(15,-9,5,8,ink);ellipse(-46,-12,1.6,2,ivory);ellipse(14,-12,1.6,2,ivory);
+ ellipse(-57,7,9,4,'#ee927677');ellipse(30,7,9,4,'#ee927677');path('M-23 2 Q-17 -1 -10 2 Q-17 13 -23 2',ink);
+ c.strokeStyle=ink;c.lineWidth=1.7;c.lineCap='round';c.stroke(new Path2D('M-17 6 Q-19 15 -26 11 M-17 6 Q-15 15 -9 11'));
+ if(!foxy)c.stroke(new Path2D('M-54 13 L-90 9 M-52 17 L-86 22 M26 14 L75 9 M27 18 L74 25'));
+ let word=Array.from($('name').value.trim()).slice(0,2).join('');
+ if(word){ellipse(-14,69,20,20,'#9a5929');ellipse(-14,68,19,19,'#ffd389');ellipse(-14,68,16.5,16.5,'#fff0bf');c.fillStyle='#663627';c.textAlign='center';c.textBaseline='middle';c.font='bold '+(word.length>1?13:21)+'px sans-serif';c.fillText(word,-14,69,28)}
+ c.restore();
+ const im=c.getImageData(0,0,w,h),data=im.data;for(let i=0;i<data.length;i+=4){let grain=(r()-.5)*(full?14:10);data[i]+=grain;data[i+1]+=grain;data[i+2]+=grain}c.putImageData(im,0,0)
+}
+function paint(){elements.forEach((el,i)=>draw(el,i));$('cat').setAttribute('aria-pressed',!foxy);$('fox').setAttribute('aria-pressed',foxy);[...$('light').children].forEach((b,i)=>b.setAttribute('aria-pressed',mood===i))}
+;[...$('light').children].forEach((b,i)=>b.onclick=()=>{mood=i;paint()});$('cat').onclick=()=>{foxy=false;paint()};$('fox').onclick=()=>{foxy=true;paint()};$('change').onclick=()=>{seed+=734;paint()};$('model').onchange=paint;
+let frame;$('name').oninput=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(paint)};
+$('save').onclick=()=>{let index=[2,0,1][$('piece').selectedIndex],canvas=document.createElement('canvas');canvas.id=elements[index].id;$('save').textContent='正在绘制…';$('save').disabled=true;draw(canvas,index,true);canvas.toBlob(blob=>{$('save').disabled=false;$('save').textContent='保存 PNG';let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='unfold-'+canvas.id+'-'+canvas.width+'x'+canvas.height+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})};paint();
+</script>
+<article class="study" id="study">
+<small>UNFOLD PAPER　 /　 产品调研　 /　 2026.12.26</small>
+<h2>先试卖一套，再决定要不要做生成器</h2>
+<p>沿用现有免费图库，把新创作的角色系列做成「头像＋内外屏」成套作品。上半页可体验一次选角、改名和换景。小样仅供你评估，不含交易、数据采集或自动设置壁纸。画面由本地程序绘制，不需要上传人脸。</p>
+<h3>三种商品如何取舍</h3>
+<table><thead><tr><th>商品</th><th>用户买到什么</th><th>建议</th></tr></thead><tbody>
+<tr><td>单张个性头像</td><td>选角色、名字和配色，按圆形预览。比真人照更适合不愿露脸的用户。</td><td>留一个免费角色，先观察多少人愿意导出和分享。</td></tr>
+<tr><td><b>角色主题套装</b></td><td>一个角色、一个名字、三套配色，每套有横向内屏、竖向外屏和方形头像，共 9 个文件。壁纸和头像分别构图。</td><td><b>第一款付费商品。</b>先测 ¥12.90 或 US$3.99 买断，限制为一款机型和一组名字。</td></tr>
+<tr><td>画师风格壁纸包</td><td>如果用户偏好纯风景，将同一系列做成 8 组独立构图的双屏壁纸，不用填写名字。</td><td>备选。可直接出售 ZIP，先测 ¥19.90 或 US$4.99。</td></tr>
+<tr><td>真人写真或宠物肖像</td><td>用户希望成品像本人或自家宠物，涉及照片、相似度和重做。</td><td>单独研究。当前本地模板能做选角、配饰与照片排版，无法承诺还原本人。</td></tr>
+</tbody></table>
+<p class="small">人民币与美元是两个市场的独立试价。没有本站付款历史和地区分布数据，不能据此预测收入。按次销售适合先验证换机、换头像等偶发需求。</p>
+<h2>九个可核对的市场样本</h2>
+<table><thead><tr><th>产品与来源</th><th>页面可见的功能和价格</th><th>对我们的启发</th></tr></thead><tbody>
+<tr><td><a href="https://play.google.com/store/apps/details?id=com.alice51849.DuoWallpaperStudio">Flip Pairs</a></td><td>5 组免费，带水印。购买一次，解锁全部并去水印。支持自己的照片、配色及文字。</td><td>成对导出已有类似产品。要给出可辨识的角色和系列。</td></tr>
+<tr><td><a href="https://play.google.com/store/apps/details?id=dev.squilo.foldcover">FoldCover</a></td><td>外屏封面和展开图，6 个入门包，离线编辑和折痕避让。</td><td>网页先展示不同构图。无需首发就实现原生动态铰链效果。</td></tr>
+<tr><td><a href="https://digisentials.gumroad.com/l/eggfk">Glowtones</a></td><td>US$10，24 张设计各有 5 个画幅，包括折叠屏内、外屏。</td><td>按屏幕重排画面可以明确写进交付清单。</td></tr>
+<tr><td><a href="https://digisentials.gumroad.com/l/shulst">Layers</a></td><td>22 张手机壁纸，标价 US$5，页面显示 3 条评分。</td><td>普通成品包单张价格低。定制套装要展示用户自己做出的变化。</td></tr>
+<tr><td><a href="https://pfpmaker.com/">PFPMaker</a></td><td>经典版抠图、换背景、加文字与边框免费。</td><td>简单裁切和边框很难成为付费理由。</td></tr>
+<tr><td><a href="https://apps.apple.com/cn/app/id1543157279">头像制作神器</a></td><td>中国区内购列出 ¥12，高级模板、自定义角标、去广告。</td><td>素材与操作便利可以组合收费。App 内购与网页订单各有不同。</td></tr>
+<tr><td><a href="https://apps.apple.com/us/app/picrew-oc-maker-pfp/id6477856733">Picrew</a></td><td>可免费捏头像，美区 Premium 月费 US$3.99。</td><td>先展示原创形象的吸引力。订阅需要持续供给与回访。</td></tr>
+<tr><td><a href="https://www.headshotpro.com/pricing">HeadshotPro</a></td><td>职业照个人套餐 US$29 起。</td><td>职业用途有明确交付标准，不能直接套用到社交头像。</td></tr>
+<tr><td><a href="https://apps.apple.com/us/app/duo-matching-couple-wallpaper/id6832600791">Duo</a></td><td>情侣配对壁纸，美区月费 US$2.99、年费 US$14.99。</td><td>若出现礼物需求，再做双人名牌、拼合头像和两款机型。</td></tr>
+</tbody></table>
+<p class="small">调研时 Flip Pairs 与 FoldCover 在 Google Play 均显示 100+ 下载。下载和商品挂牌价都无法证实成交规模。<a href="https://www.reddit.com/r/GalaxyFold/comments/tp0aiu/">用户讨论</a>提供了配对需求的个案，不能据此估计市场大小。</p>
+<h2>如何判断头像值不值得做</h2>
+<ol><li><b>先验证成品。</b>找 8–12 位有折叠屏的用户，给他们同场景的纯风景版与角色版。让用户自己保存和设置手机，记录哪一张真正用上，观察外屏时钟是否挡脸、折痕是否经过主体、头像缩小后能否认出角色。</li>
+<li><b>用真实价格比较。</b>沿用现有免费原图下载，在下方放「做一套同款」。先上一个主题，选择机型后并排展示双屏版 ¥9.90 和加头像版 ¥12.90。将两版的角色、名牌、配色和壁纸数量保持一致，只有后者多三张头像。明确付款与交付方式，未开售时标注内测，不收款。</li>
+<li><b>先看有无订单。</b>统计同一周期的独立预览用户、改名人数、选版、发起结账、付款成功、成功取图、退款。避免记录名字、照片。付款流程跑通后，先累计 100 个看到价格的有效独立预览，若 0 单，先查结账失败、流量来源和样稿吸引力。若有 3–5 个真实订单，可继续人工试卖。这是内部试验门槛，不能据此推算稳定转化率。</li>
+<li><b>再决定头像定位。</b>有了至少 20 单再看加购占比和每位预览用户的净收入。喜欢改头像却不买，可把头像留作免费入口。双屏版成交更多，就优先增加主题与机型。对照片还原有明确付费需求时，另行验证隐私、成本和重做流程。</li></ol>
+<h2>先让支付和交付足够简单</h2>
+<p>首批订单可用托管收银台，按订单参数人工运行本地绘图，核对后用私密下载链接交付。明确告知交付时限和可修改次数。付费原图、订单数据、用户名字都不进入公开 Git、Pages、站点地图或 Hermes 免费图发布队列。只使用来源清楚、允许销售的素材，另写个人使用授权和退款说明。</p>
+<p>以 <a href="https://www.lemonsqueezy.com/pricing">Lemon Squeezy</a> 公示基础费率 5% + US$0.50 为例，US$0.99 单笔约剩 US$0.44，US$3.99 约剩 US$3.29。尚未计入<a href="https://docs.lemonsqueezy.com/help/getting-started/fees">跨境和其他附加费</a>、税、退款或人力。落地前需确认经营主体所在地、收款资格和目标地区的支付习惯。</p>
+<p>若订单稳定，支付回调验证通过后再生成高清文件，交付时使用短期授权链接。本地演示已包含完整绘图代码，不能直接作为正式付费下载保护。</p>
+<p class="small">尺寸参考　<a href="https://www.apple.com/iphone-duo/specs/">Apple</a>　<a href="https://www.samsung.com/uk/business/smartphones/galaxy-z/galaxy-z-fold8-lavender-256gb-sm-f971blvbeub/">Samsung</a>　<a href="https://consumer.huawei.com/cn/phones/pura-x-max/specs/">华为</a>　 ·　<a href="#">返回样稿 ↑</a></p>
+</article></html>

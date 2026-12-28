@@ -312,11 +312,19 @@ article { position: relative; min-width: 0; }
   border-radius: 8px;
   background: #fffd;
 }
-.controls { gap: 26px; font-size: 14px; }
+/* The same full-width layer is clipped by each half of the folding screen. */
+.phone[data-mode="home"] .screen::before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  background: url("/home-screen.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.controls { flex-wrap: wrap; gap: 8px 18px; font-size: 14px; max-width: 100%; min-width: 0; }
 .switch { gap: 1px; background: #5574ac20; border-radius: 30px; padding: 4px; }
-.switch button { padding: 8px 16px; gap: 6px; border-radius: 28px; }
+.switch button { min-height: 44px; padding: 8px 12px; gap: 6px; border-radius: 28px; }
 .switch [aria-pressed=true] { background: #fffe; box-shadow: 0 2px 5px #20478c15; }
-.controls label { gap: 9px; }
+.controls label { gap: 9px; min-height: 44px; }
 input[type=range] {
   width: clamp(74px,8vw,150px);
   accent-color: var(--accent);
@@ -344,7 +352,7 @@ input[type=range] {
 
 /* The static links and full-size download remain usable without scripts. */
 [hidden],html:not(.ready) .clock,
-.clean .clock,.clean .screen i { display: none!important; }
+.phone:not([data-mode="lock"]) .clock,.phone[data-mode="image"] .screen i,html:not(.ready) .screen i { display: none!important; }
 /* Reserve the controls' space while the deferred scripts initialize. */
 html:not(.ready) .enhanced { visibility: hidden; }
 @media (scripting: none) {
@@ -448,7 +456,7 @@ footer a:first-child { margin-right: auto; font-weight: 600; }
   .actions { gap: 14px; }
   .download { padding: 0 18px; }
   .copy p { font-size: 14px; gap: 8px; flex-wrap: wrap; }
-  .controls { gap: 14px; font-size: 13px; }
+  .controls { gap: 4px 12px; font-size: 13px; }
   .switch button { padding: 7px 10px; }
   .film button { width: calc((100% - 3.1vw)/6); }
   .studio { min-height: 0; }
@@ -832,4 +840,25 @@ body:has(#viewer[open]) { overflow: hidden; }
 @media(max-width:375px) {
   .refine svg:first-child { display:none; }
   .refine select { padding-left:0; padding-right:18px; }
+}
+
+.favorite,.saved-only { color:var(--soft); min-height:44px; min-width:44px; border-radius:50%; }
+.favorite:hover,.saved-only:hover,.favorite[aria-pressed=true],.saved-only[aria-pressed=true] { color:var(--accent); }
+.favorite[aria-pressed=true] svg,.saved-only[aria-pressed=true] svg { fill:currentColor; }
+.results .favorite { position:absolute; right:2px; top:2px; }
+.results .favorite::before { content:""; position:absolute; inset:6px; border-radius:50%; background:#fffffff2; box-shadow:0 1px 5px #13234720; }
+.results .favorite svg { position:relative; }
+.paging .favorite { background:#ffffff7a; }
+.saved-only { gap:5px; border-radius:8px; font-weight:500; }
+.saved-only span { font-variant-numeric:tabular-nums; }
+.result-bar { flex-wrap:wrap; }
+
+@media(max-width:1100px) {
+  .controls .switch button { padding-inline:9px; gap:4px; }
+  .controls .switch svg { display:none; }
+}
+@media(max-width:520px) {
+  .controls { flex-direction:column; gap:0; }
+  .controls input { width:40vw; }
+  .controls .switch button { min-width:70px; }
 }

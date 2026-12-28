@@ -66,6 +66,51 @@
     });
     document.head.append(rules);
   }
+  // One key per wallpaper so two tabs saving different images never overwrite a list.
+  const prefix = "unfoldpaper.saved.";
+  const buttons = all(".favorite");
+  const savedOnly = $(".saved-only");
+  const saved = new Set();
+  const idFor = button => (button.closest("article") || $(".download")).dataset.id;
+  function refreshSaved() {
+    saved.clear();
+    for (const button of buttons) {
+      const id = idFor(button);
+      try {
+        if (localStorage.getItem(prefix + id) === "1") saved.add(id);
+      } catch { /* Storage blocked. Explain on interaction. */ }
+      button.hidden = false;
+      button.setAttribute("aria-pressed", String(saved.has(id)));
+      if (!savedOnly && button.closest(".paging")) {
+        button.setAttribute("aria-label", (zh ? "收藏 " : "Save ") + $(".meta h1").textContent);
+      }
+    }
+    if (savedOnly) savedOnly.querySelector("span").textContent = saved.size;
+  }
+
+  function syncSaved() {
+    refreshSaved();
+    if (savedOnly) filterGallery();
+  }
+  refreshSaved();
+  for (const button of buttons) button.addEventListener("click", () => {
+    const key = prefix + idFor(button);
+    try {
+      if (button.getAttribute("aria-pressed") === "true") localStorage.removeItem(key);
+      else localStorage.setItem(key, "1");
+    } catch {
+      message(zh ? "无法更新收藏，请允许此网站使用本地存储。" :
+        "Could not update favorites. Allow site storage in this browser.");
+      return;
+    }
+    syncSaved();
+    if (button.closest("[hidden]")) savedOnly.focus();
+  });
+  document.addEventListener("wallpaperchange", refreshSaved);
+  window.addEventListener("pageshow", e => { if (e.persisted) syncSaved(); });
+  window.addEventListener("storage", e => {
+    if (!e.key || e.key.startsWith(prefix)) syncSaved();
+  });
   if (!$("#app-data")) return;
 
   const { home, items } = window.T9_readAppData();
@@ -102,6 +147,15 @@
   const clearQuery = $(".clear-query");
   const reset = $(".reset");
   const alternate = language.pathname;
+  const emptyTitle = $(".empty h2").textContent;
+  const emptyTip = $(".empty p").textContent;
+  let onlySaved = false;
+  savedOnly.hidden = false;
+  savedOnly.addEventListener("click", () => {
+    onlySaved = !onlySaved;
+    updateURL("saved", onlySaved ? "1" : "");
+    filterGallery();
+  });
   let selected = 0;
   let series = "";
   let styles = [];
@@ -122,18 +176,23 @@
   function filterGallery() {
     const q = search.value.trim();
     const matches = match({ q, series, device: device.value, topic: topic.value, styles });
-    const visible = new Set(matches.map(item => item.id));
+    const visible = new Set(matches.filter(item => !onlySaved || saved.has(item.id)).map(item => item.id));
+    savedOnly.setAttribute("aria-pressed", String(onlySaved));
     for (const card of cards) card.hidden = !visible.has(card.dataset.id);
     const ratio = device.selectedOptions[0]?.dataset.ratio;
     $(".results").style.setProperty("--crop", ratio || "");
     filters.forEach(button => button.setAttribute("aria-pressed",
       String(button.dataset.filter === series && !styles.length)));
-    const count = matches.length;
-    const active = Boolean(q || device.value || topic.value || series || styles.length);
+    const count = visible.size;
+    const active = onlySaved || Boolean(q || device.value || topic.value || series || styles.length);
     const summary = zh ? `共 ${count} 张` : `${count} ${count === 1 ? "result" : "results"}`;
     const labels = styles.map(style => items.find(item => item.style === style).label);
     $(".count").textContent = [summary, ...labels].join(" · ");
     $(".empty").hidden = count !== 0;
+    const noneSaved = onlySaved && !saved.size;
+    $(".empty h2").textContent = noneSaved ? (zh ? "还没有收藏" : "No saved wallpapers yet") : emptyTitle;
+    $(".empty p").textContent = noneSaved ? (zh ? "点按壁纸上的爱心，收藏到当前浏览器。" :
+      "Tap the heart on a wallpaper to save it in this browser.") : emptyTip;
     clearQuery.hidden = !search.value;
     tips.hidden = Boolean(search.value) || document.activeElement !== search;
     reset.hidden = !active;
@@ -155,6 +214,8 @@
   }
 
   function resetGallery() {
+    onlySaved = false;
+    updateURL("saved", "");
     search.value = "";
     device.value = "";
     topic.value = "";
@@ -272,9 +333,9 @@
     slider.addEventListener("input", fold);
     window.addEventListener("resize", fold);
     fold();
-    const modes = all("[data-lock]");
+    const modes = all(".switch [data-mode]");
     modes.forEach(button => button.addEventListener("click", () => {
-      phone.classList.toggle("clean", button.dataset.lock === "false");
+      phone.dataset.mode = button.dataset.mode;
       modes.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
     }));
     thumbs.forEach((button, index) => button.addEventListener("click", () => preview(index)));
@@ -306,6 +367,7 @@
 
   function restore() {
     const params = new URLSearchParams(location.search);
+    onlySaved = params.get("saved") === "1";
     search.value = (params.get("q") || "").slice(0, 200);
     device.value = Array.from(device.options).find(option => option.value === params.get("device"))?.value || "";
     topic.value = Array.from(topic.options).find(option => option.value === params.get("topic"))?.value || "";
@@ -325,5 +387,5 @@
   window.addEventListener("popstate", restore);
   window.addEventListener("hashchange", syncLanguage);
   if (!location.hash && !new URLSearchParams(location.search).has("wallpaper") &&
-      (search.value || device.value || topic.value || styles.length || series)) $("#library").scrollIntoView();
+      (onlySaved || search.value || device.value || topic.value || styles.length || series)) $("#library").scrollIntoView();
 })();

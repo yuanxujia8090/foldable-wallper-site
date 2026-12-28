@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510" fill="none">
+  <defs>
+    <rect id="base" x="-25" y="-25" width="50" height="50" rx="14" fill="currentColor" stroke="#fff" stroke-opacity=".42"/>
+    <g id="sun"><circle r="8"/><path d="M0-16v3M0 13v3M-16 0h3M13 0h3M-11-11l2 2M9 9l2 2M-11 11l2-2M9-9l2-2"/></g>
+    <g id="mail"><rect x="-15" y="-11" width="30" height="22" rx="4"/><path d="m-14-9 14 11 14-11"/></g>
+    <g id="lake"><circle cx="8" cy="-8" r="4"/><path d="m-16 11 11-16L6 11M3 7l6-8 8 12h-33"/></g>
+    <g id="camera"><path d="M-11-9h4l3-4h8l3 4h4q4 0 4 4V8q0 4-4 4h-22q-4 0-4-4V-5q0-4 4-4Z"/><circle cy="1" r="6"/></g>
+  </defs>
+  <g stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(85 64)" color="#5187db"><use href="#base"/><use href="#mail"/></g>
+    <g transform="translate(195 64)" color="#e79b50"><use href="#base"/><use href="#sun"/></g>
+    <g transform="translate(305 64)" color="#31405a"><use href="#base"/><circle r="15"/><path d="M0-10V0l8 4"/></g>
+    <g transform="translate(415 64)" color="#53a39e"><use href="#base"/><use href="#lake"/></g>
+    <g transform="translate(525 64)" color="#cc6579"><use href="#base"/><path d="M-7 8v-19l17-3V5"/><ellipse cx="-11" cy="9" rx="4" ry="3"/><ellipse cx="6" cy="6" rx="4" ry="3"/></g>
+    <g transform="translate(635 64)" color="#8876b7"><use href="#base"/><path d="M-12-11h24v22h-24zM-6-4H6M-6 4h8"/></g>
+    <g transform="translate(85 164)" color="#76ad8b"><use href="#base"/><path d="M0 15Q-22-10 0-14Q22-10 0 15Z"/><circle cy="-4" r="4"/></g>
+    <g transform="translate(195 164)" color="#5773a6"><use href="#base"/><path d="M-15-9H-4L0-5H15V11H-15Z"/></g>
+    <g transform="translate(305 164)" color="#dc8565"><use href="#base"/><path d="M-14-11q7-3 14 1 7-4 14-1v22q-7-3-14 1-7-4-14-1ZM0-10v22"/></g>
+    <g transform="translate(415 164)" color="#526177"><use href="#base"/><circle r="14"/><circle r="6"/></g>
+    <g transform="translate(525 164)" color="#6997cb"><use href="#base"/><path d="m0-15 5 10 11 2-8 8 2 11-10-6-10 6 2-11-8-8 11-2Z"/></g>
+    <g transform="translate(635 164)" color="#b36c91"><use href="#base"/><path d="M-14 0h4l5-11L3 11 9 0h5"/></g>
+    <rect x="175" y="393" width="370" height="76" rx="26" fill="#fff" opacity=".45"/>
+    <g transform="translate(225 431)" color="#53ac82"><use href="#base"/><path d="M-12-13q-4 0-2 7 5 16 20 20 7 2 7-2V6L5 2 2 6Q-4 3-7-3l4-4-4-6Z"/></g>
+    <g transform="translate(315 431)" color="#5084cd"><use href="#base"/><circle r="15"/><path d="m-8 8 5-11 11-5-5 11Z"/></g>
+    <g transform="translate(405 431)" color="#56a4a6"><use href="#base"/><path d="M-12 13l2-7C-21-4-11-13 0-13S16-7 15 0Q14 12-5 10Z"/></g>
+    <g transform="translate(495 431)" color="#394358"><use href="#base"/><use href="#camera"/></g>
+  </g>
+</svg>

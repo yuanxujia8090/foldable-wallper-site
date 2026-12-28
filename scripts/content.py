@@ -50,6 +50,10 @@ INFO = {
             "本站是静态壁纸图库，无需注册或登录。我们不出售个人数据。",
         ),
         (
+            "Saved wallpaper IDs stay in this browser’s local storage. We do not receive your list. Clearing site data removes it.",
+            "收藏的壁纸编号仅保存在当前浏览器的本地存储中，本站不接收收藏清单。清除站点数据会移除收藏。",
+        ),
+        (
             "Cloudflare Pages may record standard hosting logs, including IP address, user agent and request path.",
             "Cloudflare Pages 可能记录常规访问日志，包括 IP 地址、浏览器标识和请求路径。",
         ),

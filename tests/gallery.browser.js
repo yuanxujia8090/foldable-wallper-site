@@ -44,6 +44,7 @@ async function check(browser) {
   await find(".empty button").click();
   assert.equal(await visible(), total);
   await find(".lang").click();
+  await page.waitForSelector("html.ready[lang=en]");
   assert.equal(await fav.getAttribute("aria-pressed"), "true");
   const second = await context.newPage();
   await second.goto(origin + await card.locator("a").getAttribute("href"));
@@ -102,7 +103,6 @@ async function check(browser) {
   assert.equal(await fav.getAttribute("aria-pressed"), "false");
   assert.equal(await visible(), total);
   assert(await original());
-
   assert.deepEqual(errors, []);
   await context.close();
 

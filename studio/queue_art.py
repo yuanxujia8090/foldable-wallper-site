@@ -5,6 +5,7 @@ import fcntl
 import hashlib
 import json
 import re
+from contextlib import contextmanager
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -91,11 +92,56 @@ def valid(batch):
     return m
 
 
+@contextmanager
+def locked(name="queue", *, wait=True):
+    STORE.mkdir(parents=True, exist_ok=True)
+    with (STORE / f"{name}.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+        yield
+
+
+def can_publish(batch):
+    """Legacy CLI approvals are for PRs only, never an automatic merge."""
+    marker = batch / "approved.json"
+    return (
+        not (batch / "rejected.json").exists()
+        and marker.is_file()
+        and json.loads(marker.read_text())
+        == {"manifest": digest(batch / "manifest.json"), "action": "publish"}
+    )
+
+
 def approved(batch):
     marker = batch / "approved.json"
-    return marker.exists() and json.loads(marker.read_text()) == {
-        "manifest": digest(batch / "manifest.json")
-    }
+    return can_publish(batch) or (
+        not (batch / "rejected.json").exists()
+        and marker.is_file()
+        and json.loads(marker.read_text())
+        == {"manifest": digest(batch / "manifest.json")}
+    )
+
+
+def status(batch):
+    if (batch / "live.json").exists():
+        return "live"
+    if (batch / "pr.json").exists():
+        return "submitted"
+    if (batch / "rejected.json").exists():
+        return "rejected"
+    return "approved" if approved(batch) else "pending"
+
+
+def decide(batch, action, token):
+    """Under queue lock, bind a single decision to the exact previewed manifest."""
+    if action not in {"publish", "reject", "propose"} or status(batch) != "pending":
+        raise ValueError("Not pending or unknown action")
+    valid(batch)
+    if digest(batch / "manifest.json") != token:
+        raise ValueError("Review has changed. Reload before approving")
+    record = {"manifest": token}
+    if action == "publish":
+        record["action"] = action
+    write(batch / ("rejected.json" if action == "reject" else "approved.json"), record)
 
 
 def batches():
@@ -153,7 +199,13 @@ def review_page():
     for b in reversed(batches()):
         m = load(b)
         d = DEVICES[m["device"]]
-        label = "已批准" if approved(b) else "待审核"
+        label = {
+            "pending": "待审核",
+            "approved": "已批准",
+            "submitted": "已提交",
+            "live": "已上线",
+            "rejected": "未通过",
+        }[status(b)]
         path = f"candidates/{b.name}/original.webp"
         sections.append(f"""<article><a href="{path}"><img src="{path}" alt="{escape(m["zh"]["alt"])}"><strong style="color:{"#122039" if m["dark_clock"] else "white"}">09:41</strong></a>
         <h2>{escape(m["zh"]["title"])} <small>{label}</small></h2>
@@ -185,7 +237,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX)
         if args.action == "daily":
             day = datetime.now(TZ).date()
-            if len([b for b in batches() if not approved(b)]) >= 12:
+            if len([b for b in batches() if status(b) == "pending"]) >= 12:
                 print("Review queue full")
                 return
             print(
@@ -203,10 +255,7 @@ def main():
             batch = QUEUE / args.id
             if batch not in batches():
                 parser.error("Unknown candidate")
-            valid(batch)
-            write(
-                batch / "approved.json", {"manifest": digest(batch / "manifest.json")}
-            )
+            decide(batch, "propose", digest(batch / "manifest.json"))
         review_page()
         print(STORE / "review.html")
 

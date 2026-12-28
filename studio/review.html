@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日审片 · Unfold Paper</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fe;color:#132347;font:15px/1.6 "Helvetica Neue","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+main,header{width:min(1280px,92%);margin:auto}header,nav,.row,footer,.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}header{height:74px;border-bottom:1px solid #d7e0f2}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}.mark{width:25px;height:23px;display:inline-block;background:#174ddd;clip-path:polygon(0 15%,45% 0,45% 85%,0 100%,0 15%,55% 0,100% 18%,100% 100%,55% 85%,55% 0)}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,38px);letter-spacing:-1.3px}h2{font-size:22px;letter-spacing:-.5px}p,label,small,.muted{color:#526487}small{font-size:13px;display:block}.head{margin:32px 0 18px}.head label{display:flex;align-items:center;gap:6px;cursor:pointer}input{width:18px;height:18px;accent-color:#174ddd}button,a{font:inherit;cursor:pointer;touch-action:manipulation}button{min-height:44px;padding:0 16px;color:#132347;background:white;border:1px solid #d7e0f2;border-radius:10px;font-weight:500}
+button:hover{color:#174ddd;border-color:#8ba9ef}button:disabled{opacity:.55;cursor:default}.primary{background:#174ddd;color:white;border-color:#174ddd}.primary:hover{background:#103bb9;color:white}
+nav{justify-content:flex-start;margin-bottom:22px;gap:7px}nav button{font-size:14px;background:none;border:none;color:#526487}nav button[aria-pressed=true]{color:#174ddd;background:#e3ebff}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 26px}article{min-width:0}
+.cover{position:relative;border-radius:15px;display:block;padding:0;overflow:hidden;border:0;width:100%;aspect-ratio:var(--ratio);background:#e2e9f8;container-type:inline-size}.cover img{display:block;width:100%;height:100%}
+.cover span,.cover:after{display:none;position:absolute;pointer-events:none}.cover span{font:600 10cqw/1.1 "Helvetica Neue",sans-serif;color:var(--clock);top:7%;left:0;right:0;letter-spacing:-.06em;text-align:center}.cover:after{content:"";inset:0;background:linear-gradient(90deg,transparent 48.8%,#07102435 49.9%,#fff3 50.4%,transparent 51.2%)}
+body:has(#clock:checked) .cover span,body:has(#clock:checked) .cover:after{display:block}.cover:hover{cursor:zoom-in}
+.row{margin:13px 0 3px}.row b{font-size:13px;color:#174ddd;font-weight:500}article p{font-size:14px;margin-top:2px}article small{margin-top:5px}footer{justify-content:flex-end;margin-top:13px;border-top:1px solid #d7e0f2;padding-top:12px}footer small{margin-right:auto;font-size:12px}a{color:#174ddd;text-decoration:none}a:hover{text-decoration:underline}
+#notice{border-left:3px solid #174ddd;padding:9px 14px;margin:18px 0;background:#ebf0ff;font-size:14px}#empty{text-align:center;padding:9vh 0}main>small{margin:40px 0 52px}dialog{border:0;border-radius:17px;width:min(460px,94vw);color:inherit;padding:25px}dialog::backdrop{background:#060e22b8;backdrop-filter:blur(7px)}dialog p{margin:12px 0 20px}
+#viewer{padding:0;background:#0c1019;width:min(96vw,1520px);color:white}#viewer .row{padding:0 16px 8px}#viewer button{color:white;background:none;border-color:#ffffff47}
+#pane{overflow:auto;max-height:78vh}#pane img{display:block;max-height:78vh;max-width:100%;margin:auto;cursor:zoom-in}#pane.full img{max-height:none;max-width:none;cursor:zoom-out}
+:focus-visible{outline:3px solid #174ddd;outline-offset:3px}body:has(dialog[open]){overflow:hidden}
+@media(max-width:860px){#grid{grid-template-columns:1fr;gap:32px}.head{margin-top:16px}header{height:62px}.brand{font-size:18px}nav{gap:2px}nav button{padding:0 10px}footer{gap:8px}footer small{width:100%}h2{font-size:20px}.head p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><i class="mark"></i>Unfold Paper</div><button id="refresh">刷新队列</button></header>
+<main>
+<div class="head"><div><h1>今日审片</h1><p id="stats">正在读取本机队列…</p></div><label><input id="clock" type="checkbox">模拟时钟与折痕</label></div>
+<p id="notice" role="status" hidden></p>
+<nav aria-label="审核状态"></nav>
+<section id="grid"></section><p id="empty" hidden></p>
+<small>仅本机可见 · 点击图片查看 100% 细节。核对文字、水印、边缘、双语描述和内屏裁切。每日最多发布一张，多选按批准顺序逐日发布。</small>
+</main>
+<dialog id="confirm"><h2 id="heading"></h2><p id="warn"></p><footer><button id="back" autofocus>取消</button><button class="primary" id="commit"></button></footer></dialog>
+<dialog id="viewer"><div class="row"><b id="caption"></b><div><button id="zoom">100%</button> <button id="close">关闭</button></div></div><div id="pane"><img id="large" alt=""></div></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const key=location.hash.slice(1)||sessionStorage.getItem("studio");
+if(location.hash){sessionStorage.setItem("studio",key);history.replaceState(null,"","/")}
+const state={pending:"待审核",approved:"已批准",submitted:"已提交 PR",merged:"已合并，待核验",closed:"PR 已关闭",live:"已上线"};
+let current=0, timer, epoch=0, urls=[], approving=false;
+function notice(s){$("notice").textContent=s;$("notice").hidden=!s}
+async function api(path,data){
+  const headers={Authorization:"Bearer "+key};
+  const opts={headers};
+  if(data){headers["Content-Type"]="application/json";opts.method="POST";opts.body=JSON.stringify(data)}
+  const res=await fetch(path,opts);
+  if(!res.ok)throw Error(res.status===403?"请使用本机审核入口重新打开。":"文件或审批状态已更改，请刷新后核对。");
+  return path.startsWith("/image/")?res.blob():res.json();
+}
+function node(el,txt,parent){const n=document.createElement(el);n.textContent=txt;parent.append(n);return n}
+function button(txt,parent,fn){const b=node("button",txt,parent);b.onclick=fn;return b}
+function decide(r,action,queued){
+  const yes=action==="publish";
+  $("heading").textContent=(yes?"批准":"淘汰")+"《"+r.title+"》？";
+  $("warn").textContent=yes?"这将授权公开此图及双语介绍，自动创建并合并仅含此图的内容 PR。"+(queued?"已排在前作之后，每天发布一张。":"确认后立即提交，合并将触发线上部署。"):"该图将退出待审队列，原文件保留在本机。";
+  $("commit").textContent=yes?(queued?"确认加入发布队列":"确认批准并发布"):"确认淘汰";
+  $("commit").onclick=()=>submit(r,action);
+  $("confirm").showModal();
+}
+async function submit(r,action){
+  if(approving)return;
+  approving=true;$("commit").disabled=true;
+  try{
+    await api("/decision",{id:r.id,token:r.token,action});
+    $("confirm").close();await load();
+  }catch(err){$("confirm").close();notice(err.message)}
+  finally{approving=false;$("commit").disabled=false}
+}
+function zoom(full){$("pane").classList.toggle("full",full);$("zoom").textContent=full?"适应窗口":"100%"}
+function card(r,queued,id){
+  const a=node("article","",$("grid"));
+  const cover=button("",a,()=>{
+    $("caption").textContent=r.title;
+    $("large").src=pic.src;zoom(false);$("viewer").showModal()
+  });
+  cover.disabled=true;cover.className="cover";
+  cover.setAttribute("aria-label","放大"+r.title);
+  const {width,height,name}=r.device;
+  cover.style.setProperty("--ratio",width+"/"+height);cover.style.setProperty("--clock",r.dark?"#101623":"white");
+  const pic=node("img","",cover);pic.alt=r.alt;node("span","9:41",cover);
+  api("/image/"+r.id+"/"+r.token).then(blob=>{
+    if(id!==epoch)return;
+    pic.src=URL.createObjectURL(blob);urls.push(pic.src);
+    return pic.decode().then(()=>{cover.disabled=false;if(approve)approve.disabled=false});
+  }).catch(()=>{if(id===epoch)notice("图片载入或校验失败，请刷新。")});
+  const row=node("div","",a);row.className="row";node("h2",r.title+" · "+r.en,row);node("b",state[r.state],row);
+  node("p",r.alt,a);node("small",r.enAlt,a);
+  node("small",name+" · "+(r.source?r.source.join(" × ")+" → ":"")+width+" × "+height+" · 对比度 "+r.contrast+"∶1",a);
+  const actions=node("footer","",a);
+  node("small",r.id,actions);
+  let approve;
+  if(r.state==="pending"){
+    button("淘汰",actions,()=>decide(r,"reject",false));
+    approve=button(queued?"批准并排期":"批准并发布",actions,()=>decide(r,"publish",queued));
+    approve.className="primary";approve.disabled=true;
+  }
+  if(r.direct&&["approved","merged"].includes(r.state))
+    button("检查发布",actions,()=>submit(r,"retry"));
+  if(r.state==="live"){
+    const link=node("a","查看线上壁纸 ↗",actions);
+    link.href="https://unfoldpaper.com/zh/w/"+r.id+"/";link.target="_blank";link.rel="noreferrer";
+  }
+}
+async function load(){
+  clearTimeout(timer);
+  try{
+    const {cards,used,active,report,last}=await api("/queue");
+    const groups=[cards.filter(r=>r.state==="pending"),cards.filter(r=>["approved","merged"].includes(r.state)),cards.filter(r=>!["pending","approved","merged"].includes(r.state))];
+    const queued=used||groups[1].some(r=>r.state==="approved"&&r.direct);
+    const id=++epoch;
+    urls.forEach(s=>URL.revokeObjectURL(s));urls=[];
+    $("stats").textContent=(report?.shortlist?"今日初筛入选 "+report.shortlist.length+" 张 · ":"")+(used?"今日已有提交，新批准的作品将按顺序排期。":"今天还有 1 个发布名额。");
+    notice(active?"正在提交或核验线上文件，可以继续审片。":last?.error?"最近一次提交未完成，请检查本机发布日志，批准记录已保留。":groups[1].some(r=>r.state==="merged")?"已合并，等待生产环境返回对应原图。":"");
+    const nav=document.querySelector("nav");nav.replaceChildren();
+    ["待审核","发布队列","提交记录"].forEach((v,i)=>{
+      const b=button(v+" "+groups[i].length,nav,()=>{current=i;load()});b.setAttribute("aria-pressed",i===current)
+    });
+    $("grid").replaceChildren();
+    $("empty").hidden=!!groups[current].length;
+    $("empty").textContent=["待审作品已看完","暂无排期中的壁纸","还没有提交记录"][current];
+    groups[current].forEach(r=>card(r,queued,id));
+    if(active)timer=setTimeout(()=>{if(!document.querySelector("dialog[open]"))load()},12000);
+  }catch(err){notice("无法更新队列。"+err.message)}
+}
+$("refresh").onclick=load;$("close").onclick=()=>$("viewer").close();
+$("zoom").onclick=$("large").onclick=()=>zoom(!$("pane").classList.contains("full"));
+$("back").onclick=()=>$("confirm").close();
+load();
+</script>
+</body></html>

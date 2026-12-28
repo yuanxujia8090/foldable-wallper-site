@@ -11,7 +11,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 from urllib.error import URLError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import queue_art as q
 from PIL import Image
@@ -359,7 +359,14 @@ def release(submit, *, auto=False):
 
 
 def production_get(path):
-    with urlopen("https://unfoldpaper.com/" + path, timeout=12) as response:
+    # Cloudflare rejects Python's generic urllib agent. Identify our own verifier.
+    req = Request(
+        "https://unfoldpaper.com/" + path,
+        headers={
+            "User-Agent": "UnfoldPaper-DeploymentCheck/1.0 (+https://unfoldpaper.com/about/)"
+        },
+    )
+    with urlopen(req, timeout=12) as response:
         if response.geturl().split("?")[0] != "https://unfoldpaper.com/" + path:
             raise ValueError("Redirect while verifying production")
         return response.read(10 * 1024 * 1024)

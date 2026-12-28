@@ -21,6 +21,8 @@ body:has(#clock:checked) .cover span,body:has(#clock:checked) .cover:after{displ
 #pane{overflow:auto;max-height:78vh}#pane img{display:block;max-height:78vh;max-width:100%;margin:auto;cursor:zoom-in}#pane.full img{max-height:none;max-width:none;cursor:zoom-out}
 :focus-visible{outline:3px solid #174ddd;outline-offset:3px}body:has(dialog[open]){overflow:hidden}
 @media(max-width:860px){#grid{grid-template-columns:1fr;gap:32px}.head{margin-top:16px}header{height:62px}.brand{font-size:18px}nav{gap:2px}nav button{padding:0 10px}footer{gap:8px}footer small{width:100%}h2{font-size:20px}.head p{font-size:14px}}
+@media(max-width:480px){nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav button{font-size:13px}}
+@media(min-width:861px){article{display:flex;flex-direction:column}.row{margin-top:16px}article>small:last-of-type{margin-bottom:14px}footer{margin-top:auto}}
 </style>
 </head>
 <body>
@@ -40,7 +42,7 @@ const $=id=>document.getElementById(id);
 const key=location.hash.slice(1)||sessionStorage.getItem("studio");
 if(location.hash){sessionStorage.setItem("studio",key);history.replaceState(null,"","/")}
 const state={pending:"待审核",approved:"已批准",submitted:"已提交 PR",merged:"已合并，待核验",closed:"PR 已关闭",live:"已上线"};
-let current=0, timer, epoch=0, urls=[], approving=false;
+let current="today", timer, epoch=0, urls=[], approving=false;
 function notice(s){$("notice").textContent=s;$("notice").hidden=!s}
 async function api(path,data){
   const headers={Authorization:"Bearer "+key};
@@ -108,19 +110,29 @@ async function load(){
   clearTimeout(timer);
   try{
     const {cards,used,active,report,last}=await api("/queue");
-    const groups=[cards.filter(r=>r.state==="pending"),cards.filter(r=>["approved","merged"].includes(r.state)),cards.filter(r=>!["pending","approved","merged"].includes(r.state))];
-    const queued=used||groups[1].some(r=>r.state==="approved"&&r.direct);
+    const shortlist=new Set(report?.shortlist||[]);
+    const pending=cards.filter(r=>r.state==="pending");
+    const groups={
+      today:pending.filter(r=>shortlist.has(r.id)),
+      past:pending.filter(r=>!shortlist.has(r.id)),
+      queue:cards.filter(r=>["approved","merged"].includes(r.state)),
+      submitted:cards.filter(r=>!["pending","approved","merged"].includes(r.state))
+    };
+    const labels={today:"今日入选",past:report?"历史待审":"待审核",queue:"发布队列",submitted:"提交记录"};
+    if(!report&&current==="today")current="past";
+    const queued=used||groups.queue.some(r=>r.state==="approved"&&r.direct);
     const id=++epoch;
     urls.forEach(s=>URL.revokeObjectURL(s));urls=[];
     $("stats").textContent=(report?.shortlist?"今日初筛入选 "+report.shortlist.length+" 张 · ":"")+(used?"今日已有提交，新批准的作品将按顺序排期。":"今天还有 1 个发布名额。");
-    notice(active?"正在提交或核验线上文件，可以继续审片。":last?.error?"最近一次提交未完成，请检查本机发布日志，批准记录已保留。":groups[1].some(r=>r.state==="merged")?"已合并，等待生产环境返回对应原图。":"");
+    notice(active?"正在提交或核验线上文件，可以继续审片。":last?.error?"最近一次提交未完成，请检查本机发布日志，批准记录已保留。":groups.queue.some(r=>r.state==="merged")?"已合并，等待生产环境返回对应原图。":"");
     const nav=document.querySelector("nav");nav.replaceChildren();
-    ["待审核","发布队列","提交记录"].forEach((v,i)=>{
+    Object.entries(labels).forEach(([i,v])=>{
+      if(i==="today"&&!report)return;
       const b=button(v+" "+groups[i].length,nav,()=>{current=i;load()});b.setAttribute("aria-pressed",i===current)
     });
     $("grid").replaceChildren();
     $("empty").hidden=!!groups[current].length;
-    $("empty").textContent=["待审作品已看完","暂无排期中的壁纸","还没有提交记录"][current];
+    $("empty").textContent={today:shortlist.size?"今日入选已全部处理":"今天暂无入选作品",past:"待审作品已看完",queue:"暂无排期中的壁纸",submitted:"还没有提交记录"}[current];
     groups[current].forEach(r=>card(r,queued,id));
     if(active)timer=setTimeout(()=>{if(!document.querySelector("dialog[open]"))load()},12000);
   }catch(err){notice("无法更新队列。"+err.message)}

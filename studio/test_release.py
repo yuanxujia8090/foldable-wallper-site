@@ -35,6 +35,16 @@ class Publishing(unittest.TestCase):
         self.addCleanup(replacements.stop)
         q.QUEUE.mkdir()
 
+    def test_deployment_probe_identifies_our_site(self):
+        with patch.object(release, "urlopen") as fetch:
+            reply = fetch.return_value.__enter__.return_value
+            reply.geturl.return_value = "https://unfoldpaper.com/data/wallpapers.json"
+            reply.read.return_value = b"ok"
+            self.assertEqual(release.production_get("data/wallpapers.json"), b"ok")
+            req = fetch.call_args.args[0]
+            self.assertEqual(req.full_url, reply.geturl.return_value)
+            self.assertIn("UnfoldPaper-DeploymentCheck", req.get_header("User-agent"))
+
     def test_only_expected_tree_merges(self):
         b = q.create("silk", "iphone-duo", 36)
         q.decide(b, "publish", q.digest(b / "manifest.json"))

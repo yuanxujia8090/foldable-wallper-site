@@ -1,0 +1,94 @@
+﻿壁纸 ID,名称,机型,480px 取景中心偏移（%）,1280px 取景中心偏移（%）,两档中心距离（占图宽 %）,1280px 提取五色
+mineral-01,黑曜石裂面,iPhone Duo,-17.1875,-15.03906,2.14844,#010306 #020101 #010403 #64676d #070206
+mineral-01,黑曜石裂面,Galaxy Z Fold8,-19.16667,-16.95313,2.21354,#010306 #020101 #010403 #64676d #070206
+mineral-01,黑曜石裂面,HUAWEI Pura X Max,-17.39583,-15.03906,2.35677,#010306 #020101 #010403 #64676d #070206
+mineral-02,蓝铜矿纹,iPhone Duo,0.3125,-1.83594,2.14844,#0c1217 #181714 #161a18 #596167 #140e13
+mineral-02,蓝铜矿纹,Galaxy Z Fold8,-12.70833,-3.75,8.95833,#0c1217 #181714 #161a18 #596167 #140e13
+mineral-02,蓝铜矿纹,HUAWEI Pura X Max,0.10417,-1.83594,1.9401,#0c1217 #181714 #161a18 #596167 #140e13
+mineral-03,石墨褶皱,iPhone Duo,4.6875,4.80469,0.11719,#0d0d0a #0e0e11 #92928e #514f4b #070a09
+mineral-03,石墨褶皱,Galaxy Z Fold8,5.0,5.07812,0.07812,#0d0d0a #0e0e11 #92928e #514f4b #070a09
+mineral-03,石墨褶皱,HUAWEI Pura X Max,4.47917,4.80469,0.32552,#0d0d0a #0e0e11 #92928e #514f4b #070a09
+mineral-04,赤铁暗脉,iPhone Duo,-10.72917,-10.58594,0.14323,#070704 #090403 #090709 #070a09 #5b3a2b
+mineral-04,赤铁暗脉,Galaxy Z Fold8,-10.41667,-10.3125,0.10417,#070704 #090403 #090709 #070a09 #5b3a2b
+mineral-04,赤铁暗脉,HUAWEI Pura X Max,-10.9375,-10.58594,0.35156,#070704 #090403 #090709 #070a09 #5b3a2b
+mineral-05,银灰晶簇,iPhone Duo,-23.85417,-23.78906,0.0651,#090906 #4e4e4a #898a86 #282d2b #3e3d40
+mineral-05,银灰晶簇,Galaxy Z Fold8,-25.83333,-25.70312,0.13021,#090906 #4e4e4a #898a86 #282d2b #3e3d40
+mineral-05,银灰晶簇,HUAWEI Pura X Max,-24.0625,-23.78906,0.27344,#090906 #4e4e4a #898a86 #282d2b #3e3d40
+mineral-06,墨绿岩层,iPhone Duo,24.47917,24.57031,0.09115,#10100c #1c181a #101312 #4a4b41 #828278
+mineral-06,墨绿岩层,Galaxy Z Fold8,27.08333,27.03125,0.05208,#10100c #1c181a #101312 #4a4b41 #828278
+mineral-06,墨绿岩层,HUAWEI Pura X Max,24.27083,24.57031,0.29948,#10100c #1c181a #101312 #4a4b41 #828278
+mineral-07,玄武细纹,iPhone Duo,-8.4375,-8.39844,0.03906,#151411 #131417 #101312 #4a4945 #020101
+mineral-07,玄武细纹,Galaxy Z Fold8,2.70833,-8.125,10.83333,#151411 #131417 #101312 #4a4945 #020101
+mineral-07,玄武细纹,HUAWEI Pura X Max,-8.64583,-8.39844,0.2474,#151411 #131417 #101312 #4a4945 #020101
+mineral-08,暗金矿脉,iPhone Duo,-1.77083,2.61719,4.38802,#050709 #171612 #171a17 #3d4142 #7a7f7d
+mineral-08,暗金矿脉,Galaxy Z Fold8,-1.66667,2.89063,4.55729,#050709 #171612 #171a17 #3d4142 #7a7f7d
+mineral-08,暗金矿脉,HUAWEI Pura X Max,-1.97917,2.61719,4.59635,#050709 #171612 #171a17 #3d4142 #7a7f7d
+mineral-09,深紫晶面,iPhone Duo,2.60417,2.61719,0.01302,#0a0611 #020101 #817a8b #493c55 #010302
+mineral-09,深紫晶面,Galaxy Z Fold8,11.66667,9.45312,2.21354,#0a0611 #020101 #817a8b #493c55 #010302
+mineral-09,深紫晶面,HUAWEI Pura X Max,2.39583,2.61719,0.22135,#0a0611 #020101 #817a8b #493c55 #010302
+mineral-10,黑石微光,iPhone Duo,-6.14583,-8.39844,2.2526,#0b0b08 #18171a #4f4d49 #817f7b #101312
+mineral-10,黑石微光,Galaxy Z Fold8,-10.41667,-8.125,2.29167,#0b0b08 #18171a #4f4d49 #817f7b #101312
+mineral-10,黑石微光,HUAWEI Pura X Max,-6.35417,-8.39844,2.04427,#0b0b08 #18171a #4f4d49 #817f7b #101312
+mist-02,云隙群山,iPhone Duo,-1.77083,0.35156,2.1224,#d5d8de #eae9e4 #e1e6e4 #d9dee0 #ece7eb
+mist-02,云隙群山,Galaxy Z Fold8,27.08333,27.03125,0.05208,#d5d8de #eae9e4 #e1e6e4 #d9dee0 #ece7eb
+mist-02,云隙群山,HUAWEI Pura X Max,-1.97917,0.35156,2.33073,#d5d8de #eae9e4 #e1e6e4 #d9dee0 #ece7eb
+mist-03,松影雾谷,iPhone Duo,24.47917,24.57031,0.09115,#ebeae6 #acb1b5 #1b2022 #474d50 #e3e8e5
+mist-03,松影雾谷,Galaxy Z Fold8,27.08333,27.03125,0.05208,#ebeae6 #acb1b5 #1b2022 #474d50 #e3e8e5
+mist-03,松影雾谷,HUAWEI Pura X Max,24.27083,24.57031,0.29948,#ebeae6 #acb1b5 #1b2022 #474d50 #e3e8e5
+mist-04,雪岭晨光,iPhone Duo,-6.14583,9.17969,15.32552,#b4b9c2 #1c2e46 #d6cec5 #56637a #ced3d0
+mist-04,雪岭晨光,Galaxy Z Fold8,-8.125,9.45312,17.57812,#b4b9c2 #1c2e46 #d6cec5 #56637a #ced3d0
+mist-04,雪岭晨光,HUAWEI Pura X Max,-6.35417,9.17969,15.53385,#b4b9c2 #1c2e46 #d6cec5 #56637a #ced3d0
+mist-05,月下山脊,iPhone Duo,-8.4375,6.99219,15.42969,#3b5a7d #102036 #1a314d #97a5b9 #6c7d96
+mist-05,月下山脊,Galaxy Z Fold8,27.08333,27.03125,0.05208,#3b5a7d #102036 #1a314d #97a5b9 #6c7d96
+mist-05,月下山脊,HUAWEI Pura X Max,-8.64583,6.99219,15.63802,#3b5a7d #102036 #1a314d #97a5b9 #6c7d96
+mist-06,雨后青峦,iPhone Duo,-8.4375,-6.21094,2.22656,#dbdde2 #363728 #b8bebd #81847a #878c8d
+mist-06,雨后青峦,Galaxy Z Fold8,-8.125,-8.125,0.0,#dbdde2 #363728 #b8bebd #81847a #878c8d
+mist-06,雨后青峦,HUAWEI Pura X Max,-8.64583,-6.21094,2.4349,#dbdde2 #363728 #b8bebd #81847a #878c8d
+mist-07,云海小岛,iPhone Duo,-1.77083,-4.02344,2.2526,#e7e5e0 #c4c6cd #7e8896 #e7e2e4 #dce1df
+mist-07,云海小岛,Galaxy Z Fold8,-1.66667,-1.5625,0.10417,#e7e5e0 #c4c6cd #7e8896 #e7e2e4 #dce1df
+mist-07,云海小岛,HUAWEI Pura X Max,-1.97917,-4.02344,2.04427,#e7e5e0 #c4c6cd #7e8896 #e7e2e4 #dce1df
+mist-08,远山流溪,iPhone Duo,24.47917,24.57031,0.09115,#59534e #d7dbe0 #6f7176 #37383c #aaafac
+mist-08,远山流溪,Galaxy Z Fold8,27.08333,27.03125,0.05208,#59534e #d7dbe0 #6f7176 #37383c #aaafac
+mist-08,远山流溪,HUAWEI Pura X Max,24.27083,24.57031,0.29948,#59534e #d7dbe0 #6f7176 #37383c #aaafac
+mist-09,薄雾石岸,iPhone Duo,-19.47917,-12.85156,6.6276,#dadce0 #585552 #848387 #4e4c4f #adb1af
+mist-09,薄雾石岸,Galaxy Z Fold8,27.08333,-14.76562,41.84896,#dadce0 #585552 #848387 #4e4c4f #adb1af
+mist-09,薄雾石岸,HUAWEI Pura X Max,-19.6875,-12.85156,6.83594,#dadce0 #585552 #848387 #4e4c4f #adb1af
+mist-10,暮色高峰,iPhone Duo,24.47917,20.19531,4.28385,#1f1c28 #8b716f #3d2a2c #746369 #746b61
+mist-10,暮色高峰,Galaxy Z Fold8,27.08333,27.03125,0.05208,#1f1c28 #8b716f #3d2a2c #746369 #746b61
+mist-10,暮色高峰,HUAWEI Pura X Max,22.1875,20.19531,1.99219,#1f1c28 #8b716f #3d2a2c #746369 #746b61
+paper-01,青绿波浪,iPhone Duo,-23.85417,-23.78906,0.0651,#eaf5ef #58d2b8 #14a1a1 #02878a #82cbc0
+paper-01,青绿波浪,Galaxy Z Fold8,-25.83333,-25.70312,0.13021,#eaf5ef #58d2b8 #14a1a1 #02878a #82cbc0
+paper-01,青绿波浪,HUAWEI Pura X Max,-24.0625,-23.78906,0.27344,#eaf5ef #58d2b8 #14a1a1 #02878a #82cbc0
+paper-02,珊瑚圆环,iPhone Duo,-15.10417,-15.03906,0.0651,#f9ead8 #f4997f #c15832 #fff6fd #f4ffea
+paper-02,珊瑚圆环,Galaxy Z Fold8,-17.08333,-16.95313,0.13021,#f9ead8 #f4997f #c15832 #fff6fd #f4ffea
+paper-02,珊瑚圆环,HUAWEI Pura X Max,-15.3125,-15.03906,0.27344,#f9ead8 #f4997f #c15832 #fff6fd #f4ffea
+paper-03,靛蓝峡谷,iPhone Duo,24.47917,24.57031,0.09115,#1e48b2 #c4defb #4589ed #06185a #618bbf
+paper-03,靛蓝峡谷,Galaxy Z Fold8,27.08333,27.03125,0.05208,#1e48b2 #c4defb #4589ed #06185a #618bbf
+paper-03,靛蓝峡谷,HUAWEI Pura X Max,24.27083,24.57031,0.29948,#1e48b2 #c4defb #4589ed #06185a #618bbf
+paper-04,奶油折扇,iPhone Duo,-8.4375,-8.39844,0.03906,#f3efe5 #fdf8fb #f6fbf9 #a89575 #f6f0f0
+paper-04,奶油折扇,Galaxy Z Fold8,-8.125,-8.125,0.0,#f3efe5 #fdf8fb #f6fbf9 #a89575 #f6f0f0
+paper-04,奶油折扇,HUAWEI Pura X Max,-8.64583,-8.39844,0.2474,#f3efe5 #fdf8fb #f6fbf9 #a89575 #f6f0f0
+paper-05,日落曲面,iPhone Duo,-15.10417,-15.03906,0.0651,#fdebd8 #c15a2e #f18848 #cd9b7d #fab98f
+paper-05,日落曲面,Galaxy Z Fold8,-14.79167,-14.76562,0.02604,#fdebd8 #c15a2e #f18848 #cd9b7d #fab98f
+paper-05,日落曲面,HUAWEI Pura X Max,-15.3125,-15.03906,0.27344,#fdebd8 #c15a2e #f18848 #cd9b7d #fab98f
+paper-06,薄荷阶梯,iPhone Duo,2.60417,2.61719,0.01302,#ceede8 #5c9187 #70a99b #94d0c2 #e0fffe
+paper-06,薄荷阶梯,Galaxy Z Fold8,5.0,2.89063,2.10938,#ceede8 #5c9187 #70a99b #94d0c2 #e0fffe
+paper-06,薄荷阶梯,HUAWEI Pura X Max,4.47917,2.61719,1.86198,#ceede8 #5c9187 #70a99b #94d0c2 #e0fffe
+paper-07,沙色弧线,iPhone Duo,-23.85417,24.57031,48.42448,#f2e5ce #e6b26c #8f5b1e #b58a53 #d0ac7d
+paper-07,沙色弧线,Galaxy Z Fold8,27.08333,27.03125,0.05208,#f2e5ce #e6b26c #8f5b1e #b58a53 #d0ac7d
+paper-07,沙色弧线,HUAWEI Pura X Max,-24.0625,24.57031,48.63281,#f2e5ce #e6b26c #8f5b1e #b58a53 #d0ac7d
+paper-08,蓝白回廊,iPhone Duo,-4.0625,-4.02344,0.03906,#e8ecf3 #528ec3 #1c4a7f #f2f1ec #edf2ef
+paper-08,蓝白回廊,Galaxy Z Fold8,-3.75,-3.75,0.0,#e8ecf3 #528ec3 #1c4a7f #f2f1ec #edf2ef
+paper-08,蓝白回廊,HUAWEI Pura X Max,-4.27083,-4.02344,0.2474,#e8ecf3 #528ec3 #1c4a7f #f2f1ec #edf2ef
+paper-09,粉橙涟漪,iPhone Duo,-10.72917,-10.58594,0.14323,#fde9d2 #fab47c #c0804b #d4ab82 #fff2f1
+paper-09,粉橙涟漪,Galaxy Z Fold8,-1.66667,-1.5625,0.10417,#fde9d2 #fab47c #c0804b #d4ab82 #fff2f1
+paper-09,粉橙涟漪,HUAWEI Pura X Max,-10.9375,-10.58594,0.35156,#fde9d2 #fab47c #c0804b #d4ab82 #fff2f1
+paper-10,海色纸谷,iPhone Duo,-23.85417,-23.78906,0.0651,#00c0f0 #e1f5fa #0c7cd8 #8bf3f7 #00458a
+paper-10,海色纸谷,Galaxy Z Fold8,-25.83333,-25.70312,0.13021,#00c0f0 #e1f5fa #0c7cd8 #8bf3f7 #00458a
+paper-10,海色纸谷,HUAWEI Pura X Max,-24.0625,-23.78906,0.27344,#00c0f0 #e1f5fa #0c7cd8 #8bf3f7 #00458a
+wp-261202-strata,余烬纸谷,iPhone Duo,-23.75,-21.44531,2.30469,#251d3a #e2c1a0 #712b31 #a54641 #989882
+wp-261202-strata,余烬纸谷,Galaxy Z Fold8,-23.4375,27.46094,50.89844,#251d3a #e2c1a0 #712b31 #a54641 #989882
+wp-261202-strata,余烬纸谷,HUAWEI Pura X Max,-23.85417,-21.60156,2.2526,#251d3a #e2c1a0 #712b31 #a54641 #989882
+wp-261204-solstice,日落经线,iPhone Duo,-21.875,-21.83594,0.03906,#233c4d #eadcbd #444522 #e76222 #6b7f7e
+wp-261204-solstice,日落经线,Galaxy Z Fold8,-21.66667,-21.5625,0.10417,#233c4d #eadcbd #444522 #e76222 #6b7f7e
+wp-261204-solstice,日落经线,HUAWEI Pura X Max,-22.08333,-21.99219,0.09115,#233c4d #eadcbd #444522 #e76222 #6b7f7e

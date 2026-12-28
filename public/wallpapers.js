@@ -58,11 +58,12 @@
   // Each term can match a different language or field in the same record.
   global.T9_galleryIndex = function (items) {
     const index = items.map(item => ({item, text: normalize(item.search)}));
-    return function ({q, series, device, styles = []}) {
+    return function ({q, series, device, topic, styles = []}) {
       const terms = normalize(q).split(/\s+/).filter(Boolean);
       return index.filter(({item, text}) =>
         (!series || series === item.series) &&
         (!device || item.devices.includes(device)) &&
+        (!topic || item.topics?.includes(topic)) &&
         (!styles.length || styles.includes(item.style)) &&
         terms.every(term => text.includes(term))
       ).map(entry => entry.item);

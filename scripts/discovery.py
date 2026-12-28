@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 from content import SERIES
+from topics import TOPICS
 
 
 def image_format(item):
@@ -156,6 +157,13 @@ def content_dates(site, rows, revisions):
         )
     for key, items in site.groups.items():
         include(f"series/{key}/", items)
+    if site.topics:
+        include("styles/", [item for items in site.topics.values() for item in items])
+        for key, items in site.topics.items():
+            include(f"styles/{key}/", items)
+            result[f"styles/{key}/"] = max(
+                result[f"styles/{key}/"], revisions.get("styles/", "")
+            )
     for key, pairs in site.collections.items():
         slug = f"devices/{key}/"
         include(slug, [item for _, item in pairs])
@@ -198,6 +206,8 @@ def reading_index(origin, routes, devices):
     ]
     entries = [
         ("", "Foldable wallpapers", "折叠屏壁纸"),
+        ("styles/", "Browse by style", "按风格浏览"),
+        *((f"styles/{key}/", *labels) for key, (labels, *_) in TOPICS.items()),
         *((f"series/{key}/", *labels) for key, (labels, _) in SERIES.items()),
         ("devices/", "Browse by device", "按机型挑选"),
         *(

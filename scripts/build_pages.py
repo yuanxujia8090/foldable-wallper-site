@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 from content import SERIES, STYLES
 from discovery import content_dates, reading_index, sitemap
 from pages import GENERATED, Pages
+from topics import TOPICS, topics_for
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 
@@ -109,6 +110,9 @@ def build_items(rows, translations, config, zh, public=PUBLIC):
             local.get("alt") or title_zh,
             *row.get("device_tags", []),
         ]
+        topics = topics_for(row)
+        for topic in topics:
+            keywords.extend(TOPICS[topic][0])
         if series:
             keywords.extend(SERIES[series][0])
         if row.get("ratio") == "foldable":
@@ -122,6 +126,7 @@ def build_items(rows, translations, config, zh, public=PUBLIC):
                 "title": title,
                 "alt": alt,
                 "style": style,
+                "topics": topics,
                 "label": labels[zh],
                 "series": series,
                 "collection": SERIES[series][0][zh] if series else "",

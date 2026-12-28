@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+from functools import partial
 from html import escape as esc
 from math import ceil
 
-from content import INFO, SERIES
+from content import INFO, LOCK_SCREEN, SERIES
 from discovery import image_format, page_graph, social_image
 from topics import TOPICS
 
@@ -252,13 +253,22 @@ class Pages:
         label = self.t("Download", "下载原图")
         return f'<a class="download" data-id="{item["id"]}" href="{self.original_link(item["img"]["full"])}" download="{esc(item["download_filename"])}">{icon("down", 19)}{label}</a>'
 
-    def grid(self, items, *, captions=False):
+    def clock_tip(self, item):
+        dark = item["darkClock"]
+        if item["id"] in LOCK_SCREEN:
+            colour = self.t("dark", "深色") if dark else self.t("light", "浅色")
+            return LOCK_SCREEN[item["id"]][self.zh].format(clock=colour)
+        if dark:
+            return self.t("Try a dark clock.", "建议用深色时钟。")
+        return self.t("Try a light clock.", "建议用浅色时钟。")
+
+    def grid(self, items, caption=size):
         cards = []
         for i in items:
             tile = image(i)
-            pixels = f"<small>{size(i)}</small>" if captions else ""
+            note = esc(caption(i))
             cards.append(f"""<article data-id="{i["id"]}">
-  <a class="tile" href="{self.home}w/{i["id"]}/">{tile}<span>{esc(i["title"])}</span>{pixels}</a>
+  <a class="tile" href="{self.home}w/{i["id"]}/">{tile}<span>{esc(i["title"])}</span><small>{note}</small></a>
 </article>""")
         return '<div class="results">\n' + "\n".join(cards) + "\n</div>"
 
@@ -480,7 +490,7 @@ class Pages:
     <p>{t("Try fewer words or remove the style, series or device filter.", "试试更短的词，或去掉风格、系列和机型限制。")}</p>
     <button>{t("View all wallpapers", "查看全部壁纸")} {icon("right", 16)}</button>
   </div>
-  {self.grid(self.items, captions=True)}
+  {self.grid(self.items)}
 </section>
 {self.guide()}"""
         )
@@ -519,11 +529,6 @@ class Pages:
                 f"Matches the {model} inner display ratio in landscape.",
                 f"与 {model} 横向内屏等比。",
             )
-        clock = (
-            t("Try a dark clock.", "建议用深色时钟。")
-            if item["darkClock"]
-            else t("Try a light clock.", "建议用浅色时钟。")
-        )
         topics = [
             {"href": f"{self.home}styles/{k}/", "label": TOPICS[k][0][self.zh]}
             for k in item["topics"]
@@ -556,7 +561,7 @@ class Pages:
             "guides": self.guides[item["id"]],
             "topics": topics,
             "fit": fit,
-            "clock": clock,
+            "clock": self.clock_tip(item),
         }
 
     def wallpaper(self, item):
@@ -649,8 +654,8 @@ class Pages:
         )
 
     def listing(self, slug, title, desc, items):
-        body = f'<div class="intro"><h1>{esc(title)}</h1><p>{esc(desc)}</p></div>{self.grid(items)}'
-        name = self.t(f"{title} wallpapers", f"{title}壁纸")
+        name = self.t(f"{title} foldable wallpapers", f"{title}折叠屏壁纸")
+        body = f'<div class="intro"><h1>{esc(name)}</h1><p>{esc(desc)}</p></div>{self.grid(items, self.clock_tip)}'
         self.document(slug, name, desc, body, items[0], gallery=items, label=title)
 
     def style_pages(self):
@@ -677,7 +682,7 @@ class Pages:
                 f"styles/{key}/",
                 heading,
                 copy[self.zh],
-                intro + self.grid(items, captions=True),
+                intro + self.grid(items),
                 cover,
                 gallery=items,
                 label=label,
@@ -691,6 +696,17 @@ class Pages:
             next(iter(self.topics.values()))[0],
             label=title,
         )
+
+    def crop_caption(self, item, model):
+        # Cover scales both axes equally. Express the trim in original pixels
+        # so it is independent of the thumbnail size and screen density.
+        w, h = model["width"], model["height"]
+        excess = item["w"] * h - item["h"] * w
+        if excess > 0:
+            px = round(excess / (2 * h))
+            return self.t(f"About {px} px off each side", f"左右各裁约 {px} px")
+        px = round(-excess / (2 * w))
+        return self.t(f"About {px} px off top and bottom", f"上下各裁约 {px} px")
 
     def devices(self):
         t = self.t
@@ -706,12 +722,15 @@ class Pages:
             w, h = model["width"], model["height"]
             first = pairs[0][1]
             href = f"{self.home}{DEVICE}{key}/"
-            count = t(f"{len(pairs)} wallpapers", f"{len(pairs)} 张壁纸")
+            exact = [i for loss, i in pairs if loss < 1e-6]
+            crop = [i for loss, i in pairs if loss >= 1e-6]
+            count = t(
+                f"{len(exact)} of {len(pairs)} wallpapers fit without cropping",
+                f"共 {len(pairs)} 张，{len(exact)} 张无需裁切",
+            )
             cards.append(f"""<a class="device-card" href="{href}">
   <div style="aspect-ratio:{w}/{h}">{image(first, "preview")}</div>
   <h2>{name}{icon("right", 18)}</h2><p>{w} × {h} · {count}</p></a>""")
-            exact = [i for loss, i in pairs if loss < 1e-6]
-            crop = [i for loss, i in pairs if loss >= 1e-6]
             group_title = model["name"] + t(" inner screen", " 内屏")
             heading = group_title + t(" wallpapers", "壁纸")
             fit = t(
@@ -746,7 +765,19 @@ class Pages:
                     f"Centre crop · up to {limit}% removed",
                     f"居中裁切 · 最多裁去 {limit}%",
                 )
-                sections.append(f"<h2>{label} · {len(crop)}</h2>" + self.grid(crop))
+                note = t(
+                    "Estimates use the original image pixels. Downloads keep the full frame.",
+                    "裁切量按原图像素估算，下载时保留完整画面。",
+                )
+                caption = partial(self.crop_caption, model=model)
+                if len({(i["w"], i["h"]) for i in crop}) == 1:
+                    trim = caption(crop[0])
+                    note = t(f"{trim}. {note}", f"{trim}。{note}")
+                    caption = size
+                sections.append(
+                    f"<h2>{label} · {len(crop)}</h2><p>{note}</p>"
+                    + self.grid(crop, caption)
+                )
             body = (
                 intro
                 + f'<section class="device-tiles" style="--ratio:{w}/{h}">'

@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import re
 from functools import partial
 from html import escape as esc
 from math import ceil
+from pathlib import Path
 
 from content import INFO, LOCK_SCREEN, SERIES
 from discovery import image_format, page_graph, social_image
@@ -193,12 +195,14 @@ class Pages:
             links = (
                 f'<a href="{self.home}styles/">{t("Styles", "壁纸风格")}</a>' + links
             )
-        self.routes[path] = f"""{GENERATED}
+        maker = slug == "maker/"
+        css = self.assets["maker/style.css" if maker else "site.css"]
+        head = f"""{GENERATED}
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="{self.assets["site.css"]}">
+<link rel="stylesheet" href="{css}">
 {preload}
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -218,14 +222,29 @@ class Pages:
 <meta property="og:url" content="{canonical}">
 {social_image(cover)}
 <script type="application/ld+json">{embedded(graph)}</script>
-<script defer src="{self.assets["wallpapers.js"]}"></script>
+"""
+        if maker:
+            self.routes[path] = (
+                head
+                + f'<script type="module" src="{self.assets["maker/app.js"]}"></script>\n</head>\n'
+                + body
+            )
+            return
+        maker_link = (
+            ""
+            if slug
+            else f'<a class="make" href="{self.home}maker/">{t("Create", "一句话壁纸")}</a>'
+        )
+        self.routes[path] = (
+            head
+            + f"""<script defer src="{self.assets["wallpapers.js"]}"></script>
 <script defer src="{self.assets["app.js"]}"></script>
 </head>
 <body class="{"home" if not slug else "inner"}">
 <a class="skip" href="#main">{t("Skip to content", "跳到正文")}</a>
 <header>
   <a class="brand" href="{self.home}"><img width="30" height="32" src="/favicon.svg" alt="">Unfold Paper</a>
-  <nav><a href="{self.home}#library">{icon("grid", 17)}{t("All wallpapers", "全部壁纸")}</a>
+  <nav><a href="{self.home}#library">{icon("grid", 17)}{t("Gallery" if not slug else "All wallpapers", "全部壁纸")}</a>{maker_link}
     <a class="about" href="{self.home}about/">{t("About", "关于")}</a>
     <a class="lang" lang="{other}" hreflang="{other}" href="{alt}">{icon("globe", 17)}{t("中文", "EN")}</a>
   </nav>
@@ -240,6 +259,7 @@ class Pages:
 </body>
 </html>
 """
+        )
 
     def original_link(self, url):
         # Static originals ship in the same deployment, including preview branches.
@@ -813,8 +833,28 @@ class Pages:
             label=title,
         )
 
+    def maker(self):
+        body = Path(__file__).with_name("maker.html").read_text(encoding="utf-8")
+        body = body.replace("{{home}}", self.home).replace(
+            "{{alt}}", self.t("/zh/maker/", "/maker/")
+        )
+        if not self.zh:
+            body = re.sub(
+                r'data-en="([^"]*)">([^<]*)<', r'data-en="\1" data-zh="\2">\1<', body
+            )
+        self.document(
+            "maker/",
+            self.t("Quote wallpaper", "一句话壁纸"),
+            self.t(
+                "Create a foldable wallpaper with your own words. Match art, move text and save a PNG.",
+                "输入喜欢的句子，选择背景和字体，拖动文字并下载折叠屏壁纸。",
+            ),
+            body,
+        )
+
     def render(self):
         self.gallery()
+        self.maker()
         for item in self.items:
             self.wallpaper(item)
         for key in self.groups:

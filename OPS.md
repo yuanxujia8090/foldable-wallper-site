@@ -33,15 +33,7 @@ python3 scripts/build_pages.py --check
 
 ## Pages 部署
 
-```bash
-# 方式 A：Wrangler
-npx wrangler pages deploy public --project-name=foldable-wallper-site
-
-# 方式 B：Git 接入 CF Pages
-# Dashboard → Pages → Connect to Git → yuanxujia8090/foldable-wallper-site
-# Production branch: main；Output directory: public；Build command: （留空）
-# 核对变更清单后提交并推送 main，避免夹带密钥或未发布素材。
-```
+通过 PR 检查预览，合入 `main` 后由 Cloudflare Pages 自动部署 `public`。构建命令留空时只开放图库、题字与导出。[完整构建与联调](plans/0.0.10/integration.md)需要单独安装依赖、构建账号接口和配置服务端绑定。启用后如需暂停新交易，应保留完整构建与回调能力。
 
 ## 本地预览
 

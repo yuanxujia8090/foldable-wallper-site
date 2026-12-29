@@ -89,6 +89,13 @@ async function check(browser) {
   assert.equal(await mode("home").getAttribute("aria-pressed"), "true");
   assert.equal(await find("input[type=range]").inputValue(), "55");
   assert.notEqual(await original(), first);
+  await page.waitForFunction(() => {
+    const data = window.T9_readAppData();
+    const id = document.querySelector(".copy .download").dataset.id;
+    const next = data.items.find(item => item.id === id).img.preview;
+    return [...document.querySelectorAll(".screen img")].every(img =>
+      img.naturalWidth > 0 && img.currentSrc === new URL(next, location.href).href);
+  });
   await mode("image").click();
   assert(!(await find(".clock").isVisible()));
   assert(!(await find(".screen i").isVisible()));

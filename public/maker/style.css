@@ -276,6 +276,12 @@ canvas {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+/* Reserve the initial preview and two caption lines until the catalog arrives. */
+#choices:empty::before {
+  content: '';
+  aspect-ratio: 2448 / 1848;
+  margin-bottom: 46px;
+}
 #choices button {
   display: block;
   text-align: left;
@@ -388,6 +394,12 @@ button.primary:enabled:hover {
 #fonts {
   grid-template-columns: repeat(3, 1fr);
   margin: 8px 0 23px;
+}
+#fonts:empty {
+  min-height: 163px;
+}
+#effects:empty {
+  min-height: 46px;
 }
 #fonts button {
   flex-direction: column;

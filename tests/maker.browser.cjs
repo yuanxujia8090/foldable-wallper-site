@@ -33,10 +33,33 @@ async function run() {
     const text = (id) => page.textContent('#' + id)
     const check = async (id, value) =>
       page.waitForFunction(([id, value]) => document.getElementById(id).textContent === value, [id, value])
+    // A slow alternative must not block the first editable preview.
+    const slow = require('../public/maker/catalog.json').items.find((i) => i.id === 'paper-01')
+    let pending
+    await page.route(origin + slow.preview, (route) => { pending = route }, { times: 1 })
+    await page.goto(url, { waitUntil: 'domcontentloaded' })
+    await show('moveText')
+    assert.ok(pending)
+    await page.fill('#quote', '行到水穷处，坐看云起时')
+    assert.ok(await page.isEnabled('#save'))
+    await page.waitForFunction(() => document.querySelectorAll('#choices button:disabled').length === 1)
+    await pending.continue()
+    await page.waitForSelector('#choices button:disabled', { state: 'detached' })
+    await page.waitForSelector('#choices[aria-busy]', { state: 'detached' })
+    const thumbnails = () => page.locator('#choices canvas').evaluateAll(list => list.map(c => c.toDataURL()))
+    const before = await thumbnails()
+    await page.fill('#quote', '松间明月')
+    await page.fill('#quote', '云海')
+    await page.waitForSelector('#choices[aria-busy]', { state: 'detached' })
+    const after = await thumbnails()
+    assert.ok(after.every((src, i) => src !== before[i]))
+    await click('reset')
+    assert.deepEqual(await thumbnails(), after)
     for (const home of ['/', '/zh/']) {
       await page.goto(origin + home)
       await page.locator('.make').click()
       await show('moveText')
+      await show('account')
       assert.equal(await text('account'), home === '/' ? 'Sign in' : '登录')
     }
     await click('example')

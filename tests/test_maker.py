@@ -16,6 +16,9 @@ class Maker(unittest.TestCase):
             self.assertIn("/maker/", files[home / "index.html"])
             page = files[home / "maker/index.html"]
             self.assertIn('id="moveText"', page)
+            for module in ("account", "render"):
+                self.assertIn(f'rel="modulepreload" href="/maker/{module}.js"', page)
+            self.assertIn('as="fetch" href="/maker/catalog.json" crossorigin', page)
             self.assertNotIn("127.0.0.1", page)
             self.assertNotIn("api.luee.net", page)
             self.assertIn(

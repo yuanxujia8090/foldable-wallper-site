@@ -46,8 +46,16 @@ INFO = {
     "privacy": (
         ("Privacy", "隐私说明"),
         (
-            "This static gallery offers no accounts or registration. We do not sell personal data.",
-            "本站是静态壁纸图库，无需注册或登录。我们不出售个人数据。",
+            "Browsing, text layout and downloading gallery art require no account. We do not sell personal data.",
+            "浏览、排字和下载图库壁纸无需登录。我们不出售个人数据。",
+        ),
+        (
+            "Where enabled, email login uses Neon. A session cookie lasts up to 7 days. We associate orders, credits and generation records with your account. Stripe processes checkout. We do not receive your card number.",
+            "开通账号服务后，邮箱登录由 Neon 提供，会话 Cookie 最长保留 7 天。订单、次数和生成记录关联到账号。收银台由 Stripe 提供，本站不接收卡号。",
+        ),
+        (
+            "Gallery lettering stays in the editor. Confirming AI generation sends the quote and style to Luee. Private results are available for 24 hours. Cloudflare may verify challenges to prevent abuse. Contact us for data access or deletion requests.",
+            "图库题字在编辑器内完成。确认 AI 生成后，原句和风格会发送给 Luee。私人背景可取回 24 小时。Cloudflare 可能进行防滥用验证。如需访问或删除数据，请联系我们。",
         ),
         (
             "Saved wallpaper IDs stay in this browser’s local storage. We do not receive your list. Clearing site data removes it.",

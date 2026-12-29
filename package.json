@@ -1,0 +1,17 @@
+{
+  "name": "unfold-paper",
+  "private": true,
+  "scripts": {
+    "test": "bash scripts/smoke_local.sh && node --test tests/account.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "test:browser": "node tests/gallery.browser.js && node tests/maker.browser.cjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
+    "stripe": "23.4.0"
+  },
+  "devDependencies": {
+    "pg": "8.23.1",
+    "playwright": "1.66.1"
+  }
+}

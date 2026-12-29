@@ -4,6 +4,8 @@
 
 | 版本 | 需求 | 状态 | 相关资料 |
 | --- | --- | --- | --- |
+| 0.0.10 | [账号、账单与付费安全](0.0.10/requirements.md) | 已实现，待外部联调 | [联调手册](0.0.10/integration.md) · [设计取舍](0.0.10/design-decisions.md) · [验证记录](0.0.10/development.md) |
+| 0.0.9 | [一句话壁纸](0.0.9/requirements.md) | 已实现，待合并 | [首版设计](0.0.9/design.md) · [试用与成本](0.0.9/requirements.md#免费试用与成本控制) · [市场调研](0.0.9/market-research.md) |
 | 0.0.8 | [桌面图标预览](0.0.8/requirements.md) | 已实现，待合并 | [调研](0.0.6/requirements.md) |
 | 0.0.7 | [本机收藏](0.0.7/requirements.md) | 已实现，待合并 | [调研](0.0.6/requirements.md) |
 | 0.0.6 | [核心体验竞品评估](0.0.6/requirements.md) | 已完成 | [首批需求](0.0.6/requirements.md#实现顺序) |

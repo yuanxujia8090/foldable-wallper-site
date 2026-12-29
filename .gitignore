@@ -8,3 +8,14 @@ venv/
 *.tmp
 public/data/wallpapers.json.tmp
 .pi/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+.env.local
+# Private design review, including unapproved artwork and the old loopback-only prototype.
+plans/0.0.9/samples/
+plans/0.0.9/lettering/
+plans/0.0.9/luee/
+plans/0.0.9/prototype/
+plans/0.0.9/implementation.md

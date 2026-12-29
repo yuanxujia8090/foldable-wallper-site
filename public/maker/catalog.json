@@ -1,0 +1,379 @@
+{
+  "devices": {
+    "iphone-duo": {
+      "name": "iPhone Duo",
+      "width": 2670,
+      "height": 1878,
+      "source": "https://www.apple.com/iphone-duo/specs/",
+      "picks": [
+        "paper-03",
+        "mist-04",
+        "mineral-09"
+      ]
+    },
+    "galaxy-z-fold8": {
+      "name": "Galaxy Z Fold8",
+      "width": 2448,
+      "height": 1848,
+      "source": "https://www.samsung.com/uk/business/smartphones/galaxy-z/galaxy-z-fold8-lavender-256gb-sm-f971blvbeub/",
+      "picks": [
+        "mineral-03",
+        "paper-05",
+        "mist-10"
+      ]
+    },
+    "pura-x-max": {
+      "name": "HUAWEI Pura X Max",
+      "width": 2584,
+      "height": 1828,
+      "source": "https://consumer.huawei.com/cn/phones/pura-x-max/specs/",
+      "picks": [
+        "mist-06",
+        "mineral-01",
+        "paper-09"
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "wp-2026122800-headland",
+      "w": 2448,
+      "h": 1848,
+      "darkClock": true,
+      "title": "雾岸归松",
+      "en": "Pine at the Inlet",
+      "devices": [
+        "galaxy-z-fold8"
+      ],
+      "preview": "/previews/wp-2026122800-headland-5878731a943a-1280.webp",
+      "full": "/originals/galaxy-z-fold8-pine-at-the-inlet-wallpaper-wp-2026122800-headland-e438d951783ebdfd.webp",
+      "box": [
+        0.75,
+        0.49,
+        0.32,
+        0.64
+      ],
+      "vertical": true,
+      "font": 0,
+      "effect": 1,
+      "group": "mist",
+      "tags": [
+        "water",
+        "cloud",
+        "pine",
+        "still"
+      ],
+      "reason": [
+        "松岸 · 水墨留白",
+        "Pines · Ink wash"
+      ]
+    },
+    {
+      "id": "wp-261204-solstice",
+      "w": 2448,
+      "h": 1848,
+      "darkClock": true,
+      "title": "日落经线",
+      "en": "Quiet Meridian",
+      "devices": [
+        "galaxy-z-fold8"
+      ],
+      "preview": "/previews/wp-261204-solstice-b83c3e5e6163-1280.webp",
+      "full": "/originals/wp-261204-solstice-e7f35f39742f0e57.webp",
+      "box": [
+        0.76,
+        0.78,
+        0.34,
+        0.3
+      ],
+      "light": true,
+      "font": 3,
+      "effect": 3,
+      "group": "night",
+      "tags": [
+        "sun",
+        "water",
+        "gold"
+      ],
+      "reason": [
+        "日落 · 海面",
+        "Sunset · Sea"
+      ]
+    },
+    {
+      "id": "mineral-08",
+      "w": 5340,
+      "h": 3756,
+      "darkClock": false,
+      "title": "暗金矿脉",
+      "en": "Dark Gold Veins",
+      "devices": [
+        "iphone-duo",
+        "galaxy-z-fold8",
+        "pura-x-max"
+      ],
+      "preview": "/previews/mineral-08-6ffef106f6ce-1280.webp",
+      "full": "https://img.unfoldpaper.com/wallpapers/20261108/a47f5101124d4386bf7b8b0dcaf7f308/mineral-08/hd-q95.webp",
+      "box": [
+        0.85,
+        0.5,
+        0.21,
+        0.67
+      ],
+      "light": true,
+      "font": 3,
+      "effect": 3,
+      "vertical": true,
+      "group": "night",
+      "tags": [
+        "gold",
+        "dark",
+        "moon"
+      ],
+      "reason": [
+        "金脉 · 墨黑",
+        "Gold · Stone"
+      ]
+    },
+    {
+      "id": "mist-03",
+      "w": 5340,
+      "h": 3756,
+      "darkClock": true,
+      "title": "松影雾谷",
+      "en": "Pines in Mist",
+      "devices": [
+        "iphone-duo",
+        "galaxy-z-fold8",
+        "pura-x-max"
+      ],
+      "preview": "/previews/mist-03-a1519dda7390-1280.webp",
+      "full": "https://img.unfoldpaper.com/wallpapers/20261108/a47f5101124d4386bf7b8b0dcaf7f308/mist-03/hd-q95.webp",
+      "box": [
+        0.795,
+        0.255,
+        0.3,
+        0.32
+      ],
+      "vertical": false,
+      "font": 0,
+      "effect": 1,
+      "group": "mist",
+      "tags": [
+        "cloud",
+        "pine",
+        "mountain"
+      ],
+      "reason": [
+        "松林 · 远山",
+        "Pines · Peaks"
+      ]
+    },
+    {
+      "id": "mist-04",
+      "w": 5340,
+      "h": 3756,
+      "darkClock": true,
+      "title": "雪岭晨光",
+      "en": "Dawn Snow Ridge",
+      "devices": [
+        "iphone-duo",
+        "galaxy-z-fold8",
+        "pura-x-max"
+      ],
+      "preview": "/previews/mist-04-78eea54aea8d-1280.webp",
+      "full": "https://img.unfoldpaper.com/wallpapers/20261108/a47f5101124d4386bf7b8b0dcaf7f308/mist-04/hd-q95.webp",
+      "box": [
+        0.75,
+        0.8,
+        0.36,
+        0.28
+      ],
+      "light": true,
+      "font": 1,
+      "effect": 3,
+      "group": "mist",
+      "tags": [
+        "snow",
+        "sun",
+        "mountain",
+        "gold"
+      ],
+      "reason": [
+        "积雪 · 晨光",
+        "Snow · Sunrise"
+      ]
+    },
+    {
+      "id": "mist-05",
+      "w": 5340,
+      "h": 3756,
+      "darkClock": false,
+      "title": "月下山脊",
+      "en": "Moonlit Ridge",
+      "devices": [
+        "iphone-duo",
+        "galaxy-z-fold8",
+        "pura-x-max"
+      ],
+      "preview": "/previews/mist-05-136fe25eb8cd-1280.webp",
+      "full": "https://img.unfoldpaper.com/wallpapers/20261108/a47f5101124d4386bf7b8b0dcaf7f308/mist-05/hd-q95.webp",
+      "box": [
+        0.75,
+        0.49,
+        0.36,
+        0.42
+      ],
+      "light": true,
+      "font": 3,
+      "effect": 3,
+      "group": "night",
+      "tags": [
+        "moon",
+        "mountain",
+        "dark",
+        "still"
+      ],
+      "reason": [
+        "月色 · 暗蓝",
+        "Moon · Indigo"
+      ]
+    },
+    {
+      "id": "mist-07",
+      "w": 5340,
+      "h": 3756,
+      "darkClock": true,
+      "title": "云海小岛",
+      "en": "Cloud-sea Island",
+      "devices": [
+        "iphone-duo",
+        "galaxy-z-fold8",
+        "pura-x-max"
+      ],
+      "preview": "/previews/mist-07-f4644681c7ca-1280.webp",
+      "full": "https://img.unfoldpaper.com/wallpapers/20261108/a47f5101124d4386bf7b8b0dcaf7f308/mist-07/hd-q95.webp",
+      "box": [
+        0.75,
+        0.37,
+        0.36,
+        0.41
+      ],
+      "vertical": false,
+      "font": 1,
+      "effect": 0,
+      "group": "mist",
+      "tags": [
+        "water",
+        "cloud",
+        "still"
+      ],
+      "reason": [
+        "云海 · 浅灰",
+        "Clouds · Mist"
+      ]
+    },
+    {
+      "id": "mist-09",
+      "w": 5340,
+      "h": 3756,
+      "darkClock": true,
+      "title": "薄雾石岸",
+      "en": "Misty Stone Shore",
+      "devices": [
+        "iphone-duo",
+        "galaxy-z-fold8",
+        "pura-x-max"
+      ],
+      "preview": "/previews/mist-09-db8034e0013c-1280.webp",
+      "full": "https://img.unfoldpaper.com/wallpapers/20261108/a47f5101124d4386bf7b8b0dcaf7f308/mist-09/hd-q95.webp",
+      "box": [
+        0.75,
+        0.44,
+        0.32,
+        0.56
+      ],
+      "vertical": true,
+      "font": 4,
+      "effect": 0,
+      "group": "mist",
+      "tags": [
+        "water",
+        "cloud",
+        "still"
+      ],
+      "reason": [
+        "湖岸 · 薄雾",
+        "Lake · Mist"
+      ]
+    },
+    {
+      "id": "paper-01",
+      "w": 5340,
+      "h": 3756,
+      "darkClock": true,
+      "title": "青绿波浪",
+      "en": "Teal Waves",
+      "devices": [
+        "iphone-duo",
+        "galaxy-z-fold8",
+        "pura-x-max"
+      ],
+      "preview": "/previews/paper-01-6d01f58eaaee-1280.webp",
+      "full": "https://img.unfoldpaper.com/wallpapers/20261108/a47f5101124d4386bf7b8b0dcaf7f308/paper-01/hd-q95.webp",
+      "box": [
+        0.795,
+        0.23,
+        0.3,
+        0.29
+      ],
+      "vertical": false,
+      "font": 2,
+      "effect": 2,
+      "group": "paper",
+      "tags": [
+        "water",
+        "still"
+      ],
+      "reason": [
+        "水波 · 青绿叠纸",
+        "Waves · Celadon"
+      ]
+    },
+    {
+      "id": "paper-03",
+      "w": 5340,
+      "h": 3756,
+      "darkClock": true,
+      "title": "靛蓝峡谷",
+      "en": "Indigo Canyon",
+      "devices": [
+        "iphone-duo",
+        "galaxy-z-fold8",
+        "pura-x-max"
+      ],
+      "preview": "/previews/paper-03-dd485f5a623e-1280.webp",
+      "full": "https://img.unfoldpaper.com/wallpapers/20261108/a47f5101124d4386bf7b8b0dcaf7f308/paper-03/hd-q95.webp",
+      "box": [
+        0.78,
+        0.56,
+        0.29,
+        0.58
+      ],
+      "vertical": true,
+      "font": 2,
+      "effect": 2,
+      "light": true,
+      "group": "paper",
+      "tags": [
+        "water",
+        "mountain",
+        "dark"
+      ],
+      "reason": [
+        "溪流 · 靛蓝叠纸",
+        "Stream · Blue paper"
+      ]
+    }
+  ]
+}

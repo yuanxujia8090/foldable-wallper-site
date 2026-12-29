@@ -1,7 +1,8 @@
 {
   "origin": "https://unfoldpaper.com",
   "page_updates": {
-    "": "2026-12-28",
+    "": "2026-12-29",
+    "maker/": "2026-12-29",
     "w/": "2026-12-28",
     "styles/": "2026-12-28",
     "series/mist/": "2026-12-28",
@@ -12,7 +13,7 @@
     "devices/galaxy-z-fold8/": "2026-12-28",
     "devices/pura-x-max/": "2026-12-28",
     "about/": "2026-12-25",
-    "privacy/": "2026-12-25",
+    "privacy/": "2026-12-29",
     "copyright/": "2026-12-26"
   },
   "featured": ["paper-03", "mist-04", "paper-05", "mist-06", "mineral-09", "paper-01", "mist-10", "paper-02", "mineral-03", "mist-05", "paper-06", "mist-02"],

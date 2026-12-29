@@ -2,7 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://unfoldpaper.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/maker/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/w/wp-2026122800-headland/</loc>
@@ -290,7 +294,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/privacy/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/copyright/</loc>
@@ -298,7 +302,11 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/zh/maker/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/w/wp-2026122800-headland/</loc>
@@ -586,7 +594,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/privacy/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/copyright/</loc>

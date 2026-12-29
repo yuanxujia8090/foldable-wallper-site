@@ -132,3 +132,11 @@ python3 scripts/preview.py
 - **首次上线操作手册：** [LAUNCH.md](./LAUNCH.md)（含未完成清单）
 - 日常运维：[OPS.md](./OPS.md)
 - 访客冒烟：[SMOKE.md](./SMOKE.md)
+
+## 一句话壁纸与账号
+
+中英文制作页为 `/maker/` 和 `/zh/maker/`。图库配图、拖字、字体与 PNG 导出无需登录。新增可排字背景先在 `scripts/lettering.json` 标注意象、机型裁切后的排字区和样式，运行原有生成器。未标注的新壁纸不会自动加入制作页。
+
+有 Node 22、Chrome、Python 3 和 PostgreSQL 16 命令行工具的本机，运行 `npm ci`、`npm test`、`npm run test:browser`。用 `npm run demo` 打开本地演示。测试用户只在演示进程中有效。正式服务未配置时隐藏登录、支付和生成入口。
+
+[接入 Neon、Stripe 和私有 R2](plans/0.0.10/integration.md) · [设计取舍](plans/0.0.10/design-decisions.md)

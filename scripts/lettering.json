@@ -1,0 +1,12 @@
+{
+  "wp-2026122800-headland": {"box":[0.75,0.49,0.32,0.64],"vertical":true,"font":0,"effect":1,"group":"mist","tags":["water","cloud","pine","still"],"reason":["松岸 · 水墨留白","Pines · Ink wash"]},
+  "mist-07": {"box":[0.75,0.37,0.36,0.41],"vertical":false,"font":1,"effect":0,"group":"mist","tags":["water","cloud","still"],"reason":["云海 · 浅灰","Clouds · Mist"]},
+  "paper-01": {"box":[0.795,0.23,0.3,0.29],"vertical":false,"font":2,"effect":2,"group":"paper","tags":["water","still"],"reason":["水波 · 青绿叠纸","Waves · Celadon"]},
+  "mist-05": {"box":[0.75,0.49,0.36,0.42],"light":true,"font":3,"effect":3,"group":"night","tags":["moon","mountain","dark","still"],"reason":["月色 · 暗蓝","Moon · Indigo"]},
+  "mist-09": {"box":[0.75,0.44,0.32,0.56],"vertical":true,"font":4,"effect":0,"group":"mist","tags":["water","cloud","still"],"reason":["湖岸 · 薄雾","Lake · Mist"]},
+  "mist-03": {"box":[0.795,0.255,0.3,0.32],"vertical":false,"font":0,"effect":1,"group":"mist","tags":["cloud","pine","mountain"],"reason":["松林 · 远山","Pines · Peaks"]},
+  "mist-04": {"box":[0.75,0.8,0.36,0.28],"light":true,"font":1,"effect":3,"group":"mist","tags":["snow","sun","mountain","gold"],"reason":["积雪 · 晨光","Snow · Sunrise"]},
+  "paper-03": {"box":[0.78,0.56,0.29,0.58],"vertical":true,"font":2,"effect":2,"light":true,"group":"paper","tags":["water","mountain","dark"],"reason":["溪流 · 靛蓝叠纸","Stream · Blue paper"]},
+  "wp-261204-solstice": {"box":[0.76,0.78,0.34,0.3],"light":true,"font":3,"effect":3,"group":"night","tags":["sun","water","gold"],"reason":["日落 · 海面","Sunset · Sea"]},
+  "mineral-08": {"box":[0.85,0.5,0.21,0.67],"light":true,"font":3,"effect":3,"vertical":true,"group":"night","tags":["gold","dark","moon"],"reason":["金脉 · 墨黑","Gold · Stone"]}
+}

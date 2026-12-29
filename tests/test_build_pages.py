@@ -333,8 +333,10 @@ class SiteTest(unittest.TestCase):
                 for path, html in original.items():
                     if path.suffix != ".html":
                         continue
-                    if (path.name == "404.html" and name != "site.css") or (
-                        name == "detail.js" and path.parent.parent.name != "w"
+                    if (
+                        path.parent.name == "maker"
+                        or (path.name == "404.html" and name != "site.css")
+                        or (name == "detail.js" and path.parent.parent.name != "w")
                     ):
                         self.assertEqual(html, updated[path])
                         continue

@@ -151,6 +151,12 @@ def generate(public):
     for name in ("site.css", "app.js", "wallpapers.js", "detail.js"):
         version = hashlib.sha256((public / name).read_bytes()).hexdigest()[:12]
         assets[name] = f"/{name}?v={version}"
+    for name in ("maker/style.css", "maker/app.js"):
+        source = public / name
+        if not source.is_file():
+            source = PUBLIC / name
+        version = hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+        assets[name] = f"/{name}?v={version}"
     config = read(public / "config/site.json")
     device = read(public / "config/devices.json")
     origin = https(config["origin"].rstrip("/"))
@@ -168,6 +174,37 @@ def generate(public):
         public / route.lstrip("/") / "index.html": body
         for route, body in routes.items()
     }
+    english = {i["id"]: i["title"] for i in catalog}
+    backgrounds = []
+    lettering = read(Path(__file__).with_name("lettering.json"))
+    for item in items:
+        if item["id"] not in lettering:
+            continue
+        fits = [
+            key
+            for key, pairs in site.collections.items()
+            if any(i["id"] == item["id"] for _, i in pairs)
+        ]
+        if not fits:
+            continue
+        backgrounds.append(
+            {
+                **{key: item[key] for key in ("id", "w", "h", "darkClock", "title")},
+                "en": english[item["id"]],
+                "devices": fits,
+                "preview": item["img"]["preview"],
+                "full": item["img"]["full"].removeprefix(origin)
+                if item["img"]["full"].startswith(origin + "/originals/")
+                else item["img"]["full"],
+                **lettering[item["id"]],
+            }
+        )
+    files[public / "maker/catalog.json"] = (
+        json.dumps(
+            {"devices": device, "items": backgrounds}, ensure_ascii=False, indent=2
+        )
+        + "\n"
+    )
     files[public / "404.html"] = Pages.not_found(assets["site.css"])
     for path, body in files.items():
         if "picsum.photos" in body:

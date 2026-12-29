@@ -1,0 +1,18 @@
+# Copy to .dev.vars on this machine only. Start with a fresh test database.
+APP_MODE=test
+SITE_ORIGIN=http://localhost:8788
+DATABASE_URL=
+NEON_AUTH_URL=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+# Example TEST pack (US cents, one-time payment). No live prices are set.
+PACK_USD_CENTS=299
+PACK_CREDITS=5
+# Estimates in US cents. Test images use existing art, no billed API.
+MAX_IMAGE_CENTS=10
+DAY_LIMIT_CENTS=100
+MONTH_LIMIT_CENTS=300
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET=
+# Leave empty during testing.
+LUEE_KEY=

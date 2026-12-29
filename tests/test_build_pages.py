@@ -92,6 +92,11 @@ class SiteTest(unittest.TestCase):
             self.assertEqual(home.count(preload), 1)
             self.assertLess(home.index(preload), home.index("application/ld+json"))
             self.assertEqual(home.count(f'<img src="{preview}"'), 2)
+            candidates = re.search(r'imagesrcset="([^"]+)" imagesizes="([^"]+)"', home)
+            self.assertIsNotNone(candidates)
+            self.assertEqual(
+                home.count(f' srcset="{candidates[1]}" sizes="{candidates[2]}"'), 2
+            )
             grid = home.split('<div class="results">', 1)[1].split("</section>", 1)[0]
             self.assertNotIn("data-src", grid)
             self.assertNotIn("<noscript>", grid)

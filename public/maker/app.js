@@ -112,9 +112,10 @@ function language() {
   options('effects', effects, (i) => (manualEffect = i))
 }
 
-async function load(item) {
+async function load(item, primary) {
   if (item.photo) return
   const pic = new Image()
+  if (primary) pic.fetchPriority = 'high'
   pic.src = item.preview
   await pic.decode()
   item.photo = pic
@@ -127,6 +128,8 @@ function choose(item) {
 
 async function show(group, keep) {
   const stamp = ++refresh
+  clearTimeout(thumbnailTimer)
+  $('choices').removeAttribute('aria-busy')
   loading = true
   handle.hidden = true
   $('save').disabled = true
@@ -135,11 +138,15 @@ async function show(group, keep) {
   results = rank()
   if (offset >= results.length) offset = 0
   const items = visible()
+  const primary = keep && (keep === ai || items.includes(keep)) ? keep : items[0]
   $('next').disabled = results.length <= 3
   $('choices').replaceChildren(
     ...items.map((item) => {
       const button = document.createElement('button')
+      button.disabled = true
       item.canvas = document.createElement('canvas')
+      item.canvas.width = 440
+      item.canvas.height = Math.round(440 * device().height / device().width)
       const title = document.createElement('span')
       title.textContent = label(item)
       const reason = document.createElement('small')
@@ -149,21 +156,26 @@ async function show(group, keep) {
       return button
     })
   )
-  await Promise.all(
-    items.map(async (item, i) => {
-      try {
-        await load(item)
-      } catch {
-        if (stamp !== refresh) return
-        const button = $('choices').children[i]
-        button.disabled = true
-        button.lastChild.textContent = local('预览不可用', 'Preview unavailable')
-      }
-    })
-  )
+  const pending = items.map(async (item, i) => {
+    const button = $('choices').children[i]
+    try {
+      await load(item, item === primary)
+    } catch {
+      button.lastChild.textContent = local('预览不可用', 'Preview unavailable')
+      return
+    }
+    if (stamp !== refresh) return
+    if (!loading) {
+      button.disabled = false
+      paint(item.canvas, item.photo, compose(item), 440)
+    }
+  })
+  // Keep ranking stable even if another suggestion decodes first.
+  if (primary && !primary.photo) await pending[items.indexOf(primary)]
+  if (!primary?.photo) await Promise.all(pending)
   if (stamp !== refresh) return
   loading = false
-  choose(keep && (keep === ai || items.includes(keep)) ? keep : items.find((i) => i.photo))
+  choose(primary?.photo ? primary : items.find(i => i.photo))
 }
 
 function compose(item) {
@@ -254,11 +266,18 @@ $('resetPosition').onclick = () => {
   render()
 }
 
-function render() {
+let thumbnailTimer
+
+function updateSave() {
+  $('saveText').textContent = saving ? local('正在合成…', 'Preparing…') : local('下载 PNG', 'Save PNG')
+  $('save').disabled = saving || loading || !active || !quote().trim() || !current?.type?.layer
+}
+
+function render(typing = false) {
+  clearTimeout(thumbnailTimer)
   const empty = !quote().trim()
   const count = lengthOf(quote())
   $('count').textContent = count + ' / 48'
-  $('saveText').textContent = saving ? local('正在合成…', 'Preparing…') : local('下载 PNG', 'Save PNG')
   $('match').disabled = empty || count > 48 || loading
   $('custom').disabled = empty || count > 48 || !valid(quote())
   $('save').disabled = true
@@ -294,10 +313,20 @@ function render() {
   $('frame').classList.toggle('dark', active.darkClock)
   $('preview').setAttribute('aria-label', label(active) + ' · ' + (empty ? sample : quote()))
   paint($('preview'), active.photo, selected, 1440)
-  visible().forEach((item, i) => {
-    pressed($('choices').children[i], item === active)
-    if (item.photo) paint(item.canvas, item.photo, item === active ? selected : compose(item), 440)
-  })
+  // Keep the main preview live. Recompose the other suggestions after a burst of input.
+  function thumbnails() {
+    visible().forEach((item, i) => {
+      const button = $('choices').children[i]
+      button.disabled = !item.photo
+      pressed(button, item === active)
+      if (item.photo) paint(item.canvas, item.photo, item === active ? selected : compose(item), 440)
+    })
+    $('choices').removeAttribute('aria-busy')
+  }
+  if (typing) {
+    $('choices').setAttribute('aria-busy', 'true')
+    thumbnailTimer = setTimeout(thumbnails, 120)
+  } else thumbnails()
   pressed($('aiResult'), active === ai)
   if (active === ai && (w < device().width || h < device().height))
     $('resolution').textContent = local(
@@ -317,16 +346,16 @@ function render() {
       'Text does not fit. Try another image or fewer words.'
     )
   $('size').textContent = w + ' × ' + h
-  $('save').disabled = empty || saving || !type?.layer
+  updateSave()
 }
 
 async function save() {
-  if (!active) return
+  if (!active || !current?.type?.layer || loading || saving || !quote().trim()) return
+  // Snapshot the position in case the user drags the lettering while the original downloads.
   const item = active,
-    layout = compose(item)
-  if (!layout.type?.layer || saving || !quote().trim()) return
+    layout = { ...current, type: { ...current.type } }
   saving = true
-  render()
+  updateSave()
   try {
     let photo = item.photo
     if (item !== ai) {
@@ -368,7 +397,7 @@ async function save() {
     )
   } finally {
     saving = false
-    render()
+    updateSave()
   }
 }
 
@@ -395,12 +424,11 @@ function clearArt() {
 }
 
 async function start() {
-  const data = await (await fetch('/maker/catalog.json')).json()
+  const [data] = await Promise.all([fetch('/maker/catalog.json').then(r => r.json()), loadFonts()])
   devices = data.devices
   for (const [value, d] of Object.entries(devices)) $('device').add(new Option(d.name, value))
   $('device').value = 'galaxy-z-fold8'
   catalog = data.items
-  await loadFonts()
   language()
   await show(0)
   setup({ art: useArt, clear: clearArt, toast })
@@ -440,7 +468,7 @@ async function start() {
     $('quote').value = sample
     $('match').onclick()
   }
-  $('quote').oninput = render
+  $('quote').oninput = () => render(true)
   for (const id of ['clean', 'lock'])
     $(id).onclick = () => {
       $('frame').classList.toggle('locked', id === 'lock')

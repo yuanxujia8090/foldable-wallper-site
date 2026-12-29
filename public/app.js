@@ -268,6 +268,12 @@
     density.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
   }));
 
+  function showThumb(image, item) {
+    // The initial srcset belongs only to the first wallpaper.
+    image.src = item.img.thumb;
+    image.removeAttribute("srcset");
+  }
+
   function preview(index, write = true) {
     selected = (index + thumbs.length) % thumbs.length;
     const thumb = thumbs[selected];
@@ -299,7 +305,7 @@
     // Local previews have root-relative URLs. The src property resolves them
     // to absolute URLs, which would restart the initial image on every load.
     if (images[0].getAttribute("src") !== url) {
-      images.forEach(image => { image.src = item.img.thumb; });
+      images.forEach(image => showThumb(image, item));
       if (item.img.thumb !== url) {
         upgrade = setTimeout(() => {
           images.forEach(image => { image.src = url; });
@@ -343,7 +349,7 @@
     all(".screen img").forEach(image => {
       function fallback() {
         const item = byId.get(thumbs[selected].dataset.id);
-        if (image.getAttribute("src") !== item.img.thumb) image.src = item.img.thumb;
+        if (image.getAttribute("src") !== item.img.thumb) showThumb(image, item);
         else message(zh ? "图片加载失败，请稍后重试。" : "Image unavailable. Please try again later.");
       }
       image.addEventListener("error", fallback);

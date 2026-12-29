@@ -12,6 +12,7 @@ public/data/wallpapers.json.tmp
 .dev.vars.*
 !.dev.vars.example
 .wrangler/
+functions/api/_middleware.js
 .env.local
 # Private design review, including unapproved artwork and the old loopback-only prototype.
 plans/0.0.9/samples/

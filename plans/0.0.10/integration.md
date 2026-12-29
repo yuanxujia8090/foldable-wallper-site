@@ -14,6 +14,18 @@ npm run demo
 
 打开打印的本机地址，点击「使用示例」「AI 试用 1 张」。演示专用邮箱为 `demo@example.test`，验证码为 `123456`。更换 example.test 下的邮箱可测试不同账号。验证后还需确认生成。可在「我的账单」中购买模拟次数，再返回原标签页查余额。Ctrl+C 关闭演示，临时数据库和内存图片随之清理。此入口不读取服务密钥，不能对外提供。
 
+## Pages 构建
+
+当前 Pages 项目构建命令为空，会跳过 npm 安装。默认入口只依赖仓库内的代码，支持图库、编辑、PNG 导出和公开原图转发。此时 `/api/account` 响应中 `enabled` 为 `false`。如果配置了 `APP_MODE` 却没有构建账号接口，该请求返回 503。
+
+本机联调先运行 `npm ci` 和 `npm run build:api`。后者把账号中间件复制到 `functions/api/_middleware.js`，该文件由 Git 忽略。修改中间件源文件后重新运行构建。预览域需要外部联调时，再为 Pages 项目设置以下构建命令。输出目录保持 `public`。下面的条件兼容没有 Node 依赖的旧分支。
+
+```sh
+if [ -f package-lock.json ]; then npm ci --omit=dev --ignore-scripts && npm run build:api; fi
+```
+
+预览与生产共用构建命令，各自使用独立的绑定和密钥。仅安装依赖或构建中间件不会启用收费。开始收款后请保留完整构建，暂停生成和结账的方法见下文。
+
 ## 外部测试环境
 
 使用独立 Neon 测试项目、Stripe 测试账号和本地 R2 绑定。请勿将密钥、连接串、验证码或回调原文贴到聊天、PR、日志或前端代码。

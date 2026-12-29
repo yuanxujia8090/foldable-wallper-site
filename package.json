@@ -2,6 +2,7 @@
   "name": "unfold-paper",
   "private": true,
   "scripts": {
+    "build:api": "cp backend/pages/_middleware.js functions/api/_middleware.js",
     "test": "bash scripts/smoke_local.sh && node --test tests/account.test.mjs",
     "demo": "node scripts/demo.mjs",
     "test:browser": "node tests/gallery.browser.js && node tests/maker.browser.cjs"

@@ -66,6 +66,21 @@ test('one credit grant per verified order, final credit races, failed jobs retur
 import { api } from '../backend/api.mjs'
 import { payments, applyEvent, production } from '../backend/providers.mjs'
 import Stripe from 'stripe'
+import { onRequest as route } from '../functions/api/[[path]].js'
+import { onRequest as withProviders } from '../backend/pages/_middleware.js'
+
+test('Pages without npm serves the editor, and configured accounts require the full build', async () => {
+  const origin = 'https://example.test'
+  const context = { request: new Request(origin + '/api/account'), env: {}, data: {} }
+  const preview = await (await route(context)).json()
+  assert.equal(preview.enabled, false)
+  assert.equal(preview.generation, false)
+  assert.equal(preview.pack, null)
+  context.env = { APP_MODE: 'test', SITE_ORIGIN: origin, DATABASE_URL: 'mock', NEON_AUTH_URL: 'mock' }
+  assert.equal((await route(context)).status, 503)
+  const full = await withProviders({ ...context, next: () => route(context) })
+  assert.equal((await full.json()).enabled, true)
+})
 
 test('session, CSRF, ownership, explicit consent, stale login and private retries', async () => {
   const origin = 'https://example.test'

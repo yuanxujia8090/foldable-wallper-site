@@ -89,14 +89,9 @@ python3 scripts/build_pages.py
 
 ### 5. 部署 Pages
 
-任选其一：
+Cloudflare Pages 跟踪本仓 `main`，输出目录为 `public`。先看 PR 预览，再合并发布。当前构建命令留空时，图库、题字和 PNG 导出可用，账号、付费和 AI 生图关闭。
 
-```bash
-# CLI 直推静态目录
-npx wrangler pages deploy public --project-name=foldable-wallper-site
-```
-
-或：Cloudflare Dashboard → Pages → Connect Git → 本仓 `main`，构建输出目录填 `public`（无构建命令）。
+要联调账号，按[联调手册](plans/0.0.10/integration.md)安装依赖、运行 `npm run build:api` 并配置隔离的测试环境。本机体验可用 `npm ci` 和 `npm run demo`，演示只连接本机临时 PostgreSQL。
 
 部署后确认 `public/config/site.json` 的 `origin` 是真实域名（`robots.txt` 与 `sitemap.xml` 都由它生成，不要手改这两个文件）。
 

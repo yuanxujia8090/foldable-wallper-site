@@ -68,25 +68,12 @@
 
    回 `access-control-allow-origin: https://unfoldpaper.com` 才算对。
 
-### 2.2 Pages（**尚未做，这是当前阻塞项**）
-
-任选其一（推荐先 A 验证，再绑 Git）：
-
-**A. Wrangler 直推**
-
-```bash
-npx wrangler login   # 首次，需要浏览器授权
-npx wrangler pages deploy public --project-name=foldable-wallper-site
-```
-
-**B. Git 接入**
+### 2.2 Pages
 
 - Cloudflare Dashboard → Pages → Connect to Git → `yuanxujia8090/foldable-wallper-site`
 - Production branch：`main`
-- Build command：**留空**
+- Build command 留空可用图库、题字和导出。启用账号时按[联调手册](plans/0.0.10/integration.md)配置完整构建。
 - Output directory：`public`
-
-> 现在 `foldable-wallper-site.pages.dev` 是 NXDOMAIN，说明该名字下还没有成功部署过。
 
 ### 2.3 自定义域
 
@@ -166,9 +153,7 @@ git status
 # 确认无 .env
 git add -A   # 或按需挑选；勿加 .env
 git commit -m "…"
-git push origin main
-# 或：
-npx wrangler pages deploy public --project-name=foldable-wallper-site
+git push -u origin HEAD  # 从功能分支发起 PR，验证 Pages 预览后再合入 main
 ```
 
 ### 3.5 上线后核对（干净网络 / 无 WARP）
@@ -200,9 +185,7 @@ npx wrangler pages deploy public --project-name=foldable-wallper-site
 # 3) 重建页面
 python3 scripts/build_pages.py
 
-# 4) 部署
-npx wrangler pages deploy public --project-name=foldable-wallper-site
-# 或 git push 触发 Pages
+# 4) 按 §3.4 提交 PR，合入 main 后由 Pages 部署
 ```
 
 下架：

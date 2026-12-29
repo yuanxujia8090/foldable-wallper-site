@@ -148,6 +148,7 @@
     $(".try").href = home + "?wallpaper=" + item.id;
     $(".original").href = big.href = download.href = window.T9_originalLink(item.full);
     download.dataset.id = item.id;
+    document.dispatchEvent(new Event("wallpaperchange"));
     download.download = item.download_filename;
     $(".notice").hidden = true;
     for (const a of turns) a.href = frames[wrap(index + Number(a.dataset.turn))].href;

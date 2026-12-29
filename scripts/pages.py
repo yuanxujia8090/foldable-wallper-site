@@ -25,7 +25,7 @@ def embedded(data):
 
 
 def icon(key, size=20):
-    return f'<svg width="{size}" height="{size}" aria-hidden="true"><use href="/icons.svg#{key}"/></svg>'
+    return f'<svg width="{size}" height="{size}" aria-hidden="true"><use href="/icons.svg?v=2#{key}"/></svg>'
 
 
 def size(item):
@@ -262,6 +262,10 @@ class Pages:
             return self.t("Try a dark clock.", "建议用深色时钟。")
         return self.t("Try a light clock.", "建议用浅色时钟。")
 
+    def favorite(self, item):
+        label = self.t("Save", "收藏")
+        return f'<button class="favorite" hidden aria-pressed="false" aria-label="{label} {esc(item["title"])}">{icon("heart", 18)}</button>'
+
     def grid(self, items, caption=size):
         cards = []
         for i in items:
@@ -269,6 +273,7 @@ class Pages:
             note = esc(caption(i))
             cards.append(f"""<article data-id="{i["id"]}">
   <a class="tile" href="{self.home}w/{i["id"]}/">{tile}<span>{esc(i["title"])}</span><small>{note}</small></a>
+  {self.favorite(i)}
 </article>""")
         return '<div class="results">\n' + "\n".join(cards) + "\n</div>"
 
@@ -299,14 +304,15 @@ class Pages:
     </div>
     <div class="simulator">
       <div class="perspective" role="img" aria-label="{esc(first["alt"])}">
-        <div class="phone" aria-hidden="true">
+        <div class="phone" data-mode="lock" aria-hidden="true">
           <div class="half one">{screen}</div><div class="half two">{screen}</div>
         </div>
       </div>
       <div class="controls enhanced">
-        <div class="switch">
-          <button aria-pressed="false" data-lock="false">{icon("image", 15)}{t("Image", "原图")}</button>
-          <button aria-pressed="true" data-lock="true">{icon("lock", 15)}{t("Lock screen", "锁屏")}</button>
+        <div class="switch" role="group" aria-label="{t("Preview mode", "预览模式")}">
+          <button aria-pressed="false" data-mode="image">{icon("image", 15)}{t("Image", "原图")}</button>
+          <button aria-pressed="true" data-mode="lock">{icon("lock", 15)}{t("Lock screen", "锁屏")}</button>
+          <button aria-pressed="false" data-mode="home">{icon("grid", 15)}{t("Home screen", "桌面")}</button>
         </div>
         <label>{icon("fold", 19)}{t("Fold", "折叠")}<input type="range" min="0" max="55" value="0" aria-label="{t("Fold angle", "折叠角度")}"></label>
       </div>
@@ -365,8 +371,8 @@ class Pages:
             "比较手机展开后的内屏宽高比和壁纸宽高比。选择铺满屏幕时，屏幕比图片更宽，画面上下会被裁掉一部分。屏幕更窄时，左右会被裁切。",
         )
         preview = t(
-            "Select a thumbnail and switch between Image and Lock screen to check the clock position. Drag the Fold slider to see where the centre line crosses the subject. The preview is illustrative. Check the final crop on your phone.",
-            "点选缩略图，在「原图」和「锁屏」之间切换，查看时钟是否挡住画面主体。拖动「折叠」滑杆，观察中线经过的位置。预览仅模拟构图，实际裁切请在手机上确认。",
+            "Choose a thumbnail. Compare Image, Lock screen and Home screen to see where the clock or app icons cover the wallpaper. Drag the Fold slider to see where the centre line crosses the subject. The preview is illustrative. Check the final crop on your phone.",
+            "点选缩略图，在「原图」「锁屏」和「桌面」之间切换，查看时钟或应用图标是否挡住画面主体。拖动「折叠」滑杆，观察中线经过的位置。预览仅模拟构图，实际裁切请在手机上确认。",
         )
         usage = t(
             "Download the original file without an account. You can use it as wallpaper on your own devices for personal, non-commercial use.",
@@ -480,6 +486,7 @@ class Pages:
       </div>
       <div class="result-bar">
         <output class="count" aria-live="polite"></output>
+        <button class="saved-only" aria-pressed="false" hidden>{icon("heart", 16)}{t("Saved", "我的收藏")} <span>0</span></button>
         {style_link}
         <button class="reset" aria-label="{t("Reset all filters", "重置全部筛选")}" hidden>{t("Reset", "重置")}</button>
       </div>
@@ -617,7 +624,7 @@ class Pages:
         body = f"""<div class="detail">
   <a class="big" href="{full}" target="_blank" rel="noopener" aria-label="{t("Enlarge wallpaper", "放大查看壁纸")}">{image(item, "preview", False, extra=responsive(item))}{icon("expand")}</a>
   <div class="meta">
-    <div class="paging">{count.join(steps)}<button class="share" disabled aria-label="{t("Copy link", "复制链接")}">{icon("link", 17)}{t("Copy link", "复制链接")}</button></div>
+    <div class="paging">{count.join(steps)}{self.favorite(item)}<button class="share" disabled aria-label="{t("Copy link", "复制链接")}">{icon("link", 17)}{t("Copy link", "复制链接")}</button></div>
     <h1 aria-live="polite">{title}</h1>
     <p class="description">{esc(item["alt"])}</p>
     <dl class="facts">

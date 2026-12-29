@@ -4,6 +4,9 @@
 
 | 版本 | 需求 | 状态 | 相关资料 |
 | --- | --- | --- | --- |
+| 0.0.8 | [桌面图标预览](0.0.8/requirements.md) | 已实现，待合并 | [调研](0.0.6/requirements.md) |
+| 0.0.7 | [本机收藏](0.0.7/requirements.md) | 已实现，待合并 | [调研](0.0.6/requirements.md) |
+| 0.0.6 | [核心体验竞品评估](0.0.6/requirements.md) | 已完成 | [首批需求](0.0.6/requirements.md#实现顺序) |
 | 0.0.5 | [已抓取但未收录的页面](0.0.5/requirements.md) | 已实现，待观察收录 | [导出与线上核对](0.0.5/requirements.md#导出与线上核对) |
 | 0.0.4 | [壁纸详情页 SEO](0.0.4/requirements.md) | 已实现，待合并 | [单图 SEO 分析](0.0.4/competitor-seo.md) · [竞品样本](0.0.2/competitor-samples.csv) |
 | 0.0.3 | [按风格发现壁纸](0.0.3/requirements.md) | 已实现，待合并 | [风格参考](0.0.2/competitor-styles.md) |

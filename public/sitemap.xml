@@ -2,11 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://unfoldpaper.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/maker/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/w/wp-261203-silk/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://unfoldpaper.com/originals/iphone-duo-tidal-harmonics-wallpaper-wp-261203-silk-04a34f86d2cb8f3e.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://unfoldpaper.com/w/wp-2026122802-salt/</loc>
@@ -261,7 +268,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/styles/dark-texture/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/styles/geometry/</loc>
@@ -277,23 +284,23 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/styles/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/iphone-duo/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/galaxy-z-fold8/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/pura-x-max/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/about/</loc>
@@ -309,11 +316,18 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/maker/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/zh/w/wp-261203-silk/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://unfoldpaper.com/originals/iphone-duo-tidal-harmonics-wallpaper-wp-261203-silk-04a34f86d2cb8f3e.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/w/wp-2026122802-salt/</loc>
@@ -568,7 +582,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/styles/dark-texture/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/styles/geometry/</loc>
@@ -584,23 +598,23 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/styles/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/iphone-duo/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/galaxy-z-fold8/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/pura-x-max/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/about/</loc>

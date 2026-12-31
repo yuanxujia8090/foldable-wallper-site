@@ -2,11 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://unfoldpaper.com/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/maker/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/w/wp-2026123001-kiln/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image>
+      <image:loc>https://unfoldpaper.com/originals/galaxy-z-fold8-porcelain-edge-wallpaper-wp-2026123001-kiln-d7464b797497d828.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://unfoldpaper.com/w/wp-2026123101-pleats/</loc>
@@ -271,7 +278,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/styles/minimal/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/styles/dark-texture/</loc>
@@ -291,7 +298,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/styles/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/iphone-duo/</loc>
@@ -299,7 +306,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/galaxy-z-fold8/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/pura-x-max/</loc>
@@ -307,7 +314,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/about/</loc>
@@ -323,11 +330,18 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/maker/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/zh/w/wp-2026123001-kiln/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image>
+      <image:loc>https://unfoldpaper.com/originals/galaxy-z-fold8-porcelain-edge-wallpaper-wp-2026123001-kiln-d7464b797497d828.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/w/wp-2026123101-pleats/</loc>
@@ -592,7 +606,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/styles/minimal/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/styles/dark-texture/</loc>
@@ -612,7 +626,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/styles/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/iphone-duo/</loc>
@@ -620,7 +634,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/galaxy-z-fold8/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/pura-x-max/</loc>
@@ -628,7 +642,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/about/</loc>

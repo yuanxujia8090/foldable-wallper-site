@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install into the two existing local Hermes script slots. No schedule changes.
+# Install the local Hermes scripts. No schedule changes.
 set -euo pipefail
 umask 077
 unset PYTHONPATH PYTHONHOME VIRTUAL_ENV
@@ -15,7 +15,7 @@ test -d "$scripts"
 mkdir -p "$store"
 backup="$(mktemp -d "$store/before-sync.XXXXXXXX")"
 if [[ -d "$runtime" ]]; then cp -Rp "$runtime" "$backup/runtime"; fi
-for file in "$scripts/unfoldpaper-draw.sh" "$scripts/unfoldpaper-release.sh" "$store/审核壁纸.command"; do
+for file in "$scripts/unfoldpaper-draw.sh" "$scripts/unfoldpaper-release.sh" "$scripts/unfoldpaper-review-open.sh" "$store/审核壁纸.command"; do
   if [[ -f "$file" ]]; then cp -p "$file" "$backup/"; fi
 done
 echo "Backup $backup"
@@ -23,6 +23,7 @@ mkdir -p "$runtime/studio" "$runtime/public/config"
 for file in studio/{art,briefs,comfy,daily,queue_art,release,review}.py studio/review.html public/config/devices.json; do
   install -m 600 "$file" "$runtime/$file"
 done
+install -m 700 studio/unfoldpaper-review-open.sh "$scripts/unfoldpaper-review-open.sh"
 cd "$runtime"
 "$python" -E -s -B studio/daily.py --help >/dev/null
 "$python" -E -s -B studio/release.py --help >/dev/null

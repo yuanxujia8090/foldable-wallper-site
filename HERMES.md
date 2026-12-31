@@ -2,7 +2,7 @@
 
 ## 每天如何审图
 
-在 Mac 上双击 `~/.local/state/unfoldpaper/审核壁纸.command`，浏览器会打开一个只监听本机的临时服务。终端窗口保持打开，闲置 12 小时后服务自行退出。重开入口即可继续。只看图片和切换预览不会批准发布。
+在 Mac 上双击项目根目录的 `审核壁纸.command`，浏览器会打开一个只监听本机的临时服务。终端窗口保持打开，闲置 12 小时后服务自行退出。重开入口即可继续。只看图片和切换预览不会批准发布。
 
 1. 默认打开「今日入选」。此前尚未处理的作品保留在「历史待审」。用时钟和折痕模拟检查构图，再点大图看 100% 细节。对照中英文标题、描述和尺寸。箭头前为生成尺寸，后为导出尺寸。
 2. 不满意时点「淘汰」，文件留在本地。满意时点「批准并发布」并确认。这会让原图、预览和双语页面进入公开的 GitHub 仓库，并授权合并这一张图的内容 PR。多张通过时按审批时间排队，上海时间每天最多一张。
@@ -11,10 +11,11 @@
 | 上海时间 | Hermes 脚本 | 工作内容 |
 | --- | --- | --- |
 | 07:00 | `unfoldpaper-draw.sh` | 运行 `studio/daily.py`，本机 ComfyUI 串行生成最多 4 张，技术检查和偏好排序后最多选 2 张进入人工队列 |
+| 07:20 | `unfoldpaper-review-open.sh` | 有待审壁纸时在本机打开审核页，错过后可在 4 小时内补跑 |
 | 人工确认时 | `studio/review.py` | 有今日名额时尝试立即提交，按已批准的顺序处理 |
 | 12:00 | `unfoldpaper-release.sh` | 运行 `studio/release.py --submit --auto`，取已批准库存，重试未完成提交并核验生产。无库存不发布 |
 
-本机有两条 `--no-agent` 任务，时区为 Asia/Shanghai，关闭补跑。Mac 需登录、保持唤醒、Hermes Gateway 运行。检查 `hermes cron list` 与 `~/.hermes/cron/output/`。任务没有获准作品时允许断更。信任范围只涵盖审核页确认的内容，代码和页面功能 PR 要由维护者合并。
+本机三条任务均为 `--no-agent`，时区为 Asia/Shanghai。生图和发布关闭补跑。Mac 需登录、保持唤醒、Hermes Gateway 运行。检查 `hermes cron list` 与 `~/.hermes/cron/output/`。任务没有获准作品时允许断更。信任范围只涵盖审核页确认的内容，代码和页面功能 PR 要由维护者合并。
 
 ## 本地生成与筛选
 
@@ -30,10 +31,19 @@
 
 ```sh
 ./studio/install_local.sh
-open "$HOME/.local/state/unfoldpaper/审核壁纸.command"
+# 在项目根目录运行
+open ./审核壁纸.command
 ```
 
-运行副本位于 `~/.local/state/unfoldpaper/runtime`。脚本会清除继承的 Python 路径，避免从其他解释器导入 Pillow。回滚时从安装器打印的 `before-sync.*` 目录恢复 runtime 和原有两个脚本，保留 candidates、审批记录与日回执。运行副本只含生产组件，离线发布预演应从完整的仓库运行。
+安装器会同步 Hermes 脚本。首次配置审核提醒时，先用 `hermes cron list` 确认没有同名任务，再注册：
+
+```sh
+hermes cron create '20 7 * * *' --name unfoldpaper-review-open \
+  --script unfoldpaper-review-open.sh --no-agent --deliver local \
+  --timezone Asia/Shanghai --catch-up on --grace-minutes 240 --jitter-seconds 0
+```
+
+运行副本位于 `~/.local/state/unfoldpaper/runtime`。脚本会清除继承的 Python 路径，避免从其他解释器导入 Pillow。回滚时从安装器打印的 `before-sync.*` 目录恢复 runtime 和原有脚本，保留 candidates、审批记录与日回执。运行副本只含生产组件，离线发布预演应从完整的仓库运行。
 
 - 同日重跑 `~/.hermes/scripts/unfoldpaper-draw.sh` 会复用已完成的批次。有提交回执时继续收取同一任务。只有不确定提交记录时先核对本地队列和历史，禁止盲目重提。审核页后台发布错误见 `~/.local/state/unfoldpaper/review.log`。
 - 发布使用独立锁和隔离的 main 克隆。校验清单、图片、全部待提交路径、公开分支的树、PR 仓库和目标分支，按已核验的提交 SHA 合并。中断可重跑发布入口，不强推，不代合并其他 PR。分支不匹配、保护规则阻止合并或手动关闭 PR 时需人工检查。

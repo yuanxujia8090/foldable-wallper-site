@@ -2,11 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://unfoldpaper.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/maker/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/w/wp-2026123101-pleats/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://unfoldpaper.com/originals/pura-x-max-paper-tide-wallpaper-wp-2026123101-pleats-34c406d347d3cbc1.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://unfoldpaper.com/w/wp-261203-silk/</loc>
@@ -252,7 +259,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/series/paper/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/series/mineral/</loc>
@@ -296,11 +303,11 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/pura-x-max/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/about/</loc>
@@ -316,11 +323,18 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/maker/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/zh/w/wp-2026123101-pleats/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://unfoldpaper.com/originals/pura-x-max-paper-tide-wallpaper-wp-2026123101-pleats-34c406d347d3cbc1.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/w/wp-261203-silk/</loc>
@@ -566,7 +580,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/series/paper/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/series/mineral/</loc>
@@ -610,11 +624,11 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/pura-x-max/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/about/</loc>

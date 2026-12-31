@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T12:00:25+08:00",
-  "batch_id": "studio-2026-12-30",
+  "generated_at": "2026-12-31T13:09:53+08:00",
+  "batch_id": "studio-2026-12-31",
   "items": [
     {
       "id": "wp-1029",
@@ -1527,6 +1527,33 @@
       "batch_id": "studio-2026-12-30",
       "cdn_url": "https://unfoldpaper.com/originals/iphone-duo-tidal-harmonics-wallpaper-wp-261203-silk-04a34f86d2cb8f3e.webp",
       "download_filename": "iphone-duo-tidal-harmonics-wallpaper-wp-261203-silk.webp"
+    },
+    {
+      "id": "wp-2026123101-pleats",
+      "title": "Paper Tide",
+      "style": "abstract",
+      "series": "paper",
+      "tags": [
+        "paper",
+        "layers",
+        "waves",
+        "abstract"
+      ],
+      "alt": "Layered paper forms undulating waves in side light.",
+      "dark_clock": true,
+      "sha256": "34c406d347d3cbc1cc96d406eb9724e86d1c786a297b6c16970cae796de5e1bf",
+      "w": 2584,
+      "h": 1828,
+      "ratio": "foldable",
+      "device_tags": [
+        "foldable",
+        "HUAWEI Pura X Max"
+      ],
+      "created_at": "2026-12-31",
+      "status": "published",
+      "batch_id": "studio-2026-12-31",
+      "cdn_url": "https://unfoldpaper.com/originals/pura-x-max-paper-tide-wallpaper-wp-2026123101-pleats-34c406d347d3cbc1.webp",
+      "download_filename": "pura-x-max-paper-tide-wallpaper-wp-2026123101-pleats.webp"
     }
   ]
 }

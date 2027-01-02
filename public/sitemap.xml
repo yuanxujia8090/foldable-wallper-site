@@ -2,11 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://unfoldpaper.com/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/maker/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/w/wp-2026123002-ridge/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image>
+      <image:loc>https://unfoldpaper.com/originals/pura-x-max-a-touch-of-vermilion-wallpaper-wp-2026123002-ridge-5685bba95969e97f.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://unfoldpaper.com/w/wp-2026123001-kiln/</loc>
@@ -262,7 +269,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/series/mist/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/series/paper/</loc>
@@ -274,7 +281,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/styles/quiet-nature/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/styles/minimal/</loc>
@@ -298,7 +305,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/styles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/iphone-duo/</loc>
@@ -310,11 +317,11 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/pura-x-max/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/devices/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/about/</loc>
@@ -330,11 +337,18 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/maker/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://unfoldpaper.com/zh/w/wp-2026123002-ridge/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image>
+      <image:loc>https://unfoldpaper.com/originals/pura-x-max-a-touch-of-vermilion-wallpaper-wp-2026123002-ridge-5685bba95969e97f.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/w/wp-2026123001-kiln/</loc>
@@ -590,7 +604,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/series/mist/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/series/paper/</loc>
@@ -602,7 +616,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/styles/quiet-nature/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/styles/minimal/</loc>
@@ -626,7 +640,7 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/styles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/iphone-duo/</loc>
@@ -638,11 +652,11 @@
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/pura-x-max/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/devices/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://unfoldpaper.com/zh/about/</loc>

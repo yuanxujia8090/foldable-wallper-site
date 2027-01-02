@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T07:21:19+08:00",
-  "batch_id": "studio-2027-01-01",
+  "generated_at": "2027-01-02T08:52:30+08:00",
+  "batch_id": "studio-2027-01-02",
   "items": [
     {
       "id": "wp-1029",
@@ -1581,6 +1581,34 @@
       "batch_id": "studio-2027-01-01",
       "cdn_url": "https://unfoldpaper.com/originals/galaxy-z-fold8-porcelain-edge-wallpaper-wp-2026123001-kiln-d7464b797497d828.webp",
       "download_filename": "galaxy-z-fold8-porcelain-edge-wallpaper-wp-2026123001-kiln.webp"
+    },
+    {
+      "id": "wp-2026123002-ridge",
+      "title": "A Touch of Vermilion",
+      "style": "nature",
+      "series": "mist",
+      "tags": [
+        "ink",
+        "mist",
+        "autumn",
+        "red",
+        "mountain"
+      ],
+      "alt": "Mist drifts over grey cliffs beside a small grove of warm-toned trees.",
+      "dark_clock": true,
+      "sha256": "5685bba95969e97fcd9be3707f7a8d4e6f131281fdada8c28f835b4b9df8690c",
+      "w": 2584,
+      "h": 1828,
+      "ratio": "foldable",
+      "device_tags": [
+        "foldable",
+        "HUAWEI Pura X Max"
+      ],
+      "created_at": "2027-01-02",
+      "status": "published",
+      "batch_id": "studio-2027-01-02",
+      "cdn_url": "https://unfoldpaper.com/originals/pura-x-max-a-touch-of-vermilion-wallpaper-wp-2026123002-ridge-5685bba95969e97f.webp",
+      "download_filename": "pura-x-max-a-touch-of-vermilion-wallpaper-wp-2026123002-ridge.webp"
     }
   ]
 }
